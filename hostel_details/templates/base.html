@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'assets/styles/main.css' %}">
+
+</head>
+<body>
+<nav id="navbar">
+    <div class="nav-inner">
+      <a href="{% url 'home' %}" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
+        <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
+      </a>
+      <ul class="nav-links">
+       <li><a href="{% url 'home' %}" class="active">Home</a></li>
+       <li><a href="{% url 'about' %}">About</a></li>
+       <li><a href="{% url 'spaces' %}">Spaces</a></li>
+       <li><a href="{% url 'rooms' %}">Rooms</a></li>
+       <li><a href="{% url 'location' %}">Location</a></li>
+       <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="{% url 'sign_in' %}" class="btn-ghost">Sign In</a>
+        <a href="{% url 'book_a_bed' %}" class="btn-cta">Book a Bed</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="{% url 'home' %}" class="active">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'spaces' %}">Spaces</a>
+      <a href="{% url 'rooms' %}">Rooms</a>
+      <a href="{% url 'location' %}">Location</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'book_a_bed' %}" class="mob-cta">Book a Bed</a>
+    </div>
+  </nav>
+</body>
+
+{% block content %}
+
+{% endblock %}
+
+ <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="{% url 'home' %}" class="logo"><div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div><div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div></a>
+        <p>Premium student living across Kenya. Small space, big life.</p>
+        <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">🐦</a><a href="#">💬</a><a href="#">🎵</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+       <li><a href="{% url 'home' %}">Home</a></li>
+       <li><a href="{% url 'about' %}">About</a></li>
+       <li><a href="{% url 'spaces' %}">Spaces</a></li>
+       <li><a href="{% url 'rooms' %}">Rooms</a></li>
+       <li><a href="{% url 'location' %}">Location</a></li>
+       <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+254700000000">📞 +254 700 000 000</a></li>
+          <li><a href="mailto:hello@podlux.co.ke">✉️ hello@podlux.co.ke</a></li>
+          <li><a href="#">💬 WhatsApp Us</a></li>
+          <li><a href="location.html">📍 20 Branches</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 PodLux Student Hostel. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    const nb=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
+    const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+    hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
+  </script>
+</html>

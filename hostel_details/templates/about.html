@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<main>
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Our Story</span>
+      <h1>Built for students, <em>by people who care.</em></h1>
+      <p>PodLux was born from a simple idea: every student deserves a safe, comfortable, and inspiring place to call home. We built the hostel we wish we had.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--cream);">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">From one room to <em>20 branches.</em></h2>
+          <div class="divider"></div>
+          <p class="section-body">PodLux started in 2018 with a single branch in Westlands, Nairobi. Our founder James Kariuki, a former student who struggled to find decent affordable accommodation, wanted to create something better — a hostel that felt like home rather than just a place to sleep.</p>
+          <br/>
+          <p class="section-body">Today PodLux has grown to 20 branches across 10 Kenyan counties, serving over 500 students every night. But our mission has never changed: make student life more comfortable, more connected, and more joyful.</p>
+        </div>
+        <div class="about-img">🏠<!-- 🖼️ Replace --></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--sand);">
+    <div class="section-inner">
+      <div class="centered">
+        <span class="section-label">What We Stand For</span>
+        <h2 class="section-title">Our mission & <em>values.</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card"><div class="value-icon">🏠</div><h3>Home First</h3><p>We design every space to feel warm, safe, and welcoming — because home is a feeling, not just a place.</p></div>
+        <div class="value-card"><div class="value-icon">🤝</div><h3>Community</h3><p>We believe the connections you make as a student matter as much as your studies. We build spaces for both.</p></div>
+        <div class="value-card"><div class="value-icon">✨</div><h3>Quality</h3><p>No compromises on cleanliness, comfort, or care. Every PodLux branch upholds the same high standard.</p></div>
+        <div class="value-card"><div class="value-icon">💰</div><h3>Affordability</h3><p>Premium student living at honest prices — because luxury shouldn't be out of reach for students.</p></div>
+        <div class="value-card"><div class="value-icon">🔒</div><h3>Safety</h3><p>24/7 security, keycard access, and CCTV at every branch so you can focus on your studies, not your safety.</p></div>
+        <div class="value-card"><div class="value-icon">🌍</div><h3>Kenya-Wide</h3><p>From Nairobi to Mombasa, Kisumu to Malindi — we're growing to be wherever Kenyan students need us.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream);">
+    <div class="section-inner">
+      <div class="centered">
+        <span class="section-label">The Team</span>
+        <h2 class="section-title">The people behind <em>PodLux.</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar">👨</div><h4>James Kariuki</h4><span>Founder & CEO</span></div>
+        <div class="team-card"><div class="team-avatar">👩</div><h4>Aisha Mwangi</h4><span>Head of Operations</span></div>
+        <div class="team-card"><div class="team-avatar">👨</div><h4>Peter Otieno</h4><span>Hospitality Lead</span></div>
+        <div class="team-card"><div class="team-avatar">👩</div><h4>Grace Wanjiku</h4><span>Events & Community</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Ready to join the <em>PodLux family?</em></h2>
+    <p>Find your nearest branch and book your bed today.</p>
+    <button class="btn-white" onclick="window.location.href='rooms.html'">Book a Bed Now</button>
+  </div>
+</main>
+
+<script>
+  const nb=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
+  const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+  hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
+</script>
+{% endblock %}

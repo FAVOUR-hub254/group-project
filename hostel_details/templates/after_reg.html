@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PodLux – Account Created</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--terra:#C1643C;
+--bark:#2C1A0E;
+--smoke:#9A7060;
+--cream:#FDF6EE;
+--sand:#F5EAD8;
+--green:#4CAF7D;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:linear-gradient(160deg,#FDF6EE 0%,#F5EAD8 50%,#FAEEE0 100%);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:2rem;
+color:var(--bark);
+}
+
+/* Card */
+
+.success-card{
+background:#fff;
+border-radius:26px;
+padding:3rem 2.5rem;
+max-width:460px;
+width:100%;
+text-align:center;
+border:1px solid rgba(44,26,14,.08);
+box-shadow:0 20px 60px rgba(44,26,14,.12);
+animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* Icon */
+
+.icon{
+font-size:3.2rem;
+margin-bottom:1rem;
+}
+
+/* Title */
+
+.title{
+font-family:'Playfair Display',serif;
+font-size:1.8rem;
+margin-bottom:.4rem;
+}
+
+.title em{
+color:var(--terra);
+font-style:italic;
+}
+
+/* Message */
+
+.msg{
+color:var(--smoke);
+font-size:.9rem;
+line-height:1.7;
+margin-bottom:1.8rem;
+}
+
+/* Button */
+
+.btn{
+display:inline-block;
+padding:.9rem 1.6rem;
+border-radius:40px;
+background:var(--terra);
+color:#fff;
+text-decoration:none;
+font-weight:500;
+font-size:.9rem;
+box-shadow:0 4px 18px rgba(193,100,60,.35);
+transition:all .25s;
+}
+
+.btn:hover{
+background:#a8522e;
+transform:translateY(-2px);
+}
+
+/* small text */
+
+.note{
+margin-top:1.2rem;
+font-size:.78rem;
+color:var(--smoke);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+<div class="icon">🎉</div>
+
+<h1 class="title">
+Account <em>Created</em>
+</h1>
+
+<p class="msg">
+Welcome to <strong>PodLux</strong>!
+Your student account has been created successfully.
+<br><br>
+You can now sign in to access your room details,
+payments, announcements, and student services.
+</p>
+
+<a href="{% url 'sign_in' %}" class="btn">
+Go back to Sign In
+</a>
+
+<p class="note">
+Use your hostel admission number and password to sign in.
+</p>
+
+</div>
+
+</body>
+</html>
+

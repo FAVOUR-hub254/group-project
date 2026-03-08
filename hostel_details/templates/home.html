@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<main>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><div class="hero-dot"></div><span>Premium Student Living · Kenya</span></div>
+        <h1>Your pod.<br/><em>Your era.</em></h1>
+        <p class="hero-sub">PodLux is where Kenyan students and every other student around the globe are welcome to live their best life — cosy beds, stunning spaces, and a community that feels like home.</p>
+        <div class="hero-btns">
+          <a href="{% url 'book_a_bed' %}" class="btn-primary">Book a Bed →</a>
+          <a href="{% url 'spaces' %}" class="btn-outline">Explore Spaces</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>20</strong><span>Branches</span></div>
+          <div class="stat-sep"></div>
+          <div class="hero-stat"><strong>500+</strong><span>Students</span></div>
+          <div class="stat-sep"></div>
+          <div class="hero-stat"><strong>4.9★</strong><span>Rated</span></div>
+          <div class="stat-sep"></div>
+          <div class="hero-stat"><strong>24/7</strong><span>Open</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img">🏠<!-- 🖼️ Replace background: url('hero.jpg') center/cover -->
+          <div class="hero-badge"><div class="badge-icon">🛏️</div><div class="badge-text"><strong>500+ Beds</strong><span>Across 20 branches</span></div></div>
+        </div>
+        <div class="hero-float">☕<!-- 🖼️ Replace --></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features-section">
+    <div class="section-inner">
+      <div class="centered"><span class="section-label">Why PodLux</span><h2 class="section-title">Student living, <em>elevated.</em></h2><div class="divider"></div></div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">🏠</div><h3>Feels Like Home</h3><p>Warm, cosy spaces designed to make you feel safe, comfortable and at ease — even far from family.</p></div>
+        <div class="feature-card"><div class="feature-icon">📶</div><h3>Fast Wi-Fi Everywhere</h3><p>Study, stream, and stay connected with high-speed internet in every room and common area.</p></div>
+        <div class="feature-card"><div class="feature-icon">🍳</div><h3>Fully Equipped Kitchen</h3><p>Cook your own meals in our clean, well-stocked communal kitchen complete with all appliances.</p></div>
+        <div class="feature-card"><div class="feature-icon">🔒</div><h3>Safe & Secure</h3><p>24/7 security, keycard access, CCTV, and personal lockers so you and your belongings are always safe.</p></div>
+        <div class="feature-card"><div class="feature-icon">💪</div><h3>Gym & Wellness</h3><p>Stay fit with our on-site gym, heated pool, sauna, and massage room — all included in your stay.</p></div>
+        <div class="feature-card"><div class="feature-icon">🎉</div><h3>Vibrant Community</h3><p>Weekly events, rooftop terrace, game zone, and cinema room — student life is about more than studying.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rooms-preview">
+    <div class="section-inner">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;">
+        <div><span class="section-label">Accommodation</span><h2 class="section-title" style="margin-bottom:0;">Find your perfect <em>room.</em></h2></div>
+        <a href="{% url 'rooms' %}" class="btn-outline">See All Rooms →</a>
+      </div>
+      <div class="rooms-mini-grid">
+        <div class="room-mini"><div class="room-mini-img" style="background:linear-gradient(135deg,#e8c0a0,#c87040);">🛏️</div><div class="room-mini-body"><h4>Mixed Dorm Bed</h4><div class="price">From KES 1,200/night</div><div class="beds">🔒 Locker · 💡 Reading Light</div></div></div>
+        <div class="room-mini"><div class="room-mini-img" style="background:linear-gradient(135deg,#d0e0c0,#80a060);">🛏️</div><div class="room-mini-body"><h4>Private Room</h4><div class="price">From KES 3,200/night</div><div class="beds">🪟 Window · 🔒 Lockable</div></div></div>
+        <div class="room-mini"><div class="room-mini-img" style="background:linear-gradient(135deg,#f0e0b0,#c0a040);">👑</div><div class="room-mini-body"><h4>Deluxe Room</h4><div class="price">From KES 6,500/night</div><div class="beds">🛁 Bathtub · 📺 Smart TV</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testi-section">
+    <div class="section-inner">
+      <div class="centered"><span class="section-label">Student Reviews</span><h2 class="section-title">What our students <em>say.</em></h2><div class="divider"></div></div>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"PodLux genuinely feels like home. The staff are warm, the rooms are clean, and the community is incredible."</p><div class="testi-author"><div class="testi-avatar">A</div><div class="testi-info"><strong>Amina Wanjiru</strong><span>UoN · Westlands</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"The Wi-Fi is fast, the gym is proper, and the rooftop is unmatched. Best student accommodation in Nairobi!"</p><div class="testi-author"><div class="testi-avatar">B</div><div class="testi-info"><strong>Brian Otieno</strong><span>Strathmore · Karen</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"Honestly the best value student accommodation. Clean, safe, fun — and the café makes the best mandazi!"</p><div class="testi-author"><div class="testi-avatar">F</div><div class="testi-info"><strong>Faith Kamau</strong><span>KU · Thika Branch</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Ready to find your <em>pod?</em></h2>
+    <p>Join 500+ students living their best life at PodLux across Kenya.</p>
+    <button class="btn-white" onclick="window.location.href='rooms.html'">Book a Bed Now</button>
+  </div>
+
+</main>
+  <script>
+    const nb=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
+    const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+    hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
+  </script>
+
+{% endblock %}

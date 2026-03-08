@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}Location{% endblock %}
+
+{% block content %}
+<main>
+
+  <div class="page-hero" style="text-align:center;">
+    <div class="page-hero-inner" style="max-width:680px;margin:0 auto;">
+      <span class="section-label">Find Us Across Kenya</span>
+      <h1>20 branches, one <em>family.</em></h1>
+      <p>Wherever your journey takes you in Kenya, a PodLux is never far away.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>20</strong><span>Branches</span></div>
+        <div class="hero-stat"><strong>10</strong><span>Counties</span></div>
+        <div class="hero-stat"><strong>500+</strong><span>Beds</span></div>
+        <div class="hero-stat"><strong>24/7</strong><span>All Locations</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+      <span class="filter-label">Filter:</span>
+      <button class="pill active" onclick="filterRegion('all',this)">All (20)</button><button class="pill" onclick="filterRegion('nairobi',this)">Nairobi (4)</button><button class="pill" onclick="filterRegion('kiambu',this)">Kiambu (3)</button><button class="pill" onclick="filterRegion('nakuru',this)">Nakuru (2)</button><button class="pill" onclick="filterRegion('kisumu',this)">Kisumu (2)</button><button class="pill" onclick="filterRegion('eldoret',this)">Eldoret (1)</button><button class="pill" onclick="filterRegion('tharaka',this)">Tharaka Nithi (2)</button><button class="pill" onclick="filterRegion('machakos',this)">Machakos (2)</button><button class="pill" onclick="filterRegion('mombasa',this)">Mombasa (2)</button><button class="pill" onclick="filterRegion('malindi',this)">Malindi (1)</button><button class="pill" onclick="filterRegion('kirinyaga',this)">Kirinyaga (1)</button>
+    </div>
+  </div>
+
+  <section class="section" id="branches" style="background:var(--cream);">
+    <div class="section-inner">
+
+        <div class="region-block" data-region="nairobi">
+          <div class="region-header">
+            <div class="region-icon">🏙️</div>
+            <div><div class="region-name">Nairobi</div><div class="region-sub">Nairobi County</div></div>
+            <span class="region-count">4 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Westlands</div><span class="branch-badge badge-flagship">Flagship</span></div>
+              <div class="branch-address">📍 Westlands Commercial Centre, Waiyaki Way</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 85 Beds</span><span class="meta-tag">🏊 Pool</span><span class="meta-tag">🎬 Cinema</span><span class="meta-tag">💪 Gym</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000001" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux CBD</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Kimathi Street, Nairobi CBD</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 60 Beds</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🎮 Game Zone</span><span class="meta-tag">🅿️ Parking</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000002" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Karen</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Karen Road, Karen, Nairobi</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 48 Beds</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">♨️ Sauna</span><span class="meta-tag">💆 Massage</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000003" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Kilimani</div><span class="branch-badge badge-newb">New</span></div>
+              <div class="branch-address">📍 Argwings Kodhek Rd, Kilimani</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 55 Beds</span><span class="meta-tag">🏊 Pool</span><span class="meta-tag">🛒 Supermarket</span><span class="meta-tag">🍳 Kitchen</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000004" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="kiambu">
+          <div class="region-header">
+            <div class="region-icon">🌄</div>
+            <div><div class="region-name">Kiambu</div><div class="region-sub">Kiambu County</div></div>
+            <span class="region-count">3 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Thika</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Thika Town Centre, Thika Road</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 42 Beds</span><span class="meta-tag">☕ Café</span><span class="meta-tag">💪 Gym</span><span class="meta-tag">🅿️ Parking</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000005" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Ruiru</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Eastern Bypass Road, Ruiru</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 38 Beds</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">🎮 Game Zone</span><span class="meta-tag">🍳 Kitchen</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000006" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Kiambu Town</div><span class="branch-badge badge-newb">New</span></div>
+              <div class="branch-address">📍 Kiambu Road, Kiambu Town</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 32 Beds</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🌇 Rooftop</span><span class="meta-tag">🛒 Supermarket</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000007" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="nakuru">
+          <div class="region-header">
+            <div class="region-icon">🦩</div>
+            <div><div class="region-name">Nakuru</div><div class="region-sub">Nakuru County</div></div>
+            <span class="region-count">2 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Nakuru Town</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Kenyatta Avenue, Nakuru Town</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 50 Beds</span><span class="meta-tag">🏊 Pool</span><span class="meta-tag">♨️ Sauna</span><span class="meta-tag">💪 Gym</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000008" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Naivasha</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 South Lake Road, Naivasha</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 40 Beds</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">🌊 Lake View</span><span class="meta-tag">🎬 Cinema</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000009" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="kisumu">
+          <div class="region-header">
+            <div class="region-icon">🌊</div>
+            <div><div class="region-name">Kisumu</div><div class="region-sub">Kisumu County</div></div>
+            <span class="region-count">2 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Kisumu Central</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Oginga Odinga Street, Kisumu CBD</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 55 Beds</span><span class="meta-tag">🌊 Lake View</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🌿 Garden</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000010" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Kisumu Milimani</div><span class="branch-badge badge-newb">New</span></div>
+              <div class="branch-address">📍 Milimani Road, Kisumu</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 35 Beds</span><span class="meta-tag">💪 Gym</span><span class="meta-tag">🎮 Game Zone</span><span class="meta-tag">🅿️ Parking</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000011" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="eldoret">
+          <div class="region-header">
+            <div class="region-icon">🏃</div>
+            <div><div class="region-name">Eldoret</div><div class="region-sub">Uasin Gishu County</div></div>
+            <span class="region-count">1 Branch</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Eldoret</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Uganda Road, Eldoret Town Centre</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 45 Beds</span><span class="meta-tag">💪 Gym</span><span class="meta-tag">🏊 Pool</span><span class="meta-tag">☕ Café</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000012" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="tharaka">
+          <div class="region-header">
+            <div class="region-icon">🌳</div>
+            <div><div class="region-name">Tharaka Nithi</div><div class="region-sub">Tharaka Nithi County</div></div>
+            <span class="region-count">2 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Chuka</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Chuka Town, Meru–Nairobi Road</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 30 Beds</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🍳 Kitchen</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000013" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Marimba</div><span class="branch-badge badge-newb">New</span></div>
+              <div class="branch-address">📍 Marimba Town, Tharaka Nithi</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 28 Beds</span><span class="meta-tag">🌄 Scenic Views</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">🅿️ Parking</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000014" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="machakos">
+          <div class="region-header">
+            <div class="region-icon">🏔️</div>
+            <div><div class="region-name">Machakos</div><div class="region-sub">Machakos County</div></div>
+            <span class="region-count">2 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Machakos Town</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Machakos Town Centre</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 38 Beds</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🎮 Game Zone</span><span class="meta-tag">🅿️ Parking</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000015" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Athi River</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Mombasa Road, Athi River, Machakos</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 44 Beds</span><span class="meta-tag">💪 Gym</span><span class="meta-tag">🏊 Pool</span><span class="meta-tag">🛒 Supermarket</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000016" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="mombasa">
+          <div class="region-header">
+            <div class="region-icon">🌴</div>
+            <div><div class="region-name">Mombasa</div><div class="region-sub">Mombasa County</div></div>
+            <span class="region-count">2 Branches</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Nyali</div><span class="branch-badge badge-flagship">Flagship</span></div>
+              <div class="branch-address">📍 Links Road, Nyali, Mombasa</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 70 Beds</span><span class="meta-tag">🏊 Beach Pool</span><span class="meta-tag">🌴 Ocean View</span><span class="meta-tag">💆 Massage</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000017" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Old Town</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Ndia Kuu Road, Old Town, Mombasa</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 45 Beds</span><span class="meta-tag">🏛️ Heritage</span><span class="meta-tag">☕ Café</span><span class="meta-tag">🌇 Rooftop</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000018" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="malindi">
+          <div class="region-header">
+            <div class="region-icon">🐠</div>
+            <div><div class="region-name">Malindi</div><div class="region-sub">Kilifi County</div></div>
+            <span class="region-count">1 Branch</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Malindi</div><span class="branch-badge badge-open">Open Now</span></div>
+              <div class="branch-address">📍 Lamu Road, Malindi Town</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 36 Beds</span><span class="meta-tag">🌊 Beach Access</span><span class="meta-tag">🌴 Garden</span><span class="meta-tag">☕ Café</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000019" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="region-block" data-region="kirinyaga">
+          <div class="region-header">
+            <div class="region-icon">⛰️</div>
+            <div><div class="region-name">Kirinyaga</div><div class="region-sub">Kirinyaga County</div></div>
+            <span class="region-count">1 Branch</span>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card">
+              <div class="branch-card-top"><div class="branch-name">PodLux Kerugoya</div><span class="branch-badge badge-newb">New</span></div>
+              <div class="branch-address">📍 Kerugoya Town Centre, Kirinyaga</div>
+              <div class="branch-meta"><span class="meta-tag">🛏️ 30 Beds</span><span class="meta-tag">⛰️ Mt Kenya View</span><span class="meta-tag">🌿 Garden</span><span class="meta-tag">☕ Café</span></div>
+              <div class="branch-contact">
+                <a href="#" class="branch-link link-dir">Get Directions</a>
+                <a href="tel:+254700000020" class="branch-link link-call">📞 Call</a>
+                <a href="{% url 'book_a_bed' %}" class="branch-link link-book">Book</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Found your nearest <em>PodLux?</em></h2>
+    <p>Book your bed in under 2 minutes — no payment needed today.</p>
+    <button class="btn-white" onclick="window.location.href='book_a_bed.html'">Book a Bed Now</button>
+  </div>
+
+  <script>
+    function filterRegion(region, btn) {
+      if(btn){ document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); btn.classList.add('active'); }
+      document.querySelectorAll('.region-block').forEach(b=>{
+        b.style.display = (region==='all'||b.dataset.region===region) ? 'block' : 'none';
+      });
+      document.getElementById('branches').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  </script>
+
+</main>
+  <script>
+    const nb=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
+    const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+    hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
+  </script>
+
+{% endblock %}

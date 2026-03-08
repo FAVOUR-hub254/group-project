@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Spaces{% endblock %}
+
+{% block content %}
+<main>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Facilities & Spaces</span>
+      <h1>More than a bed — <em>a whole lifestyle.</em></h1>
+      <p>From rooftop terraces to heated pools, our spaces are designed so you never need to leave. PodLux is your campus, your café, and your community.</p>
+    </div>
+  </div>
+
+  <div class="quick-nav"><div class="quick-nav-inner">
+    <a href="#social" class="pill active">Social</a>
+    <a href="#food" class="pill">Food & Drink</a>
+    <a href="#wellness" class="pill">Wellness</a>
+    <a href="#recreation" class="pill">Recreation</a>
+    <a href="#convenience" class="pill">Convenience</a>
+  </div></div>
+
+  <section class="section" id="social" style="background:var(--cream);">
+    <div class="section-inner">
+      <span class="section-label">Social</span>
+      <h2 class="section-title">Connect with your <em>people.</em></h2>
+      <div class="divider"></div>
+      <div class="spaces-grid">
+        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#e8c0a0,#c87040);">🌇<div class="space-badge badge-fav">Fan Favourite</div></div><div class="space-body"><h3>Rooftop Terrace</h3><p>Our crown jewel — an open-air rooftop with city views, fairy lights, bean bags, and the best sunset spot in the neighbourhood. Perfect for studying, socialising, or just vibing.</p><div class="space-tags"><span class="space-tag">🌇 City Views</span><span class="space-tag">🌙 Open Evenings</span><span class="space-tag">🪑 Bean Bags</span><span class="space-tag">📶 Wi-Fi</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0c0e0,#9070b0);">🛋️</div><div class="space-body"><h3>Common Lounge</h3><p>A cosy, well-furnished living room where students gather, study, and unwind together.</p><div class="space-tags"><span class="space-tag">📺 Smart TV</span><span class="space-tag">📚 Study Area</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#c0d8c0,#608060);">🎭</div><div class="space-body"><h3>Events Space</h3><p>Weekly events, movie nights, game tournaments and open mics — hosted right here.</p><div class="space-tags"><span class="space-tag">🎤 Open Mic</span><span class="space-tag">🎮 Game Nights</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="food" style="background:var(--sand);">
+    <div class="section-inner">
+      <span class="section-label">Food & Drink</span>
+      <h2 class="section-title">Eat well, <em>study better.</em></h2>
+      <div class="divider"></div>
+      <div class="spaces-grid">
+        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#f0d0a0,#c09030);">☕<div class="space-badge badge-fav">Most Loved</div></div><div class="space-body"><h3>Kitchen & Café</h3><p>A fully-equipped communal kitchen plus our in-house café serving breakfast, coffee, snacks, and the legendary PodLux mandazi. Open from 6am to 10pm daily.</p><div class="space-tags"><span class="space-tag">☕ Coffee</span><span class="space-tag">🍳 Full Kitchen</span><span class="space-tag">🥐 Breakfast</span><span class="space-tag">🍽️ Meal Plans</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e0f0d0,#70a040);">🌿</div><div class="space-body"><h3>Outdoor Garden</h3><p>An open-air garden with tables and chairs — perfect for eating outside or studying in nature.</p><div class="space-tags"><span class="space-tag">🌿 Fresh Air</span><span class="space-tag">📶 Wi-Fi</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0e8f0,#5090b0);">🛒</div><div class="space-body"><h3>Mini Supermarket</h3><p>Stock up on snacks, drinks, and essentials without leaving the building.</p><div class="space-tags"><span class="space-tag">🛒 Daily Needs</span><span class="space-tag">💳 M-Pesa</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wellness" style="background:var(--cream);">
+    <div class="section-inner">
+      <span class="section-label">Wellness</span>
+      <h2 class="section-title">Take care of <em>yourself.</em></h2>
+      <div class="divider"></div>
+      <div class="spaces-grid">
+        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#a0c8e0,#2060a0);">🏊<div class="space-badge badge-fav">Fan Favourite</div></div><div class="space-body"><h3>Heated Pool & Gym</h3><p>A full-size gym and a heated indoor pool — both open 7 days a week. No extra membership needed. Just show your PodLux key card and you're in.</p><div class="space-tags"><span class="space-tag">🏊 Heated Pool</span><span class="space-tag">💪 Full Gym</span><span class="space-tag">⏰ 5am–11pm</span><span class="space-tag">✅ Included</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e0c0b0,#a06040);">♨️</div><div class="space-body"><h3>Sauna</h3><p>Decompress after exams in our Finnish dry sauna. Pre-booking via front desk required.</p><div class="space-tags"><span class="space-tag">♨️ Dry Sauna</span><span class="space-tag">📅 Book Ahead</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e8d0f0,#9060b0);">💆</div><div class="space-body"><h3>Massage Room</h3><p>Professional massages available on request — the perfect study-week recovery.</p><div class="space-tags"><span class="space-tag">💆 Deep Tissue</span><span class="space-tag">📅 Book Ahead</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recreation" style="background:var(--sand);">
+    <div class="section-inner">
+      <span class="section-label">Recreation</span>
+      <h2 class="section-title">Play hard, <em>study smart.</em></h2>
+      <div class="divider"></div>
+      <div class="spaces-grid">
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0c0e0,#7050a0);">🎮</div><div class="space-body"><h3>Game Zone</h3><p>PlayStation, pool table, foosball and board games — all free for residents.</p><div class="space-tags"><span class="space-tag">🎮 PlayStation</span><span class="space-tag">🎱 Pool Table</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#1a1a2e,#4020a0);">🎬</div><div class="space-body"><h3>Cinema Room</h3><p>A proper projector screen, surround sound, and recliner seats. Movie nights every Friday.</p><div class="space-tags"><span class="space-tag">📽️ Projector</span><span class="space-tag">🎵 Surround Sound</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="convenience" style="background:var(--cream);">
+    <div class="section-inner">
+      <span class="section-label">Convenience</span>
+      <h2 class="section-title">Everything you <em>need, here.</em></h2>
+      <div class="divider"></div>
+      <div class="spaces-grid">
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#c0c8d0,#607080);">🅿️<div class="space-badge badge-new">New</div></div><div class="space-body"><h3>Basement Parking</h3><p>Secure, CCTV-monitored basement parking for students with vehicles.</p><div class="space-tags"><span class="space-tag">🔒 Secure</span><span class="space-tag">📹 CCTV</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0e8d0,#508050);">🧺</div><div class="space-body"><h3>Laundry Room</h3><p>Coin-operated washers and dryers available on every floor, 24 hours a day.</p><div class="space-tags"><span class="space-tag">🧺 24/7</span><span class="space-tag">💳 M-Pesa Pay</span></div></div></div>
+        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e8e0d0,#a09070);">📦</div><div class="space-body"><h3>Parcel & Storage</h3><p>Secure parcel collection and short-term luggage storage available at reception.</p><div class="space-tags"><span class="space-tag">📦 Parcels</span><span class="space-tag">🧳 Luggage</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Ready to experience <em>PodLux spaces?</em></h2>
+    <p>Book your bed and get full access to all facilities from day one.</p>
+    <button class="btn-white" onclick="window.location.href='rooms.html'">Book a Bed Now</button>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+      pills.forEach(p => { p.classList.remove('active'); if (p.getAttribute('href') === '#' + cur) p.classList.add('active'); });
+    });
+    pills.forEach(p => p.addEventListener('click', () => { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); }));
+  </script>
+
+</main>
+  <script>
+    const nb=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
+    const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+    hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
+  </script>
+
+{% endblock %}
