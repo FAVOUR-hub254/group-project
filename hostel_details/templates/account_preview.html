@@ -397,18 +397,38 @@
               <button class="bal-btn bal-ghost" onclick="toggleTopup()">M-Pesa / Bank</button>
             </div>
           </div>
-          <div class="card" id="topupCard" style="display:none;">
-            <div class="card-title">Top Up <em>Wallet</em></div>
-            <div class="card-sub">Choose method and enter amount</div>
-            <div class="pill-row">
-              <button class="pill-opt active" onclick="setPill(this)">📱 M-Pesa</button>
-              <button class="pill-opt" onclick="setPill(this)">🏦 Bank</button>
-              <button class="pill-opt" onclick="setPill(this)">💳 Card</button>
-            </div>
-            <input class="pay-input" type="number" placeholder="Amount (KES)" id="topupAmt"/>
-            <input class="pay-input" type="text" placeholder="Phone / Reference"/>
-            <button class="pay-submit" onclick="doTopup()">Confirm Top Up</button>
-          </div>
+         <div class="card" id="topupCard" style="display:none;">
+  <div class="card-title">Top Up <em>Wallet</em></div>
+  <div class="card-sub">Choose method and enter amount</div>
+  <div class="pill-row">
+    <button class="pill-opt active" onclick="setPill(this, 'mpesa')">📱 M-Pesa</button>
+    <button class="pill-opt" onclick="setPill(this, 'bank')">🏦 Bank</button>
+    <button class="pill-opt" onclick="setPill(this, 'card')">💳 Card</button>
+  </div>
+
+  <!-- M-Pesa Fields -->
+  <div id="fields-mpesa">
+    <input class="pay-input" type="tel" placeholder="Phone Number (e.g. 0712345678)"/>
+    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
+  </div>
+
+  <!-- Bank Fields -->
+  <div id="fields-bank" style="display:none;">
+    <input class="pay-input" type="text" placeholder="Full Name"/>
+    <input class="pay-input" type="text" placeholder="Bank Name"/>
+    <input class="pay-input" type="text" placeholder="Account Number"/>
+    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
+  </div>
+
+  <!-- Card Fields -->
+  <div id="fields-card" style="display:none;">
+    <input class="pay-input" type="text" placeholder="Cardholder Name"/>
+    <input class="pay-input" type="text" placeholder="Card Number" maxlength="19"/>
+    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
+  </div>
+
+  <button class="pay-submit" onclick="doTopup()">Confirm Top Up</button>
+</div>
         </div>
 
         <div class="card">

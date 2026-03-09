@@ -194,7 +194,22 @@
     .footer-links{display:flex;gap:1.5rem;}
     .footer-links a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.8rem;transition:color .2s;}
     .footer-links a:hover{color:rgba(255,255,255,.7);}
-    @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}.footer-brand{grid-column:1/-1;}}
+    /* ── MEAL PLANS ── */
+    .meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem;}
+    .meal-card{background:var(--cream);border:1.5px solid rgba(44,26,14,.12);border-radius:14px;padding:1rem .85rem;cursor:pointer;position:relative;transition:all .22s;text-align:center;}
+    .meal-card:hover{border-color:var(--amber);transform:translateY(-2px);}
+    .meal-card.selected{border-color:var(--terra);background:rgba(193,100,60,.06);}
+    .meal-card input[type="radio"]{position:absolute;opacity:0;pointer-events:none;}
+    .meal-tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--terra);display:none;align-items:center;justify-content:center;font-size:.58rem;color:#fff;}
+    .meal-card.selected .meal-tick{display:flex;}
+    .meal-icon{font-size:1.6rem;margin-bottom:.4rem;}
+    .meal-name{font-size:.82rem;font-weight:600;color:var(--bark);margin-bottom:.2rem;}
+    .meal-price{font-size:.75rem;color:var(--terra);font-weight:600;margin-bottom:.35rem;}
+    .meal-desc{font-size:.68rem;color:var(--smoke);line-height:1.45;}
+    @media(max-width:640px){.meal-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:400px){.meal-grid{grid-template-columns:1fr;}}
+
+        @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}.footer-brand{grid-column:1/-1;}}
     @media(max-width:560px){.footer-inner{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;align-items:flex-start;}}
   </style>
 </head>
@@ -203,7 +218,7 @@
 <!-- NAVBAR -->
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="{% url 'home' %}" class="logo">
+    <a href="{% url 'home %]" class="logo">
       <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
       <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
     </a>
@@ -215,15 +230,18 @@
       <li><a href="{% url 'location' %}">Location</a></li>
       <li><a href="{% url 'contact' %}">Contact</a></li>
     </ul>
+    <div class="nav-actions">
+      <a href="{%url 'sign_in'%}" class="btn-ghost-nav">Sign In</a>
+    </div>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-      <a href="{% url 'home' %}">Home</a>
-      <a href="{% url 'about' %}">About</a>
-      <a href="{% url 'spaces' %}">Spaces</a>
-      <a href="{% url 'rooms' %}">Rooms</a>
-      <a href="{% url 'location' %}">Location</a>
-      <a href="{% url 'contact' %}">Contact</a>
+    <a href="{% url 'home' %">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'spaces'%}">Spaces</a>
+    <a href="{% url 'rooms'%}">Rooms</a>
+    <a href="{% url 'location'%}">Location</a>
+    <a href="{% url 'contact'%}">Contact</a>
   </div>
 </nav>
 
@@ -233,8 +251,8 @@
     <span class="section-label">Reservations</span>
     <h1>Book your <em>pod.</em></h1>
     <p>Whether you're at university or college — choose your stay type, pick your pod, and you're home.</p>
+    </div>
   </div>
-</div>
 
 <!-- STEPPER -->
 <div class="stepper-wrap">
@@ -259,10 +277,10 @@
         <h2 class="form-card-title">Guest <em>Information</em></h2>
         <p class="form-card-sub">PodLux is for university and college students. Please provide your details and valid student credentials to proceed.</p>
 
-        <!-- Student notice banner -->
-        <div style="background:rgba(193,100,60,.08);border:1.5px solid rgba(193,100,60,.22);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:.75rem;">
-          <span style="font-size:1.2rem;flex-shrink:0;">🎓</span>
-          <span style="font-size:.82rem;color:var(--bark);line-height:1.5;">Open to university and college students. Whether you're at a university, polytechnic, college, or TVET institution — you're welcome here. Your student ID will be verified upon check-in.</span>
+        <!-- Account + Student notice banners -->
+        <div style="background:rgba(193,100,60,.08);border:1.5px solid rgba(193,100,60,.22);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.4rem;display:flex;align-items:flex-start;gap:.75rem;">
+          <span style="font-size:1.1rem;flex-shrink:0;margin-top:.05rem;">🎓</span>
+          <span style="font-size:.82rem;color:var(--bark);line-height:1.6;">Open to university and college students — including polytechnics, TVET, and technical institutions. Your student ID will be verified upon check-in.</span>
         </div>
 
         <div class="row">
@@ -570,6 +588,64 @@
           </label>
         </div>
 
+        <div class="field-group-label">Meal Plan</div>
+        <p style="font-size:.78rem;color:var(--smoke);margin-bottom:.85rem;line-height:1.6;">Select a meal plan to include with your stay. All plans include access to our fully-equipped canteen.</p>
+        <div class="meal-grid">
+          <label class="meal-card selected" onclick="selectMeal(this,'No Meal Plan','KES 0')">
+            <input type="radio" name="meal" checked/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">🚫</div>
+            <div class="meal-name">No Meal Plan</div>
+            <div class="meal-price">Included</div>
+            <div class="meal-desc">Self-catering. Use the shared kitchen at your own pace.</div>
+          </label>
+          <label class="meal-card" onclick="selectMeal(this,'Breakfast Only','KES 350/day')">
+            <input type="radio" name="meal"/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">☕</div>
+            <div class="meal-name">Breakfast Only</div>
+            <div class="meal-price">KES 350 / day</div>
+            <div class="meal-desc">Daily breakfast 6–9 AM. Eggs, toast, porridge, tea or coffee.</div>
+          </label>
+          <label class="meal-card" onclick="selectMeal(this,'Half Board','KES 750/day')">
+            <input type="radio" name="meal"/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">🍽️</div>
+            <div class="meal-name">Half Board</div>
+            <div class="meal-price">KES 750 / day</div>
+            <div class="meal-desc">Breakfast + dinner daily. Great for students on a budget.</div>
+          </label>
+          <label class="meal-card" onclick="selectMeal(this,'Full Board','KES 1,200/day')">
+            <input type="radio" name="meal"/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">🥘</div>
+            <div class="meal-name">Full Board</div>
+            <div class="meal-price">KES 1,200 / day</div>
+            <div class="meal-desc">All 3 meals daily. Breakfast, lunch & dinner included.</div>
+          </label>
+          <label class="meal-card" onclick="selectMeal(this,'Weekly Meal Bundle','KES 4,500/week')">
+            <input type="radio" name="meal"/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">📦</div>
+            <div class="meal-name">Weekly Bundle</div>
+            <div class="meal-price">KES 4,500 / week</div>
+            <div class="meal-desc">All meals for 7 days. Best value for short-stay students.</div>
+          </label>
+          <label class="meal-card" onclick="selectMeal(this,'Monthly Meal Plan','KES 16,000/month')">
+            <input type="radio" name="meal"/>
+            <div class="meal-tick">✓</div>
+            <div class="meal-icon">📅</div>
+            <div class="meal-name">Monthly Plan</div>
+            <div class="meal-price">KES 16,000 / month</div>
+            <div class="meal-desc">All meals for a full month. Ideal for long-term residents.</div>
+          </label>
+        </div>
+
+        <!-- Selected meal plan note -->
+        <div id="meal-note" style="background:rgba(193,100,60,.07);border:1.5px solid rgba(193,100,60,.18);border-radius:10px;padding:.65rem .9rem;font-size:.78rem;color:var(--bark);margin-bottom:1.25rem;display:none;">
+          <strong>🍽️ Meal Plan Selected:</strong> <span id="meal-note-text"></span>
+        </div>
+
         <div class="field-group-label">Extras & Amenities</div>
         <div class="amenities-grid">
           <label class="amenity" onclick="toggleAmenity(this)"><input type="checkbox"/><div class="amenity-box">✓</div><span class="amenity-name">🍳 Breakfast</span></label>
@@ -665,12 +741,12 @@
     </div>
     <div class="footer-col"><h4>Navigate</h4><ul><li><a href="home.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="spaces.html">Spaces</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="location.html">Location</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div class="footer-col"><h4>Room Types</h4><ul><li><a href="rooms.html">Mixed Dorm</a></li><li><a href="rooms.html">Female-Only Dorm</a></li><li><a href="rooms.html">Private Room</a></li><li><a href="rooms.html">En-Suite Private</a></li><li><a href="rooms.html">Family Room</a></li><li><a href="rooms.html">Deluxe Room</a></li></ul></div>
-    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+254700000000">📞 +254 700 000 000</a></li><li><a href="mailto:hello@podlux.co.ke">✉️ hello@podlux.co.ke</a></li><li><a href="#">💬 WhatsApp Us</a></li><li><a href="location.html">📍 20 Branches</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+254700000000">📞 +254 700 000 000</a></li><li><a href="/cdn-cgi/l/email-protection#2c44494040436c5c4348405954024f43024749">✉️ <span class="__cf_email__" data-cfemail="f39b969f9f9cb3839c979f868bdd909cdd9896">[email&#160;protected]</span></a></li><li><a href="#">💬 WhatsApp Us</a></li><li><a href="location.html">📍 20 Branches</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PodLux Student Hostel. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Policy</a></div></div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   /* ── Navbar scroll ── */
   const nb = document.getElementById('navbar');
   window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 20));
@@ -888,6 +964,25 @@
     input.value = v;
   }
 
+  /* ── Meal plan ── */
+  let mealPlan = 'No Meal Plan';
+  let mealPrice = 'KES 0';
+
+  function selectMeal(el, name, price) {
+    document.querySelectorAll('.meal-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    mealPlan = name;
+    mealPrice = price;
+    const note = document.getElementById('meal-note');
+    const noteText = document.getElementById('meal-note-text');
+    if (name === 'No Meal Plan') {
+      note.style.display = 'none';
+    } else {
+      noteText.textContent = name + ' — ' + price;
+      note.style.display = 'block';
+    }
+  }
+
   /* ── Confirm booking ── */
   function confirmBooking() {
     const ref = 'PLX-' + Math.floor(100000 + Math.random() * 900000);
@@ -895,13 +990,4 @@
     document.getElementById('page4').classList.remove('active');
     for (let i = 1; i <= 4; i++) {
       document.getElementById('step' + i).classList.remove('active');
-      document.getElementById('step' + i).classList.add('done');
-    }
-    document.getElementById('successWrap').classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function resetForm() { location.reload(); }
-</script>
-</body>
-</html>
+      document.getElementByI

@@ -1,113 +1,289 @@
 {% extends "base.html" %}
 
-{% block title %}Rooms{% endblock %}
+{% block title %}About{% endblock %}
 
 {% block content %}
 <main>
 
   <div class="page-hero">
     <div class="page-hero-inner">
-      <span class="section-label">Facilities & Spaces</span>
-      <h1>More than a bed — <em>a whole lifestyle.</em></h1>
-      <p>From rooftop terraces to heated pools, our spaces are designed so you never need to leave. PodLux is your campus, your café, and your community.</p>
+      <span class="section-label">Accommodation</span>
+      <h1>Find your perfect <em>room.</em></h1>
+      <p>From social dorm beds to luxurious deluxe rooms — every space at PodLux is designed with your comfort in mind.</p>
     </div>
   </div>
 
-  <div class="quick-nav"><div class="quick-nav-inner">
-    <a href="#social" class="pill active">Social</a>
-    <a href="#food" class="pill">Food & Drink</a>
-    <a href="#wellness" class="pill">Wellness</a>
-    <a href="#recreation" class="pill">Recreation</a>
-    <a href="#convenience" class="pill">Convenience</a>
-  </div></div>
+  <div class="quick-nav">
+    <div class="quick-nav-inner">
+      <a href="#rooms" class="pill active">All Rooms</a>
+      <a href="#pricing" class="pill">Pricing</a>
+      <a href="#compare" class="pill">Compare</a>
+      <a href="#booking" class="pill">Check Availability</a>
+    </div>
+  </div>
 
-  <section class="section" id="social" style="background:var(--cream);">
+  <section class="section" id="rooms" style="background:var(--cream);">
     <div class="section-inner">
-      <span class="section-label">Social</span>
-      <h2 class="section-title">Connect with your <em>people.</em></h2>
+      <span class="section-label">Our Rooms</span>
+      <h2 class="section-title">Six ways to <em>stay.</em></h2>
       <div class="divider"></div>
-      <div class="spaces-grid">
-        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#e8c0a0,#c87040);">🌇<div class="space-badge badge-fav">Fan Favourite</div></div><div class="space-body"><h3>Rooftop Terrace</h3><p>Our crown jewel — an open-air rooftop with city views, fairy lights, bean bags, and the best sunset spot in the neighbourhood. Perfect for studying, socialising, or just vibing.</p><div class="space-tags"><span class="space-tag">🌇 City Views</span><span class="space-tag">🌙 Open Evenings</span><span class="space-tag">🪑 Bean Bags</span><span class="space-tag">📶 Wi-Fi</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0c0e0,#9070b0);">🛋️</div><div class="space-body"><h3>Common Lounge</h3><p>A cosy, well-furnished living room where students gather, study, and unwind together.</p><div class="space-tags"><span class="space-tag">📺 Smart TV</span><span class="space-tag">📚 Study Area</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#c0d8c0,#608060);">🎭</div><div class="space-body"><h3>Events Space</h3><p>Weekly events, movie nights, game tournaments and open mics — hosted right here.</p><div class="space-tags"><span class="space-tag">🎤 Open Mic</span><span class="space-tag">🎮 Game Nights</span></div></div></div>
+      <div class="rooms-grid">
+
+        <div class="room-card featured">
+          <div class="room-img" style="background:linear-gradient(135deg,#f0d0a0,#c09030);">
+            👑
+            <div class="room-badge badge-best">Best Room</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type-label">Deluxe Room</div>
+            <h3>The Deluxe Experience</h3>
+            <p>Our finest room — king-size bed, rainfall shower, smart TV, Nespresso machine, bathtub, and city views. For students who want the absolute best at an honest price.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">👑 King Bed</span>
+              <span class="amenity-tag">🚿 Rainfall Shower</span>
+              <span class="amenity-tag">📺 Smart TV</span>
+              <span class="amenity-tag">❄️ Air Con</span>
+              <span class="amenity-tag">🛁 Bathtub</span>
+              <span class="amenity-tag">☕ Nespresso</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 6,500</div><div class="price-per">per night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-img" style="background:linear-gradient(135deg,#c0e0d0,#408060);">
+            🛁
+            <div class="room-badge badge-new">New</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type-label">En-Suite Private</div>
+            <h3>Private with En-Suite</h3>
+            <p>A comfortable private room with your own bathroom — privacy and convenience without going full deluxe.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">🛏️ Double Bed</span>
+              <span class="amenity-tag">🚿 En-Suite</span>
+              <span class="amenity-tag">❄️ Air Con</span>
+              <span class="amenity-tag">📶 Wi-Fi</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 4,800</div><div class="price-per">per night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-img" style="background:linear-gradient(135deg,#c0d0e8,#4060a0);">🛏️</div>
+          <div class="room-body">
+            <div class="room-type-label">Private Room</div>
+            <h3>Standard Private</h3>
+            <p>Your own space, your own keys. Clean, well-equipped private room with shared bathroom.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">🛏️ Single/Double</span>
+              <span class="amenity-tag">🔒 Lockable</span>
+              <span class="amenity-tag">📶 Wi-Fi</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 3,200</div><div class="price-per">per night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-img" style="background:linear-gradient(135deg,#e0d0b0,#a08030);">👨‍👩‍👧</div>
+          <div class="room-body">
+            <div class="room-type-label">Family Room</div>
+            <h3>Family Room</h3>
+            <p>Spacious room for families — double bed plus bunk beds, mini-fridge, and extra storage.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">👨‍👩‍👧 Sleeps 4</span>
+              <span class="amenity-tag">🧊 Mini Fridge</span>
+              <span class="amenity-tag">📶 Wi-Fi</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 5,500</div><div class="price-per">per night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-img" style="background:linear-gradient(135deg,#e8c0d8,#b06090);">
+            👩
+            <div class="room-badge badge-ladies">Ladies Only</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type-label">Female-Only Dorm</div>
+            <h3>Ladies' Dorm</h3>
+            <p>Safe, secure dorm exclusively for female students with keycard entry and female-only bathrooms.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">🔐 Keycard</span>
+              <span class="amenity-tag">🔒 Locker</span>
+              <span class="amenity-tag">🚿 Female Bathrooms</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 1,400</div><div class="price-per">per bed/night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-img" style="background:linear-gradient(135deg,#e8c8a8,#c07840);">
+            🛏️
+            <div class="room-badge badge-pop">Most Popular</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type-label">Dorm Bed</div>
+            <h3>Mixed Dorm Bed</h3>
+            <p>The classic experience — meet fellow students in our clean, comfortable mixed dorms. Personal locker, reading light, and power outlet at every bed.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">🔒 Locker</span>
+              <span class="amenity-tag">💡 Reading Light</span>
+              <span class="amenity-tag">🔌 Power Outlet</span>
+              <span class="amenity-tag">📶 Wi-Fi</span>
+            </div>
+            <div class="room-footer">
+              <div><div class="price-amount">KES 1,200</div><div class="price-per">per bed/night</div></div>
+              <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <section class="section" id="food" style="background:var(--sand);">
+  <section class="section" id="pricing" style="background:var(--sand);">
     <div class="section-inner">
-      <span class="section-label">Food & Drink</span>
-      <h2 class="section-title">Eat well, <em>study better.</em></h2>
-      <div class="divider"></div>
-      <div class="spaces-grid">
-        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#f0d0a0,#c09030);">☕<div class="space-badge badge-fav">Most Loved</div></div><div class="space-body"><h3>Kitchen & Café</h3><p>A fully-equipped communal kitchen plus our in-house café serving breakfast, coffee, snacks, and the legendary PodLux mandazi. Open from 6am to 10pm daily.</p><div class="space-tags"><span class="space-tag">☕ Coffee</span><span class="space-tag">🍳 Full Kitchen</span><span class="space-tag">🥐 Breakfast</span><span class="space-tag">🍽️ Meal Plans</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e0f0d0,#70a040);">🌿</div><div class="space-body"><h3>Outdoor Garden</h3><p>An open-air garden with tables and chairs — perfect for eating outside or studying in nature.</p><div class="space-tags"><span class="space-tag">🌿 Fresh Air</span><span class="space-tag">📶 Wi-Fi</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0e8f0,#5090b0);">🛒</div><div class="space-body"><h3>Mini Supermarket</h3><p>Stock up on snacks, drinks, and essentials without leaving the building.</p><div class="space-tags"><span class="space-tag">🛒 Daily Needs</span><span class="space-tag">💳 M-Pesa</span></div></div></div>
+      <div class="centered">
+        <span class="section-label">Pricing</span>
+        <h2 class="section-title">Transparent, honest <em>pricing.</em></h2>
+        <div class="divider"></div>
+      </div>
+      <table class="pricing-table">
+        <thead>
+          <tr><th>Room Type</th><th>Capacity</th><th>Bathroom</th><th>Per Night</th><th>Weekly</th><th>Breakfast</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>⭐ Deluxe Room</td><td>1–2</td><td>Private En-Suite</td><td class="price-cell">KES 6,500</td><td class="price-cell">KES 39,000</td><td><span class="check">✔</span> Included</td></tr>
+          <tr><td>En-Suite Private</td><td>1–2</td><td>Private En-Suite</td><td class="price-cell">KES 4,800</td><td class="price-cell">KES 28,800</td><td><span class="check">✔</span> Included</td></tr>
+          <tr><td>Family Room</td><td>Up to 4</td><td>Shared</td><td class="price-cell">KES 5,500</td><td class="price-cell">KES 33,000</td><td><span class="check">✔</span> Included</td></tr>
+          <tr><td>Private Room</td><td>1</td><td>Shared</td><td class="price-cell">KES 3,200</td><td class="price-cell">KES 19,200</td><td><span class="cross">✘</span> Optional</td></tr>
+          <tr><td>Female-Only Dorm</td><td>Per bed</td><td>Female Shared</td><td class="price-cell">KES 1,400</td><td class="price-cell">KES 8,400</td><td><span class="cross">✘</span> Optional</td></tr>
+          <tr><td>Mixed Dorm Bed</td><td>Per bed</td><td>Shared</td><td class="price-cell">KES 1,200</td><td class="price-cell">KES 7,200</td><td><span class="cross">✘</span> Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="compare" style="background:var(--cream);">
+    <div class="section-inner">
+      <div class="centered">
+        <span class="section-label">Compare</span>
+        <h2 class="section-title">Which room is right <em>for you?</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Feature</th>
+              <th>Dorm</th><th>Female</th><th>Private</th><th>En-Suite</th><th>Family</th><th class="hl">Deluxe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Private Bathroom</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td><td>✘</td><td class="hl">✔</td></tr>
+            <tr><td>Air Conditioning</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td><td>✘</td><td class="hl">✔</td></tr>
+            <tr><td>Personal Locker</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td class="hl">✔</td></tr>
+            <tr><td>Wi-Fi</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td class="hl">✔</td></tr>
+            <tr><td>Smart TV</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td><td class="hl">✔</td></tr>
+            <tr><td>Breakfast</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td><td>✔</td><td class="hl">✔</td></tr>
+            <tr><td>Bathtub</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td class="hl">✔</td></tr>
+            <tr>
+              <td>Price/Night</td>
+              <td>KES 1,200</td><td>KES 1,400</td><td>KES 3,200</td><td>KES 4,800</td><td>KES 5,500</td>
+              <td class="hl" style="color:var(--terra);font-weight:700;font-family:'Playfair Display',serif;">KES 6,500</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="section" id="wellness" style="background:var(--cream);">
+  <section class="section booking-section" id="booking">
     <div class="section-inner">
-      <span class="section-label">Wellness</span>
-      <h2 class="section-title">Take care of <em>yourself.</em></h2>
+      <span class="section-label">Check Availability</span>
+      <h2 class="section-title">Ready to <em>book?</em></h2>
       <div class="divider"></div>
-      <div class="spaces-grid">
-        <div class="space-card wide"><div class="space-img" style="background:linear-gradient(135deg,#a0c8e0,#2060a0);">🏊<div class="space-badge badge-fav">Fan Favourite</div></div><div class="space-body"><h3>Heated Pool & Gym</h3><p>A full-size gym and a heated indoor pool — both open 7 days a week. No extra membership needed. Just show your PodLux key card and you're in.</p><div class="space-tags"><span class="space-tag">🏊 Heated Pool</span><span class="space-tag">💪 Full Gym</span><span class="space-tag">⏰ 5am–11pm</span><span class="space-tag">✅ Included</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e0c0b0,#a06040);">♨️</div><div class="space-body"><h3>Sauna</h3><p>Decompress after exams in our Finnish dry sauna. Pre-booking via front desk required.</p><div class="space-tags"><span class="space-tag">♨️ Dry Sauna</span><span class="space-tag">📅 Book Ahead</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e8d0f0,#9060b0);">💆</div><div class="space-body"><h3>Massage Room</h3><p>Professional massages available on request — the perfect study-week recovery.</p><div class="space-tags"><span class="space-tag">💆 Deep Tissue</span><span class="space-tag">📅 Book Ahead</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="recreation" style="background:var(--sand);">
-    <div class="section-inner">
-      <span class="section-label">Recreation</span>
-      <h2 class="section-title">Play hard, <em>study smart.</em></h2>
-      <div class="divider"></div>
-      <div class="spaces-grid">
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0c0e0,#7050a0);">🎮</div><div class="space-body"><h3>Game Zone</h3><p>PlayStation, pool table, foosball and board games — all free for residents.</p><div class="space-tags"><span class="space-tag">🎮 PlayStation</span><span class="space-tag">🎱 Pool Table</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#1a1a2e,#4020a0);">🎬</div><div class="space-body"><h3>Cinema Room</h3><p>A proper projector screen, surround sound, and recliner seats. Movie nights every Friday.</p><div class="space-tags"><span class="space-tag">📽️ Projector</span><span class="space-tag">🎵 Surround Sound</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="convenience" style="background:var(--cream);">
-    <div class="section-inner">
-      <span class="section-label">Convenience</span>
-      <h2 class="section-title">Everything you <em>need, here.</em></h2>
-      <div class="divider"></div>
-      <div class="spaces-grid">
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#c0c8d0,#607080);">🅿️<div class="space-badge badge-new">New</div></div><div class="space-body"><h3>Basement Parking</h3><p>Secure, CCTV-monitored basement parking for students with vehicles.</p><div class="space-tags"><span class="space-tag">🔒 Secure</span><span class="space-tag">📹 CCTV</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#d0e8d0,#508050);">🧺</div><div class="space-body"><h3>Laundry Room</h3><p>Coin-operated washers and dryers available on every floor, 24 hours a day.</p><div class="space-tags"><span class="space-tag">🧺 24/7</span><span class="space-tag">💳 M-Pesa Pay</span></div></div></div>
-        <div class="space-card"><div class="space-img" style="background:linear-gradient(135deg,#e8e0d0,#a09070);">📦</div><div class="space-body"><h3>Parcel & Storage</h3><p>Secure parcel collection and short-term luggage storage available at reception.</p><div class="space-tags"><span class="space-tag">📦 Parcels</span><span class="space-tag">🧳 Luggage</span></div></div></div>
+      <p class="section-body" style="color:rgba(255,255,255,.45);margin-bottom:2rem;">Fill in your dates and we'll confirm availability instantly.</p>
+      <div class="booking-card">
+        <form id="bookingForm">
+          <div class="booking-grid">
+            <div class="form-group"><label>Check-In Date</label><input type="date" id="checkin" required/></div>
+            <div class="form-group"><label>Check-Out Date</label><input type="date" id="checkout" required/></div>
+            <div class="form-group">
+              <label>Guests</label>
+              <select><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
+            </div>
+            <div class="form-group">
+              <label>Room Type</label>
+              <select>
+                <option>Mixed Dorm Bed</option><option>Female-Only Dorm</option><option>Private Room</option>
+                <option>En-Suite Private</option><option>Family Room</option><option>Deluxe Room</option>
+              </select>
+            </div>
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" required/></div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required/></div>
+          </div>
+          <button type="submit" class="btn-search">Check Availability →</button>
+        </form>
+        <div class="perks">
+          <div class="perk"><span>✅</span> Free cancellation up to 48hrs</div>
+          <div class="perk"><span>💳</span> No payment needed today</div>
+          <div class="perk"><span>📧</span> Instant confirmation by email</div>
+          <div class="perk"><span>🔒</span> Secure &amp; private</div>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="cta-banner">
-    <h2>Ready to experience <em>PodLux spaces?</em></h2>
-    <p>Book your bed and get full access to all facilities from day one.</p>
-    <button class="btn-white" onclick="window.location.href='rooms.html'">Book a Bed Now</button>
+    <h2>Found your perfect <em>room?</em></h2>
+    <p>Book your bed in under 2 minutes — no payment needed today.</p>
+    <button class="btn-white" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Bed Now</button>
   </div>
 
-  <script>
-    const pills = document.querySelectorAll('.pill');
-    const sections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', () => {
-      let cur = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
-      pills.forEach(p => { p.classList.remove('active'); if (p.getAttribute('href') === '#' + cur) p.classList.add('active'); });
-    });
-    pills.forEach(p => p.addEventListener('click', () => { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); }));
-  </script>
-
 </main>
-  <script>
-    const nb=document.getElementById('navbar');
-    window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>20));
-    const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
-    hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');});
-  </script>
+
+<script>
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+  document.getElementById('checkin').addEventListener('change', function() {
+    document.getElementById('checkout').min = this.value;
+  });
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-search');
+    btn.textContent = "✔ Request Sent! We'll confirm by email.";
+    btn.style.background = '#2d7a4f';
+    btn.disabled = true;
+  });
+  const pills = document.querySelectorAll('.pill');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    pills.forEach(p => {
+      p.classList.remove('active');
+      if (p.getAttribute('href') === '#' + cur) p.classList.add('active');
+    });
+  });
+</script>
 
 {% endblock %}
