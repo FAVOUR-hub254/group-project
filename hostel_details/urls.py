@@ -14,22 +14,33 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
+
 from django.urls import path
 from . import views
 
-
-
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('about/', views.about, name='about'),
-    path('home/', views.home, name='home'),
-    path('rooms/', views.rooms, name='rooms'),
-    path('spaces/', views.spaces, name='spaces'),
-    path('location/', views.location, name='location'),
-    path('contact/', views.contact, name='contact'),
-    path('account_preview/', views.account_preview, name='account_preview'),
-    path('after_reg/', views.after_reg, name='after_reg'),
-    path('book_a_bed/', views.book_a_bed, name='book_a_bed'),
-    path('sign_in/', views.sign_in, name='sign_in'),
+
+    # ── Public pages ──────────────────────────────────────
+    path('',            views.home,     name='home'),
+    path('about/',      views.about,    name='about'),
+    path('spaces/',     views.spaces,   name='spaces'),
+    path('rooms/',      views.rooms,    name='rooms'),
+    path('location/',   views.location, name='location'),
+    path('contact/',    views.contact,  name='contact'),
+
+    # ── Booking ───────────────────────────────────────────
+    path('book-a-bed/', views.book_a_bed, name='book_a_bed'),
+
+    # ── Auth ──────────────────────────────────────────────
+    path('sign-in/',    views.sign_in,  name='sign_in'),
+    path('sign-out/',   views.sign_out, name='sign_out'),
+    path('registered/', views.after_reg, name='after_reg'),
+
+    # ── Student Dashboard ─────────────────────────────────
+    path('account/',              views.account,              name='account'),
+    path('account/bookings/',     views.account_bookings,     name='account_bookings'),
+    path('account/transactions/', views.account_transactions, name='account_transactions'),
+
+    # ── AJAX ──────────────────────────────────────────────
+    path('api/availability/', views.check_availability, name='check_availability'),
 ]

@@ -296,19 +296,25 @@
     </div>
 
     <!-- SIGN IN FORM -->
+    <form action="" method="POST"></form>
     <div class="auth-form active" id="signinForm">
       <div class="auth-error" id="signinError">❌ Invalid credentials. Please check your details.</div>
+
       <div class="field">
         <label>Email Address</label>
         <input type="email" id="si-email" placeholder="you@university.ac.ke"/>
         <span class="field-error" id="si-email-err"></span>
       </div>
+
       <div class="field">
-        <label>Hostel Admission Number <span style="font-size:.68rem;text-transform:none;letter-spacing:0;">(your username)</span></label>
-        <input type="text" id="si-admission" placeholder="e.g. PLX-2024-00123"/>
+        <label>Hostel Admission Number
+          <span style="font-size:.68rem;text-transform:none;letter-spacing:0;">(your username)</span></label>
+        <input type="text" name="username"
+               id="si-admission" placeholder="e.g. PLX-2024-00123"/>
         <span class="field-hint">This is your unique PodLux admission number assigned when you checked in.</span>
         <span class="field-error" id="si-admission-err"></span>
       </div>
+
       <div class="field">
         <label>Password</label>
         <div class="pw-wrap">

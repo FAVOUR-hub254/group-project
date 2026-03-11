@@ -12,7 +12,7 @@
     body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bark);display:flex;flex-direction:column;min-height:100vh;}
     main{flex:1;}
 
-    /* ── NAVBAR ── */
+    /* NAVBAR */
     nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(44,26,14,.10);transition:box-shadow .3s,background .3s;}
     nav.scrolled{background:rgba(253,246,238,.95);backdrop-filter:blur(14px);box-shadow:0 4px 32px rgba(44,26,14,.10);}
     .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
@@ -30,10 +30,8 @@
     .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
     .nav-links a.active{color:var(--bark);font-weight:500;}
     .nav-actions{display:flex;align-items:center;gap:.75rem;flex-shrink:0;}
-    .btn-ghost-nav{padding:.45rem 1.1rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;transition:border-color .2s,background .2s;}
+    .btn-ghost-nav{padding:.45rem 1.1rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none;}
     .btn-ghost-nav:hover{border-color:var(--terra);background:rgba(193,100,60,.06);}
-    .btn-cta{padding:.5rem 1.3rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 2px 14px rgba(193,100,60,.30);transition:background .2s,transform .15s;text-decoration:none;}
-    .btn-cta:hover{background:#a8522e;transform:translateY(-1px);}
     .hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;cursor:pointer;border:none;background:none;border-radius:8px;}
     .hamburger span{display:block;width:22px;height:2px;background:var(--bark);border-radius:2px;transition:transform .3s,opacity .3s;}
     .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
@@ -42,11 +40,11 @@
     .mobile-menu{display:none;flex-direction:column;background:var(--cream);border-top:1px solid rgba(44,26,14,.08);padding:.75rem 1.5rem 1.25rem;}
     .mobile-menu.open{display:flex;}
     .mobile-menu a{padding:.75rem .5rem;font-size:1rem;color:var(--smoke);text-decoration:none;border-bottom:1px solid rgba(44,26,14,.06);}
-    .mobile-menu a:hover,.mobile-menu a.active{color:var(--bark);}
+    .mobile-menu a:hover{color:var(--bark);}
     .mobile-menu .mob-cta{margin-top:.75rem;text-align:center;padding:.75rem;border-radius:12px;background:var(--terra);color:#fff;font-weight:500;}
     @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}}
 
-    /* ── PAGE HERO ── */
+    /* PAGE HERO */
     .page-hero{background:linear-gradient(160deg,#FDF6EE 0%,#F5EAD8 50%,#FAEEE0 100%);padding:4rem 2rem 3rem;position:relative;overflow:hidden;}
     .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(193,100,60,.12) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(232,144,74,.08) 0%,transparent 50%);}
     .page-hero-inner{position:relative;z-index:1;max-width:1140px;margin:0 auto;}
@@ -55,10 +53,10 @@
     .page-hero h1 em{font-style:italic;color:var(--terra);}
     .page-hero p{color:var(--smoke);font-size:1rem;line-height:1.75;max-width:500px;}
 
-    /* ── STEPPER ── */
+    /* STEPPER */
     .stepper-wrap{background:var(--sand);border-bottom:1px solid rgba(44,26,14,.08);padding:1.25rem 2rem;position:sticky;top:72px;z-index:90;}
     .stepper{max-width:700px;margin:0 auto;display:flex;align-items:center;}
-    .step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;position:relative;}
+    .step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;position:relative;cursor:pointer;}
     .step::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:1.5px;background:rgba(44,26,14,.12);z-index:0;}
     .step:last-child::after{display:none;}
     .step-num{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(44,26,14,.18);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--smoke);background:var(--cream);position:relative;z-index:1;transition:all .3s;font-weight:500;}
@@ -68,17 +66,16 @@
     .step.active .step-label{color:var(--terra);font-weight:500;}
     .step.done .step-label{color:var(--bark);}
 
-    /* ── FORM LAYOUT ── */
+    /* FORM LAYOUT */
     .form-section{padding:3rem 2rem 5rem;}
-    .form-outer{max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start;}
+    .form-outer{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start;}
     @media(max-width:900px){.form-outer{grid-template-columns:1fr;}}
 
-    /* ── FORM CARD ── */
+    /* FORM CARD */
     .form-card{background:#fff;border-radius:20px;border:1px solid rgba(44,26,14,.08);padding:2rem;box-shadow:0 4px 24px rgba(44,26,14,.06);}
     .form-page{display:none;animation:fadeUp .35s ease;}
     .form-page.active{display:block;}
     @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-
     .form-card-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--bark);margin-bottom:.3rem;}
     .form-card-title em{font-style:italic;color:var(--terra);}
     .form-card-sub{font-size:.83rem;color:var(--smoke);margin-bottom:1.75rem;line-height:1.6;}
@@ -93,7 +90,6 @@
     .field textarea{resize:vertical;min-height:80px;}
     .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
     @media(max-width:560px){.row{grid-template-columns:1fr;}}
-
     .field-group-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:1.5rem 0 .75rem;}
     .field-error{font-size:.72rem;color:#c0392b;margin-top:.3rem;min-height:.9rem;display:block;}
     .field input.invalid,.field select.invalid{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.08)!important;}
@@ -109,10 +105,6 @@
     .stay-card-desc{font-size:.72rem;color:var(--smoke);line-height:1.4;}
     .stay-tick{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--terra);display:none;align-items:center;justify-content:center;font-size:.6rem;color:#fff;}
     .stay-card.selected .stay-tick{display:flex;}
-
-    /* DATE FIELDS */
-    .date-fields{overflow:hidden;transition:max-height .4s ease,opacity .4s ease,margin .3s ease;}
-    .date-fields.hidden{max-height:0!important;opacity:0;pointer-events:none;margin-bottom:0;}
     .stay-extra{animation:fadeUp .35s ease;}
     .stay-extra.hidden{display:none;}
 
@@ -136,11 +128,26 @@
     .amenity.selected .amenity-box{background:var(--terra);border-color:var(--terra);color:#fff;}
     .amenity-name{font-size:.78rem;color:var(--bark);}
 
+    /* MEAL PLANS */
+    .meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem;}
+    .meal-card{background:var(--cream);border:1.5px solid rgba(44,26,14,.12);border-radius:14px;padding:1rem .85rem;cursor:pointer;position:relative;transition:all .22s;text-align:center;}
+    .meal-card:hover{border-color:var(--amber);transform:translateY(-2px);}
+    .meal-card.selected{border-color:var(--terra);background:rgba(193,100,60,.06);}
+    .meal-card input[type="radio"]{position:absolute;opacity:0;pointer-events:none;}
+    .meal-tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--terra);display:none;align-items:center;justify-content:center;font-size:.58rem;color:#fff;}
+    .meal-card.selected .meal-tick{display:flex;}
+    .meal-icon{font-size:1.6rem;margin-bottom:.4rem;}
+    .meal-name{font-size:.82rem;font-weight:600;color:var(--bark);margin-bottom:.2rem;}
+    .meal-price{font-size:.75rem;color:var(--terra);font-weight:600;margin-bottom:.35rem;}
+    .meal-desc{font-size:.68rem;color:var(--smoke);line-height:1.45;}
+    @media(max-width:640px){.meal-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:400px){.meal-grid{grid-template-columns:1fr;}}
+
     /* BUTTONS */
     .btn-row{display:flex;gap:.75rem;margin-top:1.75rem;}
     .btn-primary{padding:.8rem 1.75rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(193,100,60,.30);transition:background .2s,transform .15s;flex:1;}
     .btn-primary:hover{background:#a8522e;transform:translateY(-1px);}
-    .btn-outline{padding:.8rem 1.5rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;transition:border-color .2s,background .2s;}
+    .btn-outline{padding:.8rem 1.5rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none;display:inline-block;}
     .btn-outline:hover{border-color:var(--terra);background:rgba(193,100,60,.05);}
 
     /* PAYMENT METHODS */
@@ -149,7 +156,27 @@
     .pay-method:hover{border-color:var(--amber);}
     .pay-method.selected{border-color:var(--terra);background:rgba(193,100,60,.05);}
 
-    /* ── SIDEBAR ── */
+    /* M-PESA FIELDS */
+    .mpesa-fields{background:rgba(193,100,60,.04);border:1.5px solid rgba(193,100,60,.15);border-radius:14px;padding:1.25rem;margin-bottom:1rem;}
+    .mpesa-fields .field{margin-bottom:.75rem;}
+    .mpesa-fields .field:last-child{margin-bottom:0;}
+    .mpesa-instruction{font-size:.8rem;color:var(--smoke);line-height:1.6;margin-bottom:1rem;}
+    .mpesa-steps{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+    .mpesa-steps li{font-size:.78rem;color:var(--bark);display:flex;align-items:flex-start;gap:.5rem;}
+    .mpesa-steps li::before{content:counter(step);counter-increment:step;min-width:20px;height:20px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:600;flex-shrink:0;margin-top:.05rem;}
+    .mpesa-steps{counter-reset:step;}
+
+    /* BANK TRANSFER FIELDS */
+    .bank-fields{background:rgba(44,26,14,.03);border:1.5px solid rgba(44,26,14,.1);border-radius:14px;padding:1.25rem;margin-bottom:1rem;}
+    .bank-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid rgba(44,26,14,.06);font-size:.83rem;}
+    .bank-row:last-child{border-bottom:none;}
+    .bank-row .blbl{color:var(--smoke);}
+    .bank-row .bval{color:var(--bark);font-weight:500;}
+
+    /* PAY ON ARRIVAL */
+    .arrival-fields{background:rgba(45,122,79,.05);border:1.5px solid rgba(45,122,79,.2);border-radius:14px;padding:1.25rem;margin-bottom:1rem;font-size:.83rem;color:var(--bark);line-height:1.7;}
+
+    /* SIDEBAR */
     .sidebar{display:flex;flex-direction:column;gap:1rem;}
     .summary-card{background:#fff;border-radius:20px;border:1px solid rgba(44,26,14,.08);padding:1.5rem;box-shadow:0 4px 24px rgba(44,26,14,.06);position:sticky;top:160px;}
     .summary-card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--bark);margin-bottom:1rem;}
@@ -160,13 +187,11 @@
     .summary-row.total{margin-top:.5rem;padding-top:.75rem;border-top:2px solid rgba(44,26,14,.1);border-bottom:none;}
     .summary-row.total .lbl{font-weight:600;color:var(--bark);}
     .summary-row.total .val{color:var(--terra);font-size:1rem;font-weight:600;}
-
     .trust-card{background:var(--sand);border-radius:16px;padding:1.25rem;border:1px solid rgba(44,26,14,.08);}
     .trust-item{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--smoke);margin-bottom:.6rem;}
     .trust-item:last-child{margin-bottom:0;}
-    .trust-item span:first-child{font-size:1rem;}
 
-    /* ── SUCCESS ── */
+    /* SUCCESS */
     .success-wrap{display:none;text-align:center;padding:3rem 1rem;}
     .success-wrap.active{display:block;}
     .success-icon{width:72px;height:72px;background:rgba(193,100,60,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.25rem;}
@@ -175,7 +200,7 @@
     .success-wrap p{color:var(--smoke);font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;}
     .booking-ref{display:inline-block;padding:.6rem 1.5rem;background:var(--sand);border:1.5px solid rgba(193,100,60,.3);border-radius:8px;font-family:monospace;color:var(--terra);font-size:1rem;letter-spacing:.15em;margin-bottom:1.5rem;}
 
-    /* ── FOOTER ── */
+    /* FOOTER */
     footer{background:var(--bark);color:rgba(255,255,255,.6);font-size:.875rem;}
     .footer-inner{max-width:1280px;margin:0 auto;padding:3.5rem 2rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;}
     .footer-brand .logo-name{color:#fff;}.footer-brand .logo-name em{color:var(--amber);}
@@ -194,31 +219,15 @@
     .footer-links{display:flex;gap:1.5rem;}
     .footer-links a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.8rem;transition:color .2s;}
     .footer-links a:hover{color:rgba(255,255,255,.7);}
-    /* ── MEAL PLANS ── */
-    .meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem;}
-    .meal-card{background:var(--cream);border:1.5px solid rgba(44,26,14,.12);border-radius:14px;padding:1rem .85rem;cursor:pointer;position:relative;transition:all .22s;text-align:center;}
-    .meal-card:hover{border-color:var(--amber);transform:translateY(-2px);}
-    .meal-card.selected{border-color:var(--terra);background:rgba(193,100,60,.06);}
-    .meal-card input[type="radio"]{position:absolute;opacity:0;pointer-events:none;}
-    .meal-tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--terra);display:none;align-items:center;justify-content:center;font-size:.58rem;color:#fff;}
-    .meal-card.selected .meal-tick{display:flex;}
-    .meal-icon{font-size:1.6rem;margin-bottom:.4rem;}
-    .meal-name{font-size:.82rem;font-weight:600;color:var(--bark);margin-bottom:.2rem;}
-    .meal-price{font-size:.75rem;color:var(--terra);font-weight:600;margin-bottom:.35rem;}
-    .meal-desc{font-size:.68rem;color:var(--smoke);line-height:1.45;}
-    @media(max-width:640px){.meal-grid{grid-template-columns:repeat(2,1fr);}}
-    @media(max-width:400px){.meal-grid{grid-template-columns:1fr;}}
-
-        @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}.footer-brand{grid-column:1/-1;}}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}.footer-brand{grid-column:1/-1;}}
     @media(max-width:560px){.footer-inner{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;align-items:flex-start;}}
   </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="{% url 'home %]" class="logo">
+    <a href="{% url 'home' %}" class="logo">
       <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
       <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
     </a>
@@ -231,44 +240,40 @@
       <li><a href="{% url 'contact' %}">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="{%url 'sign_in'%}" class="btn-ghost-nav">Sign In</a>
+      <a href="{% url 'sign_in' %}" class="btn-ghost-nav">Sign In</a>
     </div>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="{% url 'home' %">Home</a>
-    <a href="{% url 'about' %}">About</a>
-    <a href="{% url 'spaces'%}">Spaces</a>
-    <a href="{% url 'rooms'%}">Rooms</a>
-    <a href="{% url 'location'%}">Location</a>
-    <a href="{% url 'contact'%}">Contact</a>
+     <a href="{% url 'home' %}">Home</a>
+     <a href="{%  url 'about' %}">About</a>
+     <a href="{% url 'spaces' %}">Spaces</a>
+     <a href="{% url 'rooms' %}">Rooms</a>
+     <a href="{% url 'location' %}">Location</a>
+     <a href="{% url 'contact' %}">Contact</a>
   </div>
 </nav>
 
-<!-- PAGE HERO -->
 <div class="page-hero">
   <div class="page-hero-inner">
     <span class="section-label">Reservations</span>
     <h1>Book your <em>pod.</em></h1>
     <p>Whether you're at university or college — choose your stay type, pick your pod, and you're home.</p>
-    </div>
   </div>
+</div>
 
-<!-- STEPPER -->
 <div class="stepper-wrap">
   <div class="stepper">
-    <div class="step active" id="step1"><div class="step-num">1</div><div class="step-label">Guest</div></div>
-    <div class="step" id="step2"><div class="step-num">2</div><div class="step-label">Stay</div></div>
-    <div class="step" id="step3"><div class="step-num">3</div><div class="step-label">Pod</div></div>
-    <div class="step" id="step4"><div class="step-num">4</div><div class="step-label">Payment</div></div>
+    <div class="step active" id="step1" onclick="goTo(1)"><div class="step-num">1</div><div class="step-label">Guest</div></div>
+    <div class="step" id="step2" onclick="goTo(2)"><div class="step-num">2</div><div class="step-label">Stay</div></div>
+    <div class="step" id="step3" onclick="goTo(3)"><div class="step-num">3</div><div class="step-label">Pod</div></div>
+    <div class="step" id="step4" onclick="goTo(4)"><div class="step-num">4</div><div class="step-label">Payment</div></div>
   </div>
 </div>
 
 <main>
 <section class="form-section">
   <div class="form-outer">
-
-    <!-- LEFT: FORM CARD -->
     <div class="form-card">
 
       <!-- PAGE 1: GUEST INFO -->
@@ -276,66 +281,99 @@
         <div class="divider-line"></div>
         <h2 class="form-card-title">Guest <em>Information</em></h2>
         <p class="form-card-sub">PodLux is for university and college students. Please provide your details and valid student credentials to proceed.</p>
-
-        <!-- Account + Student notice banners -->
         <div style="background:rgba(193,100,60,.08);border:1.5px solid rgba(193,100,60,.22);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.4rem;display:flex;align-items:flex-start;gap:.75rem;">
           <span style="font-size:1.1rem;flex-shrink:0;margin-top:.05rem;">🎓</span>
           <span style="font-size:.82rem;color:var(--bark);line-height:1.6;">Open to university and college students — including polytechnics, TVET, and technical institutions. Your student ID will be verified upon check-in.</span>
         </div>
-
         <div class="row">
+
           <div class="field">
-            <label>First Name <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="f-firstname" placeholder="e.g. Amara" required/>
-            <div class="field-error" id="err-firstname"></div>
+            <label>First Name
+              <span style="color:var(--terra);">*</span>
+          </label>
+            <input type="text" name="first_name"
+                   id="f-firstname" placeholder="e.g. Amara" required>
+            <span class="field-error" id="err-firstname"></span>
           </div>
+
           <div class="field">
-            <label>Last Name <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="f-lastname" placeholder="e.g. Wanjiru" required/>
-            <div class="field-error" id="err-lastname"></div>
+            <label>Last Name
+            <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="text" name="last_name"
+                   id="f-lastname" placeholder="e.g. Wanjiru" required>
+            <span class="field-error" id="err-lastname"></span>
           </div>
+
+          <div class="field">
+            <label>Email Address
+             <span style="color:var(--terra);">*</span>
+            </label>
+             <input type="email" name="email"
+                 id="f-email" placeholder="Enter your Email" required>
+          <span class="field-error" id="err-email"></span>
+          </div>
+
         </div>
         <div class="field">
-          <label>Email Address <span style="color:var(--terra);">*</span></label>
-          <input type="email" id="f-email" placeholder="preferably your university email" required/>
-          <div class="field-error" id="err-email"></div>
+          <label>Email Address
+            <span style="color:var(--terra);">*</span>
+          </label>
+          <input type="email" name="u_email"
+                 id="f-u_email" placeholder="preferably your university email" required>
+          <span class="field-error" id="err-u_email"></span>
         </div>
+
         <div class="field">
-          <label>Phone Number <span style="color:var(--terra);">*</span></label>
-          <input type="tel" id="f-phone" placeholder="+254 700 000 000" required/>
-          <div class="field-error" id="err-phone"></div>
+          <label>Phone Number
+            <span style="color:var(--terra);">*</span>
+          </label>
+          <input type="tel" name="phone"
+                 id="f-phone" placeholder="+254 700 000 000" required>
+          <span class="field-error" id="err-phone"></span>
         </div>
+
         <div class="field">
-          <label>Nationality <span style="color:var(--terra);">*</span></label>
-          <select id="f-nationality" required>
+          <label>Nationality
+            <span style="color:var(--terra);">*</span>
+          </label>
+          <select id="f-nationality">
             <option value="">Select country</option>
-            <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
-            <option>Nigeria</option><option>Ghana</option><option>South Africa</option>
-            <option>United Kingdom</option><option>United States</option><option>Other</option>
-          </select>
-          <div class="field-error" id="err-nationality"></div>
+            <option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Other</option></select>
+          <span class="field-error" id="err-nationality"></span>
         </div>
 
-        <!-- Student credentials section -->
         <div class="field-group-label" style="margin-top:1.6rem;">Student Credentials</div>
-
         <div class="field">
-          <label>University / College / Institution <span style="color:var(--terra);">*</span></label>
-          <input type="text" id="f-university" placeholder="e.g. University of Nairobi, Kenya Polytechnic, Mombasa Technical…" required/>
-          <div class="field-error" id="err-university"></div>
+          <label>University / College / Institution
+            <span style="color:var(--terra);">*</span>
+          </label>
+          <input type="text" name="institute"
+                 id="f-university" placeholder="e.g. University of Nairobi, Kenya Polytechnic…"/>
+          <span class="field-error" id="err-university"></span>
         </div>
+
         <div class="row">
           <div class="field">
-            <label>Course / Programme <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="f-course" placeholder="e.g. BSc. Computer Science, Diploma in Nursing…" required/>
-            <div class="field-error" id="err-course"></div>
+            <label>Course / Programme
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="text" name="course"
+                   id="f-course" placeholder="e.g. BSc. Computer Science…"/>
+            <span class="field-error" id="err-course"></span>
           </div>
+
           <div class="field">
             <label>Year of Study <span style="color:var(--terra);">*</span></label>
-            <select id="f-year" required>
+            <select id="f-year">
               <option value="">Select year</option>
-              <option>Year 1</option><option>Year 2</option><option>Year 3</option>
-              <option>Year 4</option><option>Year 5</option>
+              <option>Year 1</option>
+              <option>Year 2</option>
+              <option>Year 3</option>
+              <option>Year 4</option>
+              <option>Year 5</option>
+              <option>Year 6</option>
+              <option>Year 7</option>
               <option>Postgraduate / Masters</option>
               <option>PhD Candidate</option>
               <option>Diploma – Year 1</option>
@@ -344,20 +382,28 @@
               <option>Certificate Programme</option>
               <option>TVET / Artisan Programme</option>
             </select>
-            <div class="field-error" id="err-year"></div>
+            <span class="field-error" id="err-year"></span>
           </div>
+
         </div>
         <div class="field">
-          <label>University Student ID Number <span style="color:var(--terra);">*</span></label>
-          <input type="text" id="f-studentid" placeholder="e.g. UON/2022/12345 or COL/2023/001" required/>
-          <div class="field-error" id="err-studentid"></div>
+          <label>Student ID Number
+            <span style="color:var(--terra);">*</span>
+          </label>
+          <input type="text" name="id"
+                 id="f-studentid" placeholder="e.g. UON/2022/12345"/>
+          <span class="field-error" id="err-studentid"></span>
         </div>
 
-        <div class="field"><label>Special Requests <span style="font-style:italic;text-transform:none;letter-spacing:0;">(optional)</span></label><textarea placeholder="Dietary needs, accessibility requirements…"></textarea></div>
+        <div class="field">
+          <label>Special Requests <em style="text-transform:none;letter-spacing:0;font-weight:400;">(optional)</em></label>
+          <textarea placeholder="Dietary needs, accessibility requirements…"></textarea>
+        </div>
 
         <div class="btn-row">
           <button class="btn-primary" onclick="validatePage1()">Continue to Stay →</button>
         </div>
+
       </div>
 
       <!-- PAGE 2: STAY -->
@@ -365,7 +411,6 @@
         <div class="divider-line"></div>
         <h2 class="form-card-title">Your <em>Stay</em></h2>
         <p class="form-card-sub">Select your stay type. Additional student verification is required for each option.</p>
-
         <div class="field-group-label">Stay Type</div>
         <div class="stay-type-grid">
           <label class="stay-card" id="card-resident" onclick="selectStay('resident')">
@@ -383,17 +428,21 @@
             <div class="stay-card-desc">Short-term stay for attachments, placements, field trips, or college programmes.</div>
           </label>
         </div>
-        <div class="field-error" id="err-stay-type" style="margin-bottom:.75rem;"></div>
+      </div>
+        <span class="field-error" id="err-stay-type" style="display:block;margin-bottom:.75rem;"></span>
 
         <!-- RESIDENT FIELDS -->
         <div class="stay-extra hidden" id="resident-fields">
           <div style="background:rgba(193,100,60,.07);border:1.5px solid rgba(193,100,60,.20);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.25rem;display:flex;align-items:flex-start;gap:.7rem;">
             <span style="font-size:1.1rem;flex-shrink:0;">🏫</span>
-            <span style="font-size:.81rem;color:var(--bark);line-height:1.55;">Resident stays are open to university, college, polytechnic, and TVET students enrolled for a full semester or academic year. Please provide your enrollment details below.</span>
+            <span style="font-size:.81rem;color:var(--bark);line-height:1.55;">Resident stays are open to university, college, polytechnic, and TVET students enrolled for a full semester or academic year.</span>
           </div>
+
           <div class="field-group-label">Enrollment Verification</div>
           <div class="field">
-            <label>Enrollment Status <span style="color:var(--terra);">*</span></label>
+            <label>Enrollment Status
+              <span style="color:var(--terra);">*</span>
+            </label>
             <select id="s-enrollment">
               <option value="">Select status</option>
               <option>Full-time University Student</option>
@@ -405,21 +454,32 @@
               <option>Postgraduate / Masters</option>
               <option>PhD Candidate</option>
             </select>
-            <div class="field-error" id="err-enrollment"></div>
+            <span class="field-error" id="err-enrollment"></span>
           </div>
+
           <div class="field">
-            <label>Academic Institution <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="s-res-university" placeholder="e.g. Kenyatta University, Nairobi Technical, Kenya Polytechnic..."/>
-            <div class="field-error" id="err-res-university"></div>
+            <label>Academic Institution
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="text" name="institute"
+                   id="s-res-university" placeholder="e.g. Kenyatta University…"/>
+            <span class="field-error" id="err-res-university"></span>
           </div>
+
           <div class="row">
             <div class="field">
-              <label>Student ID No. <span style="color:var(--terra);">*</span></label>
-              <input type="text" id="s-res-studentid" placeholder="e.g. KU/2022/00123 or NTC/2023/456"/>
-              <div class="field-error" id="err-res-studentid"></div>
+              <label>Student ID No.
+                <span style="color:var(--terra);">*</span>
+              </label>
+              <input type="text" name="id"
+                     id="s-res-studentid" placeholder="e.g. KU/2022/00123"/>
+              <span class="field-error" id="err-res-studentid"></span>
             </div>
+
             <div class="field">
-              <label>Academic Year <span style="color:var(--terra);">*</span></label>
+              <label>Academic Year
+                <span style="color:var(--terra);">*</span>
+              </label>
               <select id="s-res-acadyear">
                 <option value="">Select year</option>
                 <option>2023 / 2024</option>
@@ -427,11 +487,14 @@
                 <option>2025 / 2026</option>
                 <option>2026 / 2027</option>
               </select>
-              <div class="field-error" id="err-res-acadyear"></div>
+              <span class="field-error" id="err-res-acadyear"></span>
             </div>
           </div>
+
           <div class="field">
-            <label>Semester / Term <span style="color:var(--terra);">*</span></label>
+            <label>Semester / Term
+              <span style="color:var(--terra);">*</span>
+            </label>
             <select id="s-res-semester">
               <option value="">Select semester</option>
               <option>Semester 1</option>
@@ -441,28 +504,34 @@
               <option>Trimester 3</option>
               <option>Full Year</option>
             </select>
-            <div class="field-error" id="err-res-semester"></div>
+            <span class="field-error" id="err-res-semester"></span>
           </div>
+
           <div class="field-group-label">Stay Dates</div>
           <div class="field">
-            <label>Check-in Date <span style="color:var(--terra);">*</span></label>
-            <input type="date" id="checkin" onchange="updateSummary()"/>
-            <div class="field-error" id="err-checkin"></div>
+            <label>Check-in Date
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="date" name="resident_in"
+                   id="checkin" onchange="updateSummary()"/>
+            <span class="field-error" id="err-checkin"></span>
           </div>
-          <div style="background:var(--sand);border-radius:10px;padding:.7rem .9rem;font-size:.78rem;color:var(--smoke);margin-bottom:1rem;line-height:1.5;">
-            📌 As a resident, your stay is open-ended. No check-out date is required — simply notify us when you are ready to leave.
-          </div>
+
+          <div style="background:var(--sand);border-radius:10px;padding:.7rem .9rem;font-size:.78rem;color:var(--smoke);margin-bottom:1rem;line-height:1.5;">📌 As a resident, your stay is open-ended. No check-out date is required.</div>
         </div>
 
         <!-- STUDENT ON THE MOVE FIELDS -->
         <div class="stay-extra hidden" id="student-fields">
           <div style="background:rgba(193,100,60,.07);border:1.5px solid rgba(193,100,60,.20);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.25rem;display:flex;align-items:flex-start;gap:.7rem;">
             <span style="font-size:1.1rem;flex-shrink:0;">📋</span>
-            <span style="font-size:.81rem;color:var(--bark);line-height:1.55;">This option is for university or college students on industrial attachment, internship, field placement, or a short academic trip. A letter or attachment form from your institution may be required at check-in.</span>
+            <span style="font-size:.81rem;color:var(--bark);line-height:1.55;">For students on industrial attachment, internship, field placement, or a short academic trip. A letter from your institution may be required at check-in.</span>
           </div>
+
           <div class="field-group-label">Placement / Attachment Details</div>
           <div class="field">
-            <label>Purpose of Stay <span style="color:var(--terra);">*</span></label>
+            <label>Purpose of Stay
+              <span style="color:var(--terra);">*</span>
+            </label>
             <select id="s-purpose">
               <option value="">Select purpose</option>
               <option>Industrial Attachment / Internship</option>
@@ -472,46 +541,74 @@
               <option>Conference / Seminar</option>
               <option>Other Academic Activity</option>
             </select>
-            <div class="field-error" id="err-purpose"></div>
+            <span class="field-error" id="err-purpose"></span>
           </div>
+
           <div class="field">
-            <label>Sending Institution <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="s-mot-university" placeholder="e.g. University of Nairobi, Nairobi Technical, Kenya Polytechnic..."/>
-            <div class="field-error" id="err-mot-university"></div>
+            <label>Sending Institution
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="text" name="institute"
+                   id="s-mot-university"
+                   placeholder="e.g. University of Nairobi…"/>
+            <span class="field-error" id="err-mot-university"></span>
           </div>
+
           <div class="row">
             <div class="field">
-              <label>Student ID No. <span style="color:var(--terra);">*</span></label>
-              <input type="text" id="s-mot-studentid" placeholder="e.g. UON/2023/45678 or NTC/2023/789"/>
-              <div class="field-error" id="err-mot-studentid"></div>
+              <label>Student ID No.
+                <span style="color:var(--terra);">*</span>
+              </label>
+              <input type="text" name="s_id"
+                     id="s-mot-studentid" placeholder="e.g. UON/2023/45678"/>
+              <span class="field-error" id="err-mot-studentid"></span>
             </div>
+
             <div class="field">
-              <label>Host Organisation <span style="color:var(--terra);">*</span></label>
-              <input type="text" id="s-host" placeholder="Where you are placed / visiting"/>
-              <div class="field-error" id="err-host"></div>
+              <label>Host Organisation
+                <span style="color:var(--terra);">*</span>
+              </label>
+              <input type="text" name="host"
+                     id="s-host" placeholder="Where you are placed"/>
+              <span class="field-error" id="err-host"></span>
             </div>
           </div>
-          <div class="field">
-            <label>Supervisor / Coordinator Name <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="s-supervisor" placeholder="Name of your academic supervisor"/>
-            <div class="field-error" id="err-supervisor"></div>
+
+          <div class="field"><label>Supervisor Name
+            <span style="color:var(--terra);">*</span>
+          </label>
+            <input type="text" name="s_name"
+                   id="s-supervisor" placeholder="Academic supervisor name"/>
+            <span class="field-error" id="err-supervisor"></span>
           </div>
+
           <div class="field">
-            <label>Supervisor / Institution Email <span style="color:var(--terra);">*</span></label>
-            <input type="email" id="s-supervisor-email" placeholder="supervisor@university.ac.ke"/>
-            <div class="field-error" id="err-supervisor-email"></div>
+            <label>Supervisor Email
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="email" name="s_email"
+                   id="s-supervisor-email" placeholder="supervisor@university.ac.ke"/>
+            <span class="field-error" id="err-supervisor-email"></span>
           </div>
+
           <div class="field-group-label">Stay Dates</div>
           <div class="row">
             <div class="field">
-              <label>Check-in Date <span style="color:var(--terra);">*</span></label>
-              <input type="date" id="checkin-mot" onchange="updateSummary()"/>
-              <div class="field-error" id="err-checkin-mot"></div>
+              <label>Check-in Date
+                <span style="color:var(--terra);">*</span>
+              </label>
+              <input type="date" name="i_date"
+                     id="checkin-mot" onchange="updateSummary()"/>
+              <span class="field-error" id="err-checkin-mot"></span>
             </div>
+
             <div class="field">
-              <label>Check-out Date <span style="color:var(--terra);">*</span></label>
-              <input type="date" id="checkout" onchange="updateSummary()"/>
-              <div class="field-error" id="err-checkout"></div>
+              <label>Check-out Date
+                <span style="color:var(--terra);">*</span>
+              </label>
+              <input type="date" name="o_date"
+                     id="checkout" onchange="updateSummary()"/>
+              <span class="field-error" id="err-checkout"></span>
             </div>
           </div>
         </div>
@@ -520,25 +617,31 @@
         <div class="stay-extra hidden" id="common-fields">
           <div class="field">
             <label>Number of Guests</label>
-            <select id="s-guests" onchange="updateSummary()">
-              <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option>
-            </select>
+            <input type="number" name="guests"
+                   id="s-guests" onchange="updateSummary()">
+            <span class="field_error" id="err-guest"></span>
           </div>
+
           <div class="field">
-            <label>Preferred Branch / Location <span style="color:var(--terra);">*</span></label>
+            <label>Preferred Branch
+              <span style="color:var(--terra);">*</span>
+            </label>
             <select id="s-branch">
               <option value="">Select branch</option>
-              <option>Westlands, Nairobi</option><option>Karen, Nairobi</option>
-              <option>Thika Road</option><option>Kilimani</option><option>Kisumu CBD</option>
+              <option>Westlands, Nairobi</option>
+              <option>Karen, Nairobi</option>
+              <option>Thika Road</option>
+              <option>Kilimani</option>
+              <option>Kisumu CBD</option>
               <option>Mombasa Road</option>
             </select>
-            <div class="field-error" id="err-branch"></div>
+            <span class="field-error" id="err-branch"></span>
           </div>
         </div>
 
         <div class="btn-row">
           <button class="btn-outline" onclick="goTo(1)">← Back</button>
-          <button class="btn-primary" onclick="validatePage2()">Continue to Pod &#8594;</button>
+          <button class="btn-primary" onclick="validatePage2()">Continue to Pod →</button>
         </div>
       </div>
 
@@ -547,106 +650,29 @@
         <div class="divider-line"></div>
         <h2 class="form-card-title">Choose your <em>Pod</em></h2>
         <p class="form-card-sub">Pick a pod type and any extras you'd like included.</p>
-
         <div class="field-group-label">Pod Type</div>
         <div class="pod-grid">
-          <label class="pod-card selected" onclick="selectPod(this, 'Mixed Dorm Bed', 1200)">
-            <input type="radio" name="pod" checked/>
-            <div class="pod-card-icon">🛏️</div>
-            <span class="pod-card-name">Mixed Dorm Bed</span>
-            <span class="pod-card-price">KES 1,200/night</span>
-          </label>
-          <label class="pod-card" onclick="selectPod(this, 'Female-Only Dorm', 1400)">
-            <input type="radio" name="pod"/>
-            <div class="pod-card-icon">🌸</div>
-            <span class="pod-card-name">Female-Only Dorm</span>
-            <span class="pod-card-price">KES 1,400/night</span>
-          </label>
-          <label class="pod-card" onclick="selectPod(this, 'Private Room', 3200)">
-            <input type="radio" name="pod"/>
-            <div class="pod-card-icon">🔑</div>
-            <span class="pod-card-name">Private Room</span>
-            <span class="pod-card-price">KES 3,200/night</span>
-          </label>
-          <label class="pod-card" onclick="selectPod(this, 'En-Suite Private', 4500)">
-            <input type="radio" name="pod"/>
-            <div class="pod-card-icon">🛁</div>
-            <span class="pod-card-name">En-Suite Private</span>
-            <span class="pod-card-price">KES 4,500/night</span>
-          </label>
-          <label class="pod-card" onclick="selectPod(this, 'Family Room', 5500)">
-            <input type="radio" name="pod"/>
-            <div class="pod-card-icon">👨‍👩‍👧</div>
-            <span class="pod-card-name">Family Room</span>
-            <span class="pod-card-price">KES 5,500/night</span>
-          </label>
-          <label class="pod-card" onclick="selectPod(this, 'Deluxe Room', 6500)">
-            <input type="radio" name="pod"/>
-            <div class="pod-card-icon">👑</div>
-            <span class="pod-card-name">Deluxe Room</span>
-            <span class="pod-card-price">KES 6,500/night</span>
-          </label>
+          <label class="pod-card selected" onclick="selectPod(this,'Mixed Dorm Bed',1200)"><input type="radio" name="pod" checked/><div class="pod-card-icon">🛏️</div><span class="pod-card-name">Mixed Dorm Bed</span><span class="pod-card-price">KES 1,200/night</span></label>
+          <label class="pod-card" onclick="selectPod(this,'Female-Only Dorm',1400)"><input type="radio" name="pod"/><div class="pod-card-icon">🌸</div><span class="pod-card-name">Female-Only Dorm</span><span class="pod-card-price">KES 1,400/night</span></label>
+          <label class="pod-card" onclick="selectPod(this,'Private Room',3200)"><input type="radio" name="pod"/><div class="pod-card-icon">🔑</div><span class="pod-card-name">Private Room</span><span class="pod-card-price">KES 3,200/night</span></label>
+          <label class="pod-card" onclick="selectPod(this,'En-Suite Private',4500)"><input type="radio" name="pod"/><div class="pod-card-icon">🛁</div><span class="pod-card-name">En-Suite Private</span><span class="pod-card-price">KES 4,500/night</span></label>
+          <label class="pod-card" onclick="selectPod(this,'Family Room',5500)"><input type="radio" name="pod"/><div class="pod-card-icon">👨‍👩‍👧</div><span class="pod-card-name">Family Room</span><span class="pod-card-price">KES 5,500/night</span></label>
+          <label class="pod-card" onclick="selectPod(this,'Deluxe Room',6500)"><input type="radio" name="pod"/><div class="pod-card-icon">👑</div><span class="pod-card-name">Deluxe Room</span><span class="pod-card-price">KES 6,500/night</span></label>
         </div>
 
         <div class="field-group-label">Meal Plan</div>
-        <p style="font-size:.78rem;color:var(--smoke);margin-bottom:.85rem;line-height:1.6;">Select a meal plan to include with your stay. All plans include access to our fully-equipped canteen.</p>
+        <p style="font-size:.78rem;color:var(--smoke);margin-bottom:.85rem;line-height:1.6;">Select a meal plan to include with your stay.</p>
         <div class="meal-grid">
-          <label class="meal-card selected" onclick="selectMeal(this,'No Meal Plan','KES 0')">
-            <input type="radio" name="meal" checked/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">🚫</div>
-            <div class="meal-name">No Meal Plan</div>
-            <div class="meal-price">Included</div>
-            <div class="meal-desc">Self-catering. Use the shared kitchen at your own pace.</div>
-          </label>
-          <label class="meal-card" onclick="selectMeal(this,'Breakfast Only','KES 350/day')">
-            <input type="radio" name="meal"/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">☕</div>
-            <div class="meal-name">Breakfast Only</div>
-            <div class="meal-price">KES 350 / day</div>
-            <div class="meal-desc">Daily breakfast 6–9 AM. Eggs, toast, porridge, tea or coffee.</div>
-          </label>
-          <label class="meal-card" onclick="selectMeal(this,'Half Board','KES 750/day')">
-            <input type="radio" name="meal"/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">🍽️</div>
-            <div class="meal-name">Half Board</div>
-            <div class="meal-price">KES 750 / day</div>
-            <div class="meal-desc">Breakfast + dinner daily. Great for students on a budget.</div>
-          </label>
-          <label class="meal-card" onclick="selectMeal(this,'Full Board','KES 1,200/day')">
-            <input type="radio" name="meal"/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">🥘</div>
-            <div class="meal-name">Full Board</div>
-            <div class="meal-price">KES 1,200 / day</div>
-            <div class="meal-desc">All 3 meals daily. Breakfast, lunch & dinner included.</div>
-          </label>
-          <label class="meal-card" onclick="selectMeal(this,'Weekly Meal Bundle','KES 4,500/week')">
-            <input type="radio" name="meal"/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">📦</div>
-            <div class="meal-name">Weekly Bundle</div>
-            <div class="meal-price">KES 4,500 / week</div>
-            <div class="meal-desc">All meals for 7 days. Best value for short-stay students.</div>
-          </label>
-          <label class="meal-card" onclick="selectMeal(this,'Monthly Meal Plan','KES 16,000/month')">
-            <input type="radio" name="meal"/>
-            <div class="meal-tick">✓</div>
-            <div class="meal-icon">📅</div>
-            <div class="meal-name">Monthly Plan</div>
-            <div class="meal-price">KES 16,000 / month</div>
-            <div class="meal-desc">All meals for a full month. Ideal for long-term residents.</div>
-          </label>
+          <label class="meal-card selected" onclick="selectMeal(this,'No Meal Plan','Included')"><input type="radio" name="meal" checked/><div class="meal-tick">✓</div><div class="meal-icon">🚫</div><div class="meal-name">No Meal Plan</div><div class="meal-price">Included</div><div class="meal-desc">Self-catering. Use the shared kitchen at your own pace.</div></label>
+          <label class="meal-card" onclick="selectMeal(this,'Breakfast Only','KES 350/day')"><input type="radio" name="meal"/><div class="meal-tick">✓</div><div class="meal-icon">☕</div><div class="meal-name">Breakfast Only</div><div class="meal-price">KES 350 / day</div><div class="meal-desc">Daily breakfast 6–9 AM. Eggs, toast, porridge, tea or coffee.</div></label>
+          <label class="meal-card" onclick="selectMeal(this,'Half Board','KES 750/day')"><input type="radio" name="meal"/><div class="meal-tick">✓</div><div class="meal-icon">🍽️</div><div class="meal-name">Half Board</div><div class="meal-price">KES 750 / day</div><div class="meal-desc">Breakfast + dinner daily. Great for students on a budget.</div></label>
+          <label class="meal-card" onclick="selectMeal(this,'Full Board','KES 1,200/day')"><input type="radio" name="meal"/><div class="meal-tick">✓</div><div class="meal-icon">🥘</div><div class="meal-name">Full Board</div><div class="meal-price">KES 1,200 / day</div><div class="meal-desc">All 3 meals daily. Breakfast, lunch &amp; dinner included.</div></label>
+          <label class="meal-card" onclick="selectMeal(this,'Weekly Bundle','KES 4,500/week')"><input type="radio" name="meal"/><div class="meal-tick">✓</div><div class="meal-icon">📦</div><div class="meal-name">Weekly Bundle</div><div class="meal-price">KES 4,500 / week</div><div class="meal-desc">All meals for 7 days. Best value for short-stay students.</div></label>
+          <label class="meal-card" onclick="selectMeal(this,'Monthly Plan','KES 16,000/month')"><input type="radio" name="meal"/><div class="meal-tick">✓</div><div class="meal-icon">📅</div><div class="meal-name">Monthly Plan</div><div class="meal-price">KES 16,000 / month</div><div class="meal-desc">All meals for a full month. Ideal for long-term residents.</div></label>
         </div>
+        <div id="meal-note" style="background:rgba(193,100,60,.07);border:1.5px solid rgba(193,100,60,.18);border-radius:10px;padding:.65rem .9rem;font-size:.78rem;color:var(--bark);margin-bottom:1.25rem;display:none;"><strong>🍽️ Meal Plan Selected:</strong> <span id="meal-note-text"></span></div>
 
-        <!-- Selected meal plan note -->
-        <div id="meal-note" style="background:rgba(193,100,60,.07);border:1.5px solid rgba(193,100,60,.18);border-radius:10px;padding:.65rem .9rem;font-size:.78rem;color:var(--bark);margin-bottom:1.25rem;display:none;">
-          <strong>🍽️ Meal Plan Selected:</strong> <span id="meal-note-text"></span>
-        </div>
-
-        <div class="field-group-label">Extras & Amenities</div>
+        <div class="field-group-label">Extras &amp; Amenities</div>
         <div class="amenities-grid">
           <label class="amenity" onclick="toggleAmenity(this)"><input type="checkbox"/><div class="amenity-box">✓</div><span class="amenity-name">🍳 Breakfast</span></label>
           <label class="amenity" onclick="toggleAmenity(this)"><input type="checkbox"/><div class="amenity-box">✓</div><span class="amenity-name">🧺 Laundry Service</span></label>
@@ -655,7 +681,6 @@
           <label class="amenity" onclick="toggleAmenity(this)"><input type="checkbox"/><div class="amenity-box">✓</div><span class="amenity-name">💪 Gym Access</span></label>
           <label class="amenity" onclick="toggleAmenity(this)"><input type="checkbox"/><div class="amenity-box">✓</div><span class="amenity-name">🍹 Welcome Drink</span></label>
         </div>
-
         <div class="btn-row">
           <button class="btn-outline" onclick="goTo(2)">← Back</button>
           <button class="btn-primary" onclick="goTo(4)">Continue to Payment →</button>
@@ -667,27 +692,88 @@
         <div class="divider-line"></div>
         <h2 class="form-card-title">Secure <em>Payment</em></h2>
         <p class="form-card-sub">Your booking is almost confirmed. Choose how you'd like to pay.</p>
-
         <div class="field-group-label">Payment Method</div>
         <div class="pay-methods">
-          <div class="pay-method selected" onclick="selectPay(this)">💳 Card</div>
-          <div class="pay-method" onclick="selectPay(this)">📱 M-Pesa</div>
-          <div class="pay-method" onclick="selectPay(this)">🏦 Bank Transfer</div>
-          <div class="pay-method" onclick="selectPay(this)">🤝 Pay on Arrival</div>
+          <div class="pay-method selected" onclick="selectPay(this,'card')">💳 Card</div>
+          <div class="pay-method" onclick="selectPay(this,'mpesa')">📱 M-Pesa</div>
+          <div class="pay-method" onclick="selectPay(this,'bank')">🏦 Bank Transfer</div>
+          <div class="pay-method" onclick="selectPay(this,'arrival')">🤝 Pay on Arrival</div>
         </div>
 
+        <!-- Card fields -->
         <div id="card-fields">
-          <div class="field"><label>Name on Card</label><input type="text" placeholder="As it appears on your card"/></div>
-          <div class="field"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/></div>
+
+          <div class="field">
+            <label>Name on Card</label>
+            <input type="text" name="c_name"
+                   placeholder="As it appears on your card"/>
+          </div>
+
+          <div class="field">
+            <label>Card Number</label>
+            <input type="text" name="c_number"
+                   placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/>
+          </div
+          >
           <div class="row">
-            <div class="field"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"/></div>
-            <div class="field"><label>CVV</label><input type="text" placeholder="•••" maxlength="4"/></div>
+            <div class="field">
+              <label>Expiry</label>
+              <input type="text" name="c_date"
+                     placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"/>
+            </div>
+
+            <div class="field">
+              <label>CVV</label>
+              <input type="text" name="cvv"
+                     placeholder="•••" maxlength="4"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- M-Pesa fields -->
+        <div id="mpesa-fields" style="display:none;">
+
+          <div class="mpesa-fields">
+            <p class="mpesa-instruction">Pay via. A payment prompt will be sent to you.</p>
+            <input type="text" name="m_phone"
+           placeholder="Enter Phone Number"
+           class="field">
+            <input type="text" name="amount"
+    placeholder="Enter amount"
+    class="field">
+    <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+
+        <!-- Bank transfer fields -->
+        <div id="bank-fields" style="display:none;">
+          <div class="bank-fields">
+            <div class="bank-row"><span class="blbl">Bank</span><span class="bval">Equity Bank Kenya</span></div>
+            <div class="bank-row"><span class="blbl">Account Name</span><span class="bval">PodLux Student Hostels Ltd</span></div>
+            <div class="bank-row"><span class="blbl">Account No.</span><span class="bval">0123456789012</span></div>
+            <div class="bank-row"><span class="blbl">Branch</span><span class="bval">Westlands, Nairobi</span></div>
+            <div class="bank-row"><span class="blbl">Swift Code</span><span class="bval">EQBLKENA</span></div>
+          </div>
+
+          <div class="field">
+            <label>Bank Reference / Transaction ID
+              <span style="color:var(--terra);">*</span>
+            </label>
+            <input type="text" name="transaction_ref"
+                   id="bank-ref" placeholder="Your bank transaction reference"/>
+          </div>
+        </div>
+
+        <!-- Pay on arrival -->
+        <div id="arrival-fields" style="display:none;">
+          <div class="arrival-fields">
+            ✅ <strong>No payment needed today.</strong><br/>
+            Your bed will be held for <strong>24 hours</strong> from booking. Please present your student ID and this booking reference at reception. Payment is accepted in cash (KES) or card on arrival.
           </div>
         </div>
 
         <div class="btn-row">
           <button class="btn-outline" onclick="goTo(3)">← Back</button>
-          <button class="btn-primary" onclick="confirmBooking()">Confirm Booking ✓</button>
+          <a href="{% url 'home' %}" class="btn-primary">Confirm Booking</a>
         </div>
       </div>
 
@@ -698,22 +784,24 @@
         <p>Your PodLux bed has been reserved.<br/>A confirmation has been sent to your email.</p>
         <div class="booking-ref" id="bookingRef">PLX-000000</div>
         <p>We look forward to welcoming you to your pod. 🏠</p>
+
         <div style="margin-top:1.75rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
-          <a href="home.html" class="btn-outline" style="display:inline-block;">← Back to Home</a>
+          <a href="{% url 'home' %}" class="btn-outline">← Back to Home</a>
           <button class="btn-primary" style="max-width:200px;" onclick="resetForm()">Book Another</button>
         </div>
       </div>
 
     </div><!-- /form-card -->
 
-    <!-- RIGHT: SIDEBAR -->
+    <!-- SIDEBAR -->
     <div class="sidebar">
       <div class="summary-card">
         <h4>Booking Summary</h4>
         <div class="summary-row"><span class="lbl">Pod Type</span><span class="val" id="sum-pod">Mixed Dorm Bed</span></div>
         <div class="summary-row"><span class="lbl">Stay Type</span><span class="val" id="sum-stay">—</span></div>
-        <div class="summary-row" id="sum-dates-row"><span class="lbl">Dates</span><span class="val" id="sum-dates">—</span></div>
+        <div class="summary-row"><span class="lbl">Dates</span><span class="val" id="sum-dates">—</span></div>
         <div class="summary-row"><span class="lbl">Guests</span><span class="val" id="sum-guests">1 Guest</span></div>
+        <div class="summary-row"><span class="lbl">Meal Plan</span><span class="val" id="sum-meal">None</span></div>
         <div class="summary-row total"><span class="lbl">Total</span><span class="val" id="sum-total">KES 1,200</span></div>
       </div>
       <div class="trust-card">
@@ -728,81 +816,56 @@
 </section>
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="home.html" class="logo">
+      <a href="{% url 'home' %}" class="logo">
         <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
         <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
       </a>
       <p>Premium student living across Kenya. Small space, big life.</p>
       <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">🐦</a><a href="#">💬</a><a href="#">🎵</a></div>
     </div>
-    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="home.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="spaces.html">Spaces</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="location.html">Location</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="about.html">About</a></li><li><a href="spaces.html">Spaces</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="location.html">Location</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
     <div class="footer-col"><h4>Room Types</h4><ul><li><a href="rooms.html">Mixed Dorm</a></li><li><a href="rooms.html">Female-Only Dorm</a></li><li><a href="rooms.html">Private Room</a></li><li><a href="rooms.html">En-Suite Private</a></li><li><a href="rooms.html">Family Room</a></li><li><a href="rooms.html">Deluxe Room</a></li></ul></div>
-    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+254700000000">📞 +254 700 000 000</a></li><li><a href="/cdn-cgi/l/email-protection#2c44494040436c5c4348405954024f43024749">✉️ <span class="__cf_email__" data-cfemail="f39b969f9f9cb3839c979f868bdd909cdd9896">[email&#160;protected]</span></a></li><li><a href="#">💬 WhatsApp Us</a></li><li><a href="location.html">📍 20 Branches</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+254700000000">📞 +254 700 000 000</a></li><li><a href="mailto:hello@podlux.co.ke">✉️ hello@podlux.co.ke</a></li><li><a href="#">💬 WhatsApp Us</a></li><li><a href="location.html">📍 20 Branches</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 PodLux Student Hostel. All rights reserved.</span><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Policy</a></div></div>
+  <div class="footer-bottom">
+    <span>© 2026 PodLux Student Hostel. All rights reserved.</span>
+    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Policy</a></div>
+  </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  /* ── Navbar scroll ── */
+<script>
+  /* Navbar */
   const nb = document.getElementById('navbar');
   window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 20));
   const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
   hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
 
-  /* ── State ── */
+  /* State */
   let currentPage = 1;
   let stayType = null;
   let podPrice = 1200;
   let podName = 'Mixed Dorm Bed';
+  let mealPlan = 'None';
+  let mealPrice = 'Included';
 
-  /* ── Page 1 Validation ── */
-  function validatePage1() {
-    const fields = [
-      { id: 'f-firstname',   err: 'err-firstname',   msg: 'Please enter your first name.' },
-      { id: 'f-lastname',    err: 'err-lastname',    msg: 'Please enter your last name.' },
-      { id: 'f-email',       err: 'err-email',       msg: 'Please enter a valid email address.' },
-      { id: 'f-phone',       err: 'err-phone',       msg: 'Please enter your phone number.' },
-      { id: 'f-nationality', err: 'err-nationality', msg: 'Please select your nationality.' },
-      { id: 'f-university',  err: 'err-university',  msg: 'Please enter your university or institution.' },
-      { id: 'f-course',      err: 'err-course',      msg: 'Please enter your course or programme.' },
-      { id: 'f-year',        err: 'err-year',        msg: 'Please select your year of study.' },
-      { id: 'f-studentid',   err: 'err-studentid',   msg: 'Please enter your university student ID number.' },
-    ];
-    let valid = true;
-    fields.forEach(f => {
-      const el = document.getElementById(f.id);
-      const errEl = document.getElementById(f.err);
-      const val = el.value.trim();
-      if (!val) {
-        el.classList.add('invalid');
-        errEl.textContent = f.msg;
-        valid = false;
-      } else {
-        el.classList.remove('invalid');
-        errEl.textContent = '';
-      }
-    });
-    // Extra email format check
-    const emailEl = document.getElementById('f-email');
-    if (emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
-      emailEl.classList.add('invalid');
-      document.getElementById('err-email').textContent = 'Please enter a valid email address.';
-      valid = false;
-    }
-    if (valid) goTo(2);
-    else {
-      // Scroll to first error
-      document.querySelector('.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
+  /* Set min dates */
+  const today = new Date().toISOString().split('T')[0];
+  ['checkin','checkin-mot','checkout'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.min = today;
+  });
 
-  /* ── Step navigation ── */
+  /* Step navigation — freely clickable */
   function goTo(page) {
-    document.getElementById('page' + currentPage).classList.remove('active');
+    // Hide success if showing
+    document.getElementById('successWrap').classList.remove('active');
+
+    // Hide current page
+    const cur = document.getElementById('page' + currentPage);
+    if (cur) cur.classList.remove('active');
 
     // Update stepper
     for (let i = 1; i <= 4; i++) {
@@ -813,25 +876,56 @@
     document.getElementById('step' + page).classList.add('active');
 
     currentPage = page;
-    document.getElementById('page' + currentPage).classList.add('active');
+    const next = document.getElementById('page' + currentPage);
+    if (next) next.classList.add('active');
+
     updateSummary();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ── Stay type ── */
+  /* Page 1 Validation */
+  function validatePage1() {
+    const fields = [
+      { id:'f-firstname',  err:'err-firstname',  msg:'Please enter your first name.' },
+      { id:'f-lastname',   err:'err-lastname',   msg:'Please enter your last name.' },
+      { id:'f-email',      err:'err-email',      msg:'Please enter a valid email address.' },
+      { id:'f-phone',      err:'err-phone',      msg:'Please enter your phone number.' },
+      { id:'f-nationality',err:'err-nationality',msg:'Please select your nationality.' },
+      { id:'f-university', err:'err-university', msg:'Please enter your university or institution.' },
+      { id:'f-course',     err:'err-course',     msg:'Please enter your course or programme.' },
+      { id:'f-year',       err:'err-year',       msg:'Please select your year of study.' },
+      { id:'f-studentid',  err:'err-studentid',  msg:'Please enter your student ID number.' },
+    ];
+    let valid = true;
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const errEl = document.getElementById(f.err);
+      if (!el.value.trim()) {
+        el.classList.add('invalid'); errEl.textContent = f.msg; valid = false;
+      } else {
+        el.classList.remove('invalid'); errEl.textContent = '';
+      }
+    });
+    const emailEl = document.getElementById('f-email');
+    if (emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+      emailEl.classList.add('invalid');
+      document.getElementById('err-email').textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+    if (valid) goTo(2);
+    else document.querySelector('#page1 .invalid')?.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+
+  /* Stay type */
   function selectStay(type) {
     stayType = type;
     document.getElementById('card-resident').classList.remove('selected');
     document.getElementById('card-student').classList.remove('selected');
     document.getElementById('card-' + type).classList.add('selected');
     document.getElementById('err-stay-type').textContent = '';
-
-    // Hide all conditional blocks first
     document.getElementById('resident-fields').classList.add('hidden');
     document.getElementById('student-fields').classList.add('hidden');
     document.getElementById('common-fields').classList.add('hidden');
-
-    // Show relevant blocks
     if (type === 'resident') {
       document.getElementById('resident-fields').classList.remove('hidden');
     } else {
@@ -841,23 +935,19 @@
     updateSummary();
   }
 
-  /* ── Page 2 Validation ── */
+  /* Page 2 Validation */
   function validatePage2() {
     let valid = true;
-
-    // Must select a stay type
     if (!stayType) {
       document.getElementById('err-stay-type').textContent = 'Please select a stay type to continue.';
       valid = false;
     } else {
       document.getElementById('err-stay-type').textContent = '';
     }
-
     function chk(id, errId, msg) {
       const el = document.getElementById(id);
       if (!el) return;
-      const val = el.value.trim();
-      if (!val) {
+      if (!el.value.trim()) {
         el.classList.add('invalid');
         document.getElementById(errId).textContent = msg;
         valid = false;
@@ -866,82 +956,92 @@
         document.getElementById(errId).textContent = '';
       }
     }
-
     if (stayType === 'resident') {
-      chk('s-enrollment',     'err-enrollment',     'Please select your enrollment status.');
-      chk('s-res-university', 'err-res-university', 'Please enter your academic institution.');
-      chk('s-res-studentid',  'err-res-studentid',  'Please enter your university student ID.');
-      chk('s-res-acadyear',   'err-res-acadyear',   'Please select your academic year.');
-      chk('s-res-semester',   'err-res-semester',   'Please select your semester or term.');
-      chk('checkin',          'err-checkin',         'Please select your check-in date.');
+      chk('s-enrollment',    'err-enrollment',    'Please select your enrollment status.');
+      chk('s-res-university','err-res-university','Please enter your academic institution.');
+      chk('s-res-studentid', 'err-res-studentid', 'Please enter your student ID.');
+      chk('s-res-acadyear',  'err-res-acadyear',  'Please select your academic year.');
+      chk('s-res-semester',  'err-res-semester',  'Please select your semester.');
+      chk('checkin',         'err-checkin',        'Please select your check-in date.');
     }
-
     if (stayType === 'student') {
-      chk('s-purpose',         'err-purpose',          'Please select your purpose of stay.');
-      chk('s-mot-university',  'err-mot-university',   'Please enter your sending institution.');
-      chk('s-mot-studentid',   'err-mot-studentid',    'Please enter your student ID number.');
-      chk('s-host',            'err-host',             'Please enter your host organisation.');
-      chk('s-supervisor',      'err-supervisor',       'Please enter your supervisor or coordinator name.');
-      chk('s-supervisor-email','err-supervisor-email', 'Please enter a valid supervisor email.');
-      chk('checkin-mot',       'err-checkin-mot',      'Please select your check-in date.');
-      chk('checkout',          'err-checkout',         'Please select your check-out date.');
-      // Validate check-out is after check-in
+      chk('s-purpose',          'err-purpose',          'Please select your purpose of stay.');
+      chk('s-mot-university',   'err-mot-university',   'Please enter your sending institution.');
+      chk('s-mot-studentid',    'err-mot-studentid',    'Please enter your student ID.');
+      chk('s-host',             'err-host',             'Please enter your host organisation.');
+      chk('s-supervisor',       'err-supervisor',       'Please enter your supervisor name.');
+      chk('s-supervisor-email', 'err-supervisor-email', 'Please enter a valid supervisor email.');
+      chk('checkin-mot',        'err-checkin-mot',      'Please select your check-in date.');
+      chk('checkout',           'err-checkout',         'Please select your check-out date.');
       const ci = document.getElementById('checkin-mot').value;
       const co = document.getElementById('checkout').value;
       if (ci && co && co <= ci) {
         document.getElementById('checkout').classList.add('invalid');
-        document.getElementById('err-checkout').textContent = 'Check-out must be after check-in date.';
+        document.getElementById('err-checkout').textContent = 'Check-out must be after check-in.';
         valid = false;
       }
-      // Validate supervisor email format
       const supEmail = document.getElementById('s-supervisor-email').value;
       if (supEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supEmail)) {
         document.getElementById('s-supervisor-email').classList.add('invalid');
-        document.getElementById('err-supervisor-email').textContent = 'Please enter a valid email address.';
+        document.getElementById('err-supervisor-email').textContent = 'Please enter a valid email.';
         valid = false;
       }
     }
-
-    chk('s-branch', 'err-branch', 'Please select a branch or location.');
-
+    chk('s-branch','err-branch','Please select a branch.');
     if (valid) goTo(3);
-    else document.querySelector('#page2 .invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else document.querySelector('#page2 .invalid')?.scrollIntoView({ behavior:'smooth', block:'center' });
   }
 
-  /* ── Pod selection ── */
+  /* Pod selection */
   function selectPod(el, name, price) {
     document.querySelectorAll('.pod-card').forEach(p => p.classList.remove('selected'));
     el.classList.add('selected');
-    podName = name;
-    podPrice = price;
+    podName = name; podPrice = price;
     document.getElementById('sum-pod').textContent = name;
     document.getElementById('sum-total').textContent = 'KES ' + price.toLocaleString();
-    updateSummary();
   }
 
-  /* ── Amenity toggle ── */
+  /* Amenity toggle */
   function toggleAmenity(el) { el.classList.toggle('selected'); }
 
-  /* ── Payment method ── */
-  function selectPay(el) {
+  /* Payment method */
+  function selectPay(el, type) {
     document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('selected'));
     el.classList.add('selected');
-    document.getElementById('card-fields').style.display =
-      el.textContent.includes('Card') ? 'block' : 'none';
+    document.getElementById('card-fields').style.display   = type === 'card'    ? 'block' : 'none';
+    document.getElementById('mpesa-fields').style.display  = type === 'mpesa'   ? 'block' : 'none';
+    document.getElementById('bank-fields').style.display   = type === 'bank'    ? 'block' : 'none';
+    document.getElementById('arrival-fields').style.display= type === 'arrival' ? 'block' : 'none';
   }
 
-  /* ── Summary update ── */
-  function updateSummary() {
-    const stayLabel = stayType === 'resident' ? 'Resident' : stayType === 'student' ? 'Student on the Move' : '—';
-    document.getElementById('sum-stay').textContent = stayLabel;
+  /* Meal plan */
+  function selectMeal(el, name, price) {
+    document.querySelectorAll('.meal-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    mealPlan = name; mealPrice = price;
+    document.getElementById('sum-meal').textContent = name === 'No Meal Plan' ? 'None' : name;
+    const note = document.getElementById('meal-note');
+    if (name === 'No Meal Plan') {
+      note.style.display = 'none';
+    } else {
+      document.getElementById('meal-note-text').textContent = name + ' — ' + price;
+      note.style.display = 'block';
+    }
+  }
 
+  /* Summary update */
+  function updateSummary() {
+    document.getElementById('sum-stay').textContent =
+      stayType === 'resident' ? 'Resident' : stayType === 'student' ? 'Student on the Move' : '—';
+    const gEl = document.getElementById('s-guests');
+    if (gEl) document.getElementById('sum-guests').textContent = gEl.value;
     let datesText = '—';
     if (stayType === 'resident') {
-      const ci = document.getElementById('checkin') ? document.getElementById('checkin').value : '';
+      const ci = document.getElementById('checkin')?.value;
       if (ci) datesText = 'From ' + fmtDate(ci) + ' (open-ended)';
     } else if (stayType === 'student') {
-      const ci = document.getElementById('checkin-mot') ? document.getElementById('checkin-mot').value : '';
-      const co = document.getElementById('checkout') ? document.getElementById('checkout').value : '';
+      const ci = document.getElementById('checkin-mot')?.value;
+      const co = document.getElementById('checkout')?.value;
       if (ci && co) datesText = fmtDate(ci) + ' → ' + fmtDate(co);
       else if (ci) datesText = 'From ' + fmtDate(ci);
     }
@@ -950,44 +1050,54 @@
 
   function fmtDate(str) {
     if (!str) return '—';
-    return new Date(str).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return new Date(str).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
   }
 
-  /* ── Card formatting ── */
+  /* Card formatting */
   function fmtCard(input) {
-    let v = input.value.replace(/\D/g, '').substring(0, 16);
-    input.value = v.replace(/(.{4})/g, '$1 ').trim();
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    input.value = v.replace(/(.{4})/g,'$1 ').trim();
   }
   function fmtExp(input) {
-    let v = input.value.replace(/\D/g, '').substring(0, 4);
-    if (v.length >= 2) v = v.substring(0, 2) + ' / ' + v.substring(2);
+    let v = input.value.replace(/\D/g,'').substring(0,4);
+    if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
     input.value = v;
   }
 
-  /* ── Meal plan ── */
-  let mealPlan = 'No Meal Plan';
-  let mealPrice = 'KES 0';
-
-  function selectMeal(el, name, price) {
-    document.querySelectorAll('.meal-card').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    mealPlan = name;
-    mealPrice = price;
-    const note = document.getElementById('meal-note');
-    const noteText = document.getElementById('meal-note-text');
-    if (name === 'No Meal Plan') {
-      note.style.display = 'none';
-    } else {
-      noteText.textContent = name + ' — ' + price;
-      note.style.display = 'block';
-    }
-  }
-
-  /* ── Confirm booking ── */
+  /* Confirm booking */
   function confirmBooking() {
     const ref = 'PLX-' + Math.floor(100000 + Math.random() * 900000);
     document.getElementById('bookingRef').textContent = ref;
+
+    // Hide page 4
     document.getElementById('page4').classList.remove('active');
+
+    // Mark all steps done
     for (let i = 1; i <= 4; i++) {
-      document.getElementById('step' + i).classList.remove('active');
-      document.getElementByI
+      const s = document.getElementById('step' + i);
+      s.classList.remove('active');
+      s.classList.add('done');
+    }
+
+    // Show success
+    document.getElementById('successWrap').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* Reset form */
+  function resetForm() {
+    document.getElementById('successWrap').classList.remove('active');
+    stayType = null;
+    podPrice = 1200; podName = 'Mixed Dorm Bed';
+    mealPlan = 'None'; mealPrice = 'Included';
+    document.getElementById('sum-pod').textContent = 'Mixed Dorm Bed';
+    document.getElementById('sum-stay').textContent = '—';
+    document.getElementById('sum-dates').textContent = '—';
+    document.getElementById('sum-guests').textContent = '1 Guest';
+    document.getElementById('sum-meal').textContent = 'None';
+    document.getElementById('sum-total').textContent = 'KES 1,200';
+    goTo(1);
+  }
+</script>
+</body>
+</html>
