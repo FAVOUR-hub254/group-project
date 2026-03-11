@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'hostel_details',
+    'django_daraja'
 ]
 
 MIDDLEWARE = [
@@ -119,3 +120,17 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static'
 ]
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+MPESA_ENVIRONMENT = 'sandbox'
+MPESA_CONSUMER_KEY = 'WUOb3cywM6akHloVWfEYTBYg7QaxDj4g4okAH8qjGejKSqA8'
+MPESA_CONSUMER_SECRET = 'p4vPivkJ8IBGcJsaLxvG0iG0xUegKuONjfKMpbrErJG3VxEbslAw9jQGiepCidf3'
+MPESA_SHORTCODE = '174379'
+MPESA_EXPRESS_SHORTCODE = '174379'
+MPESA_SHORTCODE_TYPE = 'paybill'
+MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
+MPESA_INITIATOR_USERNAME = 'testapi'
+MPESA_INITIATOR_USERNAME_SECURITY_CREDENTIALS = 'Safaricom123'

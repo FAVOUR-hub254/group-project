@@ -292,7 +292,6 @@
 
     <div class="tab-row">
       <button class="tab-btn active" onclick="switchTab('signin')">Sign In</button>
-      <button class="tab-btn" onclick="switchTab('register')">Register</button>
     </div>
 
     <!-- SIGN IN FORM -->
@@ -300,9 +299,10 @@
     <div class="auth-form active" id="signinForm">
       <div class="auth-error" id="signinError">❌ Invalid credentials. Please check your details.</div>
 
+          <p>ENTER YOUR DETAILS</p>
       <div class="field">
         <label>Email Address</label>
-        <input type="email" id="si-email" placeholder="you@university.ac.ke"/>
+        <input type="email" id="si-email" placeholder="email123@gmail.com"/>
         <span class="field-error" id="si-email-err"></span>
       </div>
 
@@ -324,42 +324,9 @@
         <span class="field-error" id="si-pw-err"></span>
       </div>
       <div style="text-align:right;margin-bottom:.75rem;"><a href="#" style="font-size:.78rem;color:var(--terra);text-decoration:none;">Forgot password?</a></div>
-      <a href="{% url 'account_preview' %}" class="auth-btn" onclick="doSignIn()">Sign In to My Account</a>
-      <p style="text-align:center;font-size:.78rem;color:var(--smoke);margin-top:1rem;">Don't have an account? <a href="#" onclick="switchTab('register');return false;" style="color:var(--terra);text-decoration:none;font-weight:500;">Register here</a></p>
+      <a href="{% url 'account_preview' %}" class="auth-btn">Sign In to My Account</a>
+      <a href="{% url 'register' %}" class="auth-btn">Register here</a>
     </div>
-
-    <!-- REGISTER FORM -->
-    <div class="auth-form" id="registerForm">
-      <div class="auth-error" id="regError">❌ Please fill in all required fields correctly.</div>
-      <div class="field">
-        <label>Full Name <span style="color:var(--terra)">*</span></label>
-        <input type="text" id="reg-name" placeholder="e.g. Amara Wanjiru"/>
-      </div>
-      <div class="field">
-        <label>Email Address <span style="color:var(--terra)">*</span></label>
-        <input type="email" id="reg-email" placeholder="you@university.ac.ke"/>
-      </div>
-      <div class="field">
-        <label>University / College <span style="color:var(--terra)">*</span></label>
-        <input type="text" id="reg-school" placeholder="e.g. University of Nairobi"/>
-      </div>
-      <div class="field">
-        <label>Hostel Admission No. <span style="color:var(--terra)">*</span> <span style="font-size:.68rem;text-transform:none;letter-spacing:0;">(becomes your username)</span></label>
-        <input type="text" id="reg-admission" placeholder="e.g. PLX-2024-00123"/>
-        <span class="field-hint">This is issued by PodLux management upon check-in. Contact reception if you don't have it.</span>
-      </div>
-      <div class="field">
-        <label>Create Password <span style="color:var(--terra)">*</span></label>
-        <div class="pw-wrap">
-          <input type="password" id="reg-password" placeholder="Min 8 characters"/>
-          <button class="pw-toggle" onclick="togglePw('reg-password',this)" type="button">👁</button>
-        </div>
-      </div>
-      <a href="{% url 'after_reg' %}" class="auth-btn" onclick="doRegister()">Create My Account</a>
-      <p style="text-align:center;font-size:.78rem;color:var(--smoke);margin-top:1rem;">Already registered? <a href="#" onclick="switchTab('signin');return false;" style="color:var(--terra);text-decoration:none;font-weight:500;">Sign in</a></p>
-    </div>
-  </div>
-</div>
 
 
 <!-- FOOTER -->

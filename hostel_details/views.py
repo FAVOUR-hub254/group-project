@@ -2,10 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.views.decorators.http import require_POST
 from django.http import JsonResponse
-from django.utils import timezone
-from itertools import groupby
 
 from .models import (
     Branch, Room, Space, Student, Booking,
@@ -15,6 +12,27 @@ from .forms import (
     StudentRegistrationForm, StudentLoginForm,
     BookingForm, ContactForm,
 )
+
+
+# ──────────────────────────────────────────────
+# HELPER
+# ──────────────────────────────────────────────
+
+def _get_student(request) -> Student:
+    """
+    Safe helper — returns the logged-in Student instance.
+
+    Because AUTH_USER_MODEL = 'hostel_details.Student', request.user IS
+    already a Student instance when the user is authenticated.  This helper
+    just makes the cast explicit and raises a clear error if something is wrong.
+    """
+    if not isinstance(request.user, Student):
+        # Should never happen once AUTH_USER_MODEL is set correctly in settings.py
+        raise ValueError(
+            f"request.user is {type(request.user)} not Student. "
+            "Check AUTH_USER_MODEL = 'hostel_details.Student' in settings.py"
+        )
+    return request.user
 
 
 # ──────────────────────────────────────────────
@@ -51,14 +69,13 @@ def spaces(request):
         .order_by('category', 'name')
     )
 
-    # Build a dict  {category_key: [space, ...]}
     spaces_by_category = {}
     for space in all_spaces:
         spaces_by_category.setdefault(space.category, []).append(space)
 
     context = {
         'spaces_by_category': spaces_by_category,
-        'categories': Space.SPACE_CATEGORY_CHOICES if hasattr(Space, 'SPACE_CATEGORY_CHOICES') else [],
+        'categories': Space.SPACE_CATEGORY_CHOICES,
     }
     return render(request, 'spaces.html', context)
 
@@ -78,16 +95,13 @@ def rooms(request):
 
 
 def location(request):
-    """
-    Location page — grouped by county/region, with filter support.
-    """
+    """Location page — grouped by county/region, with filter support."""
     county = request.GET.get('county', 'all')
 
     branches_qs = Branch.objects.filter(is_active=True).order_by('county', 'name')
     if county != 'all':
         branches_qs = branches_qs.filter(county=county)
 
-    # Group branches by county for the region blocks
     branches_by_county = {}
     for branch in branches_qs:
         branches_by_county.setdefault(branch.county, []).append(branch)
@@ -125,8 +139,11 @@ def book_a_bed(request):
         form = BookingForm(request.POST)
         if form.is_valid():
             booking = form.save(commit=False)
-            if request.user.is_authenticated:
+
+            # ✅ FIX: only assign student if user is an authenticated Student instance
+            if request.user.is_authenticated and isinstance(request.user, Student):
                 booking.student = request.user
+
             booking.status = 'pending'
             booking.save()
             messages.success(request, "Your booking request has been received! We'll confirm by email.")
@@ -146,7 +163,7 @@ def book_a_bed(request):
 
 def sign_in(request):
     """
-    Combined Sign In / Register page (matches the tab-based sign_in.html template).
+    Combined Sign In / Register page (tab-based sign_in.html template).
     GET  → render the page with empty forms
     POST → handle sign-in OR registration depending on the 'action' hidden field
     """
@@ -155,7 +172,7 @@ def sign_in(request):
 
     login_form = StudentLoginForm()
     reg_form   = StudentRegistrationForm()
-    active_tab = 'signin'  # which tab to show on re-render
+    active_tab = 'signin'
 
     if request.method == 'POST':
         action = request.POST.get('action', 'signin')
@@ -166,7 +183,7 @@ def sign_in(request):
                 admission_number = login_form.cleaned_data['admission_number']
                 password         = login_form.cleaned_data['password']
                 user = authenticate(request, admission_number=admission_number, password=password)
-                if user:
+                if user is not None:
                     login(request, user)
                     next_url = request.GET.get('next', 'account')
                     return redirect(next_url)
@@ -206,18 +223,22 @@ def after_reg(request):
 @login_required(login_url='sign_in')
 def account(request):
     """
-    Student dashboard — mirrors the account_preview.html template.
+    Student dashboard.
     Shows: room info, balance, bookings, transactions, announcements.
-    """
-    student = request.user  # Student instance (custom user)
 
-    # Wallet
+    ✅ FIX: request.user IS the Student instance (because AUTH_USER_MODEL =
+    'hostel_details.Student').  We use _get_student() to make this explicit
+    and catch misconfiguration early.
+    """
+    student = _get_student(request)  # ✅ correct Student instance
+
+    # Wallet — create one if this is the student's first visit
     wallet, _ = WalletBalance.objects.get_or_create(student=student)
 
     # Latest bookings (up to 5)
     bookings = student.bookings.select_related('room__branch').order_by('-created_at')[:5]
 
-    # Active/current booking
+    # Active / current booking
     current_booking = (
         student.bookings
         .filter(status__in=['confirmed', 'checked_in'])
@@ -228,11 +249,15 @@ def account(request):
     # Latest transactions
     transactions = student.transactions.order_by('-created_at')[:10]
 
-    # Announcements (branch-specific + global)
-    announcements = Announcement.objects.filter(
-        branch__in=[student.branch] if student.branch else []
-    ) | Announcement.objects.filter(branch__isnull=True)
-    announcements = announcements.order_by('-is_pinned', '-created_at')[:5]
+    # Announcements — branch-specific + global (branch=None)
+    branch_announcements = (
+        Announcement.objects.filter(branch=student.branch)
+        if student.branch else Announcement.objects.none()
+    )
+    global_announcements = Announcement.objects.filter(branch__isnull=True)
+    announcements = (branch_announcements | global_announcements).order_by(
+        '-is_pinned', '-created_at'
+    )[:5]
 
     context = {
         'student':         student,
@@ -248,18 +273,20 @@ def account(request):
 @login_required(login_url='sign_in')
 def account_bookings(request):
     """Full bookings list for the logged-in student."""
-    bookings = request.user.bookings.select_related('room__branch').all()
+    student  = _get_student(request)  # ✅
+    bookings = student.bookings.select_related('room__branch').all()
     return render(request, 'account_bookings.html', {'bookings': bookings})
 
 
 @login_required(login_url='sign_in')
 def account_transactions(request):
     """Full transaction history for the logged-in student."""
-    transactions = request.user.transactions.all()
-    wallet, _    = WalletBalance.objects.get_or_create(student=request.user)
+    student      = _get_student(request)  # ✅
+    transactions = student.transactions.all()
+    wallet, _    = WalletBalance.objects.get_or_create(student=student)  # ✅
     return render(request, 'account_transactions.html', {
         'transactions': transactions,
-        'wallet': wallet,
+        'wallet':       wallet,
     })
 
 

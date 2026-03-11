@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PodLux – Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--terra:#C1643C;--bark:#2C1A0E;--smoke:#9A7060;--cream:#FDF6EE;--sand:#F5EAD8;--amber:#E8904A;--green:#4CAF7D;--red:#c0392b;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;display:flex;flex-direction:column;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(44,26,14,.10);transition:box-shadow .3s;}
+    nav.scrolled{background:rgba(253,246,238,.95);backdrop-filter:blur(14px);box-shadow:0 4px 32px rgba(44,26,14,.10);}
+    .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .logo-icon{width:42px;height:42px;background:var(--terra);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(193,100,60,.30);}
+    .logo-icon svg{width:24px;height:24px;}
+    .logo-text{display:flex;flex-direction:column;line-height:1;}
+    .logo-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--bark);letter-spacing:-.02em;}
+    .logo-name em{font-style:italic;color:var(--terra);}
+    .logo-sub{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);margin-top:2px;}
+    .nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;}
+    .nav-links a{padding:.45rem .85rem;font-size:.875rem;color:var(--smoke);text-decoration:none;border-radius:8px;transition:color .2s,background .2s;}
+    .nav-links a:hover{color:var(--bark);background:rgba(193,100,60,.07);}
+    .nav-actions{display:flex;align-items:center;gap:.75rem;}
+    .btn-ghost{padding:.45rem 1.1rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;text-decoration:none;transition:border-color .2s;}
+    .btn-ghost:hover{border-color:var(--terra);}
+    .btn-cta{padding:.5rem 1.3rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 2px 14px rgba(193,100,60,.30);text-decoration:none;transition:background .2s,transform .15s;}
+    .btn-cta:hover{background:#a8522e;transform:translateY(-1px);}
+    .hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;cursor:pointer;border:none;background:none;}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--bark);border-radius:2px;transition:transform .3s,opacity .3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;flex-direction:column;background:var(--cream);border-top:1px solid rgba(44,26,14,.08);padding:.75rem 1.5rem 1.25rem;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{padding:.75rem .5rem;font-size:1rem;color:var(--smoke);text-decoration:none;border-bottom:1px solid rgba(44,26,14,.06);}
+    .mobile-menu .mob-cta{margin-top:.75rem;text-align:center;padding:.75rem;border-radius:12px;background:var(--terra);color:#fff;font-weight:500;}
+    @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}}
+
+    /* PAGE */
+    .register-screen{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;background:linear-gradient(160deg,#FDF6EE 0%,#F5EAD8 50%,#FAEEE0 100%);position:relative;overflow:hidden;}
+    .register-screen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(193,100,60,.10) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(232,144,74,.06) 0%,transparent 50%);}
+
+    /* CARD */
+    .register-card{position:relative;z-index:1;background:#fff;border-radius:24px;border:1px solid rgba(44,26,14,.09);box-shadow:0 12px 48px rgba(44,26,14,.10);width:100%;max-width:460px;padding:2.5rem;animation:fadeUp .4s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+    .card-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:1.75rem;}
+    .card-logo .logo-icon{width:52px;height:52px;border-radius:14px;margin-bottom:.75rem;}
+    .card-logo .logo-icon svg{width:28px;height:28px;}
+    .card-title{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--bark);text-align:center;margin-bottom:.3rem;}
+    .card-title em{font-style:italic;color:var(--terra);}
+    .card-sub{font-size:.82rem;color:var(--smoke);text-align:center;line-height:1.6;margin-bottom:1.75rem;}
+
+    /* ERROR BANNER */
+    .auth-error{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.20);border-radius:10px;padding:.75rem .95rem;font-size:.81rem;color:var(--red);margin-bottom:1.1rem;display:none;}
+    .auth-error.show{display:block;}
+
+    /* FIELDS */
+    .field{margin-bottom:1rem;}
+    .field label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--smoke);margin-bottom:.4rem;font-weight:500;}
+    .field input{width:100%;background:var(--cream);border:1.5px solid rgba(44,26,14,.12);border-radius:10px;color:var(--bark);font-family:'DM Sans',sans-serif;font-size:.92rem;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s;}
+    .field input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(193,100,60,.08);}
+    .field input.invalid{border-color:var(--red)!important;}
+    .field-error{font-size:.72rem;color:var(--red);margin-top:.3rem;display:block;min-height:.9rem;}
+    .field-hint{font-size:.72rem;color:var(--smoke);margin-top:.3rem;line-height:1.5;}
+
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+    @media(max-width:480px){.field-row{grid-template-columns:1fr;}}
+
+    .pw-wrap{position:relative;}
+    .pw-wrap input{padding-right:44px;}
+    .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--smoke);}
+
+    /* PASSWORD STRENGTH */
+    .pw-strength{display:flex;gap:4px;margin-top:.5rem;}
+    .pw-strength-bar{flex:1;height:4px;border-radius:2px;background:rgba(44,26,14,.10);transition:background .3s;}
+    .pw-strength-label{font-size:.68rem;color:var(--smoke);margin-top:.25rem;}
+
+    /* BUTTON */
+    .auth-btn{width:100%;padding:.95rem;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 4px 18px rgba(193,100,60,.30);transition:background .2s,transform .15s;margin-top:.5rem;}
+    .auth-btn:hover{background:#a8522e;transform:translateY(-1px);}
+
+    .signin-link{text-align:center;font-size:.8rem;color:var(--smoke);margin-top:1.1rem;}
+    .signin-link a{color:var(--terra);text-decoration:none;font-weight:500;}
+
+    /* FOOTER */
+    footer{background:var(--bark);}
+    .footer-bottom{max-width:1280px;margin:0 auto;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+    .footer-bottom span{color:rgba(255,255,255,.25);font-size:.8rem;}
+    .footer-links{display:flex;gap:1.5rem;}
+    .footer-links a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.8rem;}
+    .footer-links a:hover{color:rgba(255,255,255,.7);}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 26 26" fill="none">
+          <path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/>
+          <rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Pod<em>Lux</em></span>
+        <span class="logo-sub">Your pod. Your era.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="spaces.html">Spaces</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="sign_in.html" class="btn-ghost">Sign In</a>
+      <a href="rooms.html" class="btn-cta">Book a Bed</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="spaces.html">Spaces</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+    <a href="rooms.html" class="mob-cta">Book a Bed</a>
+  </div>
+</nav>
+
+<!-- REGISTER -->
+<div class="register-screen">
+  <div class="register-card">
+
+    <div class="card-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 26 26" fill="none">
+          <path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/>
+          <rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/>
+        </svg>
+      </div>
+      <h1 class="card-title">Create your <em>account.</em></h1>
+      <p class="card-sub">Join PodLux to manage your room, payments, and student services — all in one place.</p>
+    </div>
+
+    <div class="auth-error" id="regError">❌ Please fill in all required fields correctly.</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>First Name <span style="color:var(--terra)">*</span></label>
+        <input type="text" id="reg-firstname" placeholder="e.g. Amara"/>
+        <span class="field-error" id="reg-firstname-err"></span>
+      </div>
+      <div class="field">
+        <label>Last Name <span style="color:var(--terra)">*</span></label>
+        <input type="text" id="reg-lastname" placeholder="e.g. Wanjiru"/>
+        <span class="field-error" id="reg-lastname-err"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email Address <span style="color:var(--terra)">*</span></label>
+      <input type="email" id="reg-email" placeholder="email123@gmail.com"/>
+      <span class="field-error" id="reg-email-err"></span>
+    </div>
+
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="reg-phone" placeholder="+254 7XX XXX XXX"/>
+    </div>
+
+    <div class="field">
+      <label>Institution <span style="color:var(--terra)">*</span></label>
+      <input type="text" id="reg-school" placeholder="e.g. University of Nairobi"/>
+      <span class="field-error" id="reg-school-err"></span>
+    </div>
+
+    <div class="field">
+      <label>
+        Hostel Admission No. <span style="color:var(--terra)">*</span>
+        <span style="font-size:.68rem;text-transform:none;letter-spacing:0;">(becomes your username)</span>
+      </label>
+      <input type="text" id="reg-admission" placeholder="e.g. PLX-2024-00123"/>
+      <span class="field-hint">Issued by PodLux management upon check-in. Contact reception if you don't have it.</span>
+      <span class="field-error" id="reg-admission-err"></span>
+    </div>
+
+    <div class="field">
+      <label>Create Password <span style="color:var(--terra)">*</span></label>
+      <div class="pw-wrap">
+        <input type="password" id="reg-password" placeholder="Min 8 characters" oninput="checkStrength(this.value)"/>
+        <button class="pw-toggle" onclick="togglePw('reg-password',this)" type="button">👁</button>
+      </div>
+      <div class="pw-strength">
+        <div class="pw-strength-bar" id="bar1"></div>
+        <div class="pw-strength-bar" id="bar2"></div>
+        <div class="pw-strength-bar" id="bar3"></div>
+        <div class="pw-strength-bar" id="bar4"></div>
+      </div>
+      <span class="pw-strength-label" id="strengthLabel"></span>
+      <span class="field-error" id="reg-pw-err"></span>
+    </div>
+
+    <div class="field">
+      <label>Confirm Password <span style="color:var(--terra)">*</span></label>
+      <div class="pw-wrap">
+        <input type="password" id="reg-password2" placeholder="Repeat your password"/>
+        <button class="pw-toggle" onclick="togglePw('reg-password2',this)" type="button">👁</button>
+      </div>
+      <span class="field-error" id="reg-pw2-err"></span>
+    </div>
+
+    <button class="auth-btn" onclick="doRegister()">Create My Account</button>
+
+    <p class="signin-link">
+      Already registered? <a href="sign_in.html">Sign in here</a>
+    </p>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <span>© 2026 PodLux Student Hostel. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Navbar scroll */
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 20));
+  const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+
+  /* Password visibility */
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+  }
+
+  /* Password strength */
+  function checkStrength(val) {
+    const colors = ['#c0392b', '#e67e22', '#f1c40f', '#4CAF7D'];
+    const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+    let score = 0;
+    if (val.length >= 8)           score++;
+    if (/[A-Z]/.test(val))         score++;
+    if (/[0-9]/.test(val))         score++;
+    if (/[^A-Za-z0-9]/.test(val))  score++;
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('bar' + i).style.background = i <= score ? colors[score - 1] : 'rgba(44,26,14,.10)';
+    }
+    const lbl = document.getElementById('strengthLabel');
+    lbl.textContent = val.length ? labels[score - 1] || '' : '';
+    lbl.style.color = score > 0 ? colors[score - 1] : 'var(--smoke)';
+  }
+
+  /* Validation helpers */
+  function setError(fieldId, errId, msg) {
+    document.getElementById(fieldId).classList.toggle('invalid', !!msg);
+    document.getElementById(errId).textContent = msg;
+  }
+
+  /* Register */
+  function doRegister() {
+    const firstname = document.getElementById('reg-firstname').value.trim();
+    const lastname  = document.getElementById('reg-lastname').value.trim();
+    const email     = document.getElementById('reg-email').value.trim();
+    const school    = document.getElementById('reg-school').value.trim();
+    const admission = document.getElementById('reg-admission').value.trim();
+    const pw        = document.getElementById('reg-password').value;
+    const pw2       = document.getElementById('reg-password2').value;
+
+    let valid = true;
+
+    setError('reg-firstname',  'reg-firstname-err',  !firstname  ? 'First name is required.'        : '');
+    setError('reg-lastname',   'reg-lastname-err',   !lastname   ? 'Last name is required.'         : '');
+    setError('reg-email',      'reg-email-err',      !email      ? 'Email is required.'             : '');
+    setError('reg-school',     'reg-school-err',     !school     ? 'Institution is required.'       : '');
+    setError('reg-admission',  'reg-admission-err',  !admission  ? 'Admission number is required.'  : '');
+
+    if (!firstname || !lastname || !email || !school || !admission) valid = false;
+
+    if (!pw || pw.length < 8) {
+      setError('reg-password', 'reg-pw-err', 'Password must be at least 8 characters.');
+      valid = false;
+    } else {
+      setError('reg-password', 'reg-pw-err', '');
+    }
+
+    if (pw !== pw2) {
+      setError('reg-password2', 'reg-pw2-err', 'Passwords do not match.');
+      valid = false;
+    } else {
+      setError('reg-password2', 'reg-pw2-err', '');
+    }
+
+    if (!valid) {
+      document.getElementById('regError').classList.add('show');
+      return;
+    }
+
+    document.getElementById('regError').classList.remove('show');
+    window.location.href = 'after_reg.html';
+  }
+</script>
+
+</body>
+</html>

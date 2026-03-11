@@ -37,7 +37,6 @@ class Branch(models.Model):
     badge       = models.CharField(max_length=20, choices=BRANCH_BADGE_CHOICES, blank=True)
     total_beds  = models.PositiveIntegerField(default=0)
 
-    # Amenity flags shown on the location cards
     has_pool        = models.BooleanField(default=False)
     has_gym         = models.BooleanField(default=False)
     has_cinema      = models.BooleanField(default=False)
@@ -60,7 +59,6 @@ class Branch(models.Model):
         return f"{self.name} ({self.get_county_display()})"
 
     def amenity_tags(self):
-        """Return list of emoji+label strings for the branch card template."""
         tags = [f"🛏️ {self.total_beds} Beds"]
         if self.has_pool:        tags.append("🏊 Pool")
         if self.has_gym:         tags.append("💪 Gym")
@@ -109,7 +107,6 @@ class Room(models.Model):
     breakfast_included = models.BooleanField(default=False)
     is_available    = models.BooleanField(default=True)
 
-    # Amenity flags
     has_private_bathroom = models.BooleanField(default=False)
     has_ac               = models.BooleanField(default=False)
     has_locker           = models.BooleanField(default=True)
@@ -162,14 +159,16 @@ SPACE_CATEGORY_CHOICES = [
 
 class Space(models.Model):
     """A communal space / facility at a branch."""
+    SPACE_CATEGORY_CHOICES = SPACE_CATEGORY_CHOICES  # expose on the class for templates
+
     branch      = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name='spaces')
     category    = models.CharField(max_length=20, choices=SPACE_CATEGORY_CHOICES)
     name        = models.CharField(max_length=120)
     description = models.TextField(blank=True)
     icon_emoji  = models.CharField(max_length=10, blank=True)
-    badge       = models.CharField(max_length=40, blank=True)  # e.g. "Fan Favourite"
-    is_wide     = models.BooleanField(default=False)            # spans 2 columns in grid
-    tags        = models.CharField(max_length=255, blank=True)  # comma-separated
+    badge       = models.CharField(max_length=40, blank=True)
+    is_wide     = models.BooleanField(default=False)
+    tags        = models.CharField(max_length=255, blank=True)
 
     class Meta:
         ordering = ['category', 'name']
@@ -202,7 +201,12 @@ class StudentManager(BaseUserManager):
 
 
 class Student(AbstractBaseUser, PermissionsMixin):
-    """Custom user model — students log in with their admission number."""
+    """
+    Custom user model — students log in with their admission number.
+
+    IMPORTANT: Make sure your settings.py contains:
+        AUTH_USER_MODEL = 'hostel_details.Student'
+    """
     admission_number = models.CharField(max_length=30, unique=True)
     email            = models.EmailField(unique=True)
     first_name       = models.CharField(max_length=60)
@@ -212,19 +216,17 @@ class Student(AbstractBaseUser, PermissionsMixin):
         Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='students'
     )
 
-    # Fix reverse accessor clashes with auth.User
+    # Prevent reverse accessor clashes with the default auth.User
     groups = models.ManyToManyField(
         'auth.Group',
         blank=True,
         related_name='student_set',
-        help_text='The groups this student belongs to.',
         verbose_name='groups',
     )
     user_permissions = models.ManyToManyField(
         'auth.Permission',
         blank=True,
         related_name='student_set',
-        help_text='Specific permissions for this student.',
         verbose_name='user permissions',
     )
 
@@ -268,6 +270,7 @@ BOOKING_STATUS_CHOICES = [
 
 
 class Booking(models.Model):
+    # ForeignKey now correctly references the Student custom user model
     student      = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='bookings')
     room         = models.ForeignKey(Room,    on_delete=models.CASCADE, related_name='bookings')
     check_in     = models.DateField()
@@ -299,13 +302,14 @@ class Booking(models.Model):
 # ──────────────────────────────────────────────
 
 TRANSACTION_TYPE_CHOICES = [
-    ('credit', 'Credit'),  # M-Pesa top-up, refund
-    ('debit',  'Debit'),   # rent, meals, services
+    ('credit', 'Credit'),
+    ('debit',  'Debit'),
 ]
 
 
 class WalletBalance(models.Model):
     """Denormalised balance record per student for fast dashboard reads."""
+    # OneToOneField correctly references Student
     student    = models.OneToOneField(Student, on_delete=models.CASCADE, related_name='wallet')
     balance    = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     updated_at = models.DateTimeField(auto_now=True)
@@ -315,11 +319,12 @@ class WalletBalance(models.Model):
 
 
 class Transaction(models.Model):
+    # ForeignKey correctly references Student
     student          = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='transactions')
     transaction_type = models.CharField(max_length=10, choices=TRANSACTION_TYPE_CHOICES)
     amount           = models.DecimalField(max_digits=10, decimal_places=2)
     description      = models.CharField(max_length=255)
-    reference        = models.CharField(max_length=60, blank=True)  # M-Pesa ref etc.
+    reference        = models.CharField(max_length=60, blank=True)
     created_at       = models.DateTimeField(auto_now_add=True)
 
     class Meta:
