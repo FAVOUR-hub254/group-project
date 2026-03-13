@@ -377,3 +377,49 @@ class ContactEnquiry(models.Model):
 
     def __str__(self):
         return f"{self.name} – {self.subject or 'No Subject'} ({self.created_at.date()})"
+
+
+MPESA_PAYMENT_STATUS_CHOICES = [
+    ('pending', 'Pending'),
+    ('success', 'Success'),
+    ('failed', 'Failed'),
+]
+
+MPESA_REFERENCE_TYPE_CHOICES = [
+    ('wallet_topup', 'Wallet Top Up'),
+    ('booking_payment', 'Booking Payment'),
+]
+
+
+class MpesaPayment(models.Model):
+    """Tracks M-Pesa STK push lifecycle for reconciliation and callbacks."""
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='mpesa_payments')
+    booking = models.ForeignKey(Booking, on_delete=models.SET_NULL, null=True, blank=True, related_name='mpesa_payments')
+
+    phone_number = models.CharField(max_length=20)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    reference_type = models.CharField(
+        max_length=20,
+        choices=MPESA_REFERENCE_TYPE_CHOICES,
+        default='wallet_topup',
+    )
+
+    merchant_request_id = models.CharField(max_length=120, blank=True)
+    checkout_request_id = models.CharField(max_length=120, unique=True)
+    mpesa_receipt_number = models.CharField(max_length=60, blank=True)
+
+    status = models.CharField(max_length=12, choices=MPESA_PAYMENT_STATUS_CHOICES, default='pending')
+    result_code = models.IntegerField(null=True, blank=True)
+    result_desc = models.CharField(max_length=255, blank=True)
+
+    raw_response = models.JSONField(default=dict, blank=True)
+    raw_callback = models.JSONField(default=dict, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"M-Pesa {self.checkout_request_id} ({self.status}) - {self.student}"

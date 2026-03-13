@@ -1,646 +1,2279 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>PodLux – My Account (Dashboard Preview)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    :root{--terra:#C1643C;--bark:#2C1A0E;--smoke:#9A7060;--cream:#FDF6EE;--sand:#F5EAD8;--amber:#E8904A;--green:#4CAF7D;--red:#c0392b;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;display:flex;flex-direction:column;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>PodLux – My Account (Dashboard Preview)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --terra: #c1643c;
+        --bark: #2c1a0e;
+        --smoke: #9a7060;
+        --cream: #fdf6ee;
+        --sand: #f5ead8;
+        --amber: #e8904a;
+        --green: #4caf7d;
+        --red: #c0392b;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--bark);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-    nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(44,26,14,.10);box-shadow:0 4px 32px rgba(44,26,14,.08);}
-    .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
-    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-    .logo-icon{width:42px;height:42px;background:var(--terra);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(193,100,60,.30);}
-    .logo-icon svg{width:24px;height:24px;}
-    .logo-text{display:flex;flex-direction:column;line-height:1;}
-    .logo-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--bark);letter-spacing:-.02em;}
-    .logo-name em{font-style:italic;color:var(--terra);}
-    .logo-sub{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);margin-top:2px;}
-    .nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;}
-    .nav-links a{padding:.45rem .85rem;font-size:.875rem;color:var(--smoke);text-decoration:none;border-radius:8px;transition:color .2s,background .2s;}
-    .nav-links a:hover{color:var(--bark);background:rgba(193,100,60,.07);}
-    .nav-actions{display:flex;align-items:center;gap:.75rem;}
-    .btn-cta{padding:.5rem 1.3rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;text-decoration:none;}
-    .nav-user{display:flex;align-items:center;gap:.6rem;padding:.35rem .9rem .35rem .5rem;background:var(--sand);border:1.5px solid rgba(44,26,14,.10);border-radius:40px;cursor:pointer;}
-    .nav-avatar{width:30px;height:30px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.85rem;color:#fff;font-weight:700;}
-    .nav-uname{font-size:.82rem;font-weight:500;color:var(--bark);}
-    .hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;cursor:pointer;border:none;background:none;}
-    .hamburger span{display:block;width:22px;height:2px;background:var(--bark);border-radius:2px;}
-    @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}}
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--cream);
+        border-bottom: 1px solid rgba(44, 26, 14, 0.1);
+        box-shadow: 0 4px 32px rgba(44, 26, 14, 0.08);
+      }
+      .nav-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: var(--terra);
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 14px rgba(193, 100, 60, 0.3);
+      }
+      .logo-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+      .logo-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--bark);
+        letter-spacing: -0.02em;
+      }
+      .logo-name em {
+        font-style: italic;
+        color: var(--terra);
+      }
+      .logo-sub {
+        font-size: 0.52rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--smoke);
+        margin-top: 2px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        padding: 0.45rem 0.85rem;
+        font-size: 0.875rem;
+        color: var(--smoke);
+        text-decoration: none;
+        border-radius: 8px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--bark);
+        background: rgba(193, 100, 60, 0.07);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .btn-cta {
+        padding: 0.5rem 1.3rem;
+        font-size: 0.875rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        color: #fff;
+        background: var(--terra);
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .nav-user {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+        background: var(--sand);
+        border: 1.5px solid rgba(44, 26, 14, 0.1);
+        border-radius: 40px;
+        cursor: pointer;
+      }
+      .nav-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--terra);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 0.85rem;
+        color: #fff;
+        font-weight: 700;
+      }
+      .nav-uname {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--bark);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--bark);
+        border-radius: 2px;
+      }
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-actions {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
 
-    /* DASHBOARD HEADER */
-    .dash-header{background:var(--bark);padding:2rem 2rem 0;position:relative;overflow:hidden;}
-    .dash-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(232,144,74,.15) 0%,transparent 60%);}
-    .dash-header::after{content:'';position:absolute;top:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(193,100,60,.06);}
-    .dash-header-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
-    .dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-    .dash-greeting{color:rgba(255,255,255,.45);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem;}
-    .dash-name{font-family:'Playfair Display',serif;font-size:2.1rem;color:#fff;margin-bottom:.5rem;line-height:1.1;}
-    .dash-name em{font-style:italic;color:var(--amber);}
-    .dash-meta{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
-    .dash-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:20px;font-size:.7rem;font-weight:500;}
-    .badge-res{background:rgba(232,144,74,.15);color:var(--amber);border:1px solid rgba(232,144,74,.25);}
-    .badge-ok{background:rgba(76,175,125,.15);color:#6fcf97;border:1px solid rgba(76,175,125,.25);}
-    .badge-id{background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.10);}
-    .dash-right{display:flex;align-items:center;gap:.85rem;flex-shrink:0;}
-    .dash-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--terra),#a8522e);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;font-weight:700;border:3px solid rgba(255,255,255,.14);box-shadow:0 4px 20px rgba(0,0,0,.2);}
-    .dash-right-info{text-align:right;}
-    .dash-right-info .role{font-size:.68rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;}
-    .dash-right-info .email{font-size:.8rem;color:rgba(255,255,255,.6);}
-    .signout-btn{padding:.38rem .9rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:.74rem;cursor:pointer;transition:all .2s;margin-top:.4rem;}
-    .signout-btn:hover{background:rgba(255,255,255,.16);color:#fff;}
+      /* DASHBOARD HEADER */
+      .dash-header {
+        background: var(--bark);
+        padding: 2rem 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .dash-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 80% 50%,
+          rgba(232, 144, 74, 0.15) 0%,
+          transparent 60%
+        );
+      }
+      .dash-header::after {
+        content: "";
+        position: absolute;
+        top: -80px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(193, 100, 60, 0.06);
+      }
+      .dash-header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+      .dash-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .dash-greeting {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 0.3rem;
+      }
+      .dash-name {
+        font-family: "Playfair Display", serif;
+        font-size: 2.1rem;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        line-height: 1.1;
+      }
+      .dash-name em {
+        font-style: italic;
+        color: var(--amber);
+      }
+      .dash-meta {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .dash-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.28rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+      .badge-res {
+        background: rgba(232, 144, 74, 0.15);
+        color: var(--amber);
+        border: 1px solid rgba(232, 144, 74, 0.25);
+      }
+      .badge-ok {
+        background: rgba(76, 175, 125, 0.15);
+        color: #6fcf97;
+        border: 1px solid rgba(76, 175, 125, 0.25);
+      }
+      .badge-id {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .dash-right {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-shrink: 0;
+      }
+      .dash-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--terra), #a8522e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: #fff;
+        font-weight: 700;
+        border: 3px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .dash-right-info {
+        text-align: right;
+      }
+      .dash-right-info .role {
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.35);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.2rem;
+      }
+      .dash-right-info .email {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .signout-btn {
+        padding: 0.38rem 0.9rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        color: rgba(255, 255, 255, 0.55);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.74rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 0.4rem;
+      }
+      .signout-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
 
-    /* STATS STRIP */
-    .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.08);margin-top:.5rem;}
-    .dash-stat{padding:1.1rem .5rem;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
-    .dash-stat:last-child{border-right:none;}
-    .stat-val{font-family:'Playfair Display',serif;font-size:1.35rem;display:block;margin-bottom:.15rem;}
-    .stat-val.green{color:#6fcf97;}
-    .stat-val.amber{color:var(--amber);}
-    .stat-val.white{color:#fff;}
-    .stat-lbl{font-size:.62rem;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.1em;}
+      /* STATS STRIP */
+      .dash-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 0.5rem;
+      }
+      .dash-stat {
+        padding: 1.1rem 0.5rem;
+        text-align: center;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .dash-stat:last-child {
+        border-right: none;
+      }
+      .stat-val {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        display: block;
+        margin-bottom: 0.15rem;
+      }
+      .stat-val.green {
+        color: #6fcf97;
+      }
+      .stat-val.amber {
+        color: var(--amber);
+      }
+      .stat-val.white {
+        color: #fff;
+      }
+      .stat-lbl {
+        font-size: 0.62rem;
+        color: rgba(255, 255, 255, 0.38);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
 
-    /* BODY */
-    .dash-body{flex:1;background:var(--cream);}
-    .dash-body-inner{max-width:1200px;margin:0 auto;padding:2rem;}
+      /* BODY */
+      .dash-body {
+        flex: 1;
+        background: var(--cream);
+      }
+      .dash-body-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
 
-    /* TABS */
-    .dash-tabs{display:flex;gap:.45rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:.2rem;}
-    .dash-tab{padding:.52rem 1.05rem;font-family:'DM Sans',sans-serif;font-size:.81rem;font-weight:500;border:1.5px solid rgba(44,26,14,.12);border-radius:40px;cursor:pointer;background:transparent;color:var(--smoke);white-space:nowrap;transition:all .2s;}
-    .dash-tab:hover{border-color:var(--terra);color:var(--bark);}
-    .dash-tab.active{background:var(--bark);color:#fff;border-color:var(--bark);}
+      /* TABS */
+      .dash-tabs {
+        display: flex;
+        gap: 0.45rem;
+        margin-bottom: 2rem;
+        overflow-x: auto;
+        padding-bottom: 0.2rem;
+      }
+      .dash-tab {
+        padding: 0.52rem 1.05rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.81rem;
+        font-weight: 500;
+        border: 1.5px solid rgba(44, 26, 14, 0.12);
+        border-radius: 40px;
+        cursor: pointer;
+        background: transparent;
+        color: var(--smoke);
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .dash-tab:hover {
+        border-color: var(--terra);
+        color: var(--bark);
+      }
+      .dash-tab.active {
+        background: var(--bark);
+        color: #fff;
+        border-color: var(--bark);
+      }
 
-    /* TAB PANELS */
-    .tab-panel{display:none;animation:fadeUp .3s ease;}
-    .tab-panel.active{display:block;}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+      /* TAB PANELS */
+      .tab-panel {
+        display: none;
+        animation: fadeUp 0.3s ease;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
-    /* CARDS */
-    .card{background:#fff;border-radius:18px;border:1px solid rgba(44,26,14,.08);padding:1.5rem;box-shadow:0 2px 16px rgba(44,26,14,.05);margin-bottom:1.25rem;}
-    .card-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--bark);margin-bottom:.2rem;}
-    .card-title em{font-style:italic;color:var(--terra);}
-    .card-sub{font-size:.77rem;color:var(--smoke);margin-bottom:1rem;}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
-    .divider-line{width:36px;height:2.5px;background:var(--terra);border-radius:2px;margin-bottom:.85rem;}
+      /* CARDS */
+      .card {
+        background: #fff;
+        border-radius: 18px;
+        border: 1px solid rgba(44, 26, 14, 0.08);
+        padding: 1.5rem;
+        box-shadow: 0 2px 16px rgba(44, 26, 14, 0.05);
+        margin-bottom: 1.25rem;
+      }
+      .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        color: var(--bark);
+        margin-bottom: 0.2rem;
+      }
+      .card-title em {
+        font-style: italic;
+        color: var(--terra);
+      }
+      .card-sub {
+        font-size: 0.77rem;
+        color: var(--smoke);
+        margin-bottom: 1rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      .divider-line {
+        width: 36px;
+        height: 2.5px;
+        background: var(--terra);
+        border-radius: 2px;
+        margin-bottom: 0.85rem;
+      }
 
-    /* BALANCE CARD */
-    .balance-card{background:linear-gradient(135deg,var(--bark) 0%,#3d2512 100%);border-radius:18px;padding:1.75rem;color:#fff;position:relative;overflow:hidden;margin-bottom:1.25rem;}
-    .balance-card::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(232,144,74,.09);}
-    .balance-label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.35rem;}
-    .balance-amount{font-family:'Playfair Display',serif;font-size:2.6rem;color:#fff;margin-bottom:.2rem;position:relative;z-index:1;}
-    .balance-amount span{font-size:1rem;color:rgba(255,255,255,.45);margin-right:.3rem;}
-    .balance-meta{font-size:.73rem;color:rgba(255,255,255,.35);position:relative;z-index:1;}
-    .balance-actions{display:flex;gap:.6rem;margin-top:1.1rem;position:relative;z-index:1;}
-    .bal-btn{flex:1;padding:.6rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;border-radius:30px;cursor:pointer;border:none;}
-    .bal-primary{background:var(--terra);color:#fff;}
-    .bal-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14);}
+      /* BALANCE CARD */
+      .balance-card {
+        background: linear-gradient(135deg, var(--bark) 0%, #3d2512 100%);
+        border-radius: 18px;
+        padding: 1.75rem;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 1.25rem;
+      }
+      .balance-card::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(232, 144, 74, 0.09);
+      }
+      .balance-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 0.35rem;
+      }
+      .balance-amount {
+        font-family: "Playfair Display", serif;
+        font-size: 2.6rem;
+        color: #fff;
+        margin-bottom: 0.2rem;
+        position: relative;
+        z-index: 1;
+      }
+      .balance-amount span {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-right: 0.3rem;
+      }
+      .balance-meta {
+        font-size: 0.73rem;
+        color: rgba(255, 255, 255, 0.35);
+        position: relative;
+        z-index: 1;
+      }
+      .balance-actions {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 1.1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .bal-btn {
+        flex: 1;
+        padding: 0.6rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border-radius: 30px;
+        cursor: pointer;
+        border: none;
+      }
+      .bal-primary {
+        background: var(--terra);
+        color: #fff;
+      }
+      .bal-ghost {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
 
-    /* PROGRESS */
-    .progress-wrap{background:rgba(44,26,14,.08);border-radius:4px;height:7px;margin:.5rem 0 .4rem;overflow:hidden;}
-    .progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--terra),var(--amber));width:67%;}
+      /* PROGRESS */
+      .progress-wrap {
+        background: rgba(44, 26, 14, 0.08);
+        border-radius: 4px;
+        height: 7px;
+        margin: 0.5rem 0 0.4rem;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--terra), var(--amber));
+        width: 67%;
+      }
 
-    /* TRANSACTIONS */
-    .txn{display:flex;align-items:center;gap:.85rem;padding:.75rem 0;border-bottom:1px solid rgba(44,26,14,.06);}
-    .txn:last-child{border-bottom:none;}
-    .txn-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-    .txn-icon.in{background:rgba(76,175,125,.12);}
-    .txn-icon.out{background:rgba(193,100,60,.09);}
-    .txn-info{flex:1;}
-    .txn-info strong{display:block;font-size:.84rem;color:var(--bark);}
-    .txn-info span{font-size:.73rem;color:var(--smoke);}
-    .txn-amt{font-weight:600;font-size:.88rem;}
-    .txn-amt.in{color:#4CAF7D;}
-    .txn-amt.out{color:var(--terra);}
+      /* TRANSACTIONS */
+      .txn {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(44, 26, 14, 0.06);
+      }
+      .txn:last-child {
+        border-bottom: none;
+      }
+      .txn-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .txn-icon.in {
+        background: rgba(76, 175, 125, 0.12);
+      }
+      .txn-icon.out {
+        background: rgba(193, 100, 60, 0.09);
+      }
+      .txn-info {
+        flex: 1;
+      }
+      .txn-info strong {
+        display: block;
+        font-size: 0.84rem;
+        color: var(--bark);
+      }
+      .txn-info span {
+        font-size: 0.73rem;
+        color: var(--smoke);
+      }
+      .txn-amt {
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+      .txn-amt.in {
+        color: #4caf7d;
+      }
+      .txn-amt.out {
+        color: var(--terra);
+      }
 
-    /* QUICK ACTIONS */
-    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
-    .quick-btn{background:var(--cream);border:1.5px solid rgba(44,26,14,.09);border-radius:13px;padding:.9rem;cursor:pointer;display:flex;align-items:center;gap:.65rem;transition:all .2s;text-align:left;width:100%;}
-    .quick-btn:hover{border-color:var(--terra);background:rgba(193,100,60,.04);transform:translateY(-1px);}
-    .quick-icon{font-size:1.3rem;flex-shrink:0;}
-    .quick-label{font-size:.8rem;font-weight:500;color:var(--bark);display:block;}
-    .quick-sub{font-size:.68rem;color:var(--smoke);}
+      /* QUICK ACTIONS */
+      .quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+      }
+      .quick-btn {
+        background: var(--cream);
+        border: 1.5px solid rgba(44, 26, 14, 0.09);
+        border-radius: 13px;
+        padding: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        transition: all 0.2s;
+        text-align: left;
+        width: 100%;
+      }
+      .quick-btn:hover {
+        border-color: var(--terra);
+        background: rgba(193, 100, 60, 0.04);
+        transform: translateY(-1px);
+      }
+      .quick-icon {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .quick-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--bark);
+        display: block;
+      }
+      .quick-sub {
+        font-size: 0.68rem;
+        color: var(--smoke);
+      }
 
-    /* NEWS */
-    .news-item{background:#fff;border-radius:14px;border:1px solid rgba(44,26,14,.08);padding:1.1rem;margin-bottom:.75rem;display:flex;gap:.85rem;cursor:pointer;transition:box-shadow .2s;}
-    .news-item:hover{box-shadow:0 6px 20px rgba(44,26,14,.08);}
-    .news-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:.4rem;}
-    .news-dot.urgent{background:var(--red);}
-    .news-dot.event{background:var(--amber);}
-    .news-dot.info{background:#4CAF7D;}
-    .news-dot.general{background:var(--smoke);}
-    .news-badge{display:inline-block;padding:.18rem .55rem;border-radius:20px;font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem;}
-    .nb-urgent{background:rgba(192,57,43,.1);color:var(--red);}
-    .nb-event{background:rgba(232,144,74,.12);color:#b8670d;}
-    .nb-info{background:rgba(76,175,125,.12);color:#2d7a56;}
-    .nb-general{background:rgba(44,26,14,.07);color:var(--smoke);}
-    .news-title{font-size:.88rem;font-weight:500;color:var(--bark);margin-bottom:.25rem;}
-    .news-body{font-size:.79rem;color:var(--smoke);line-height:1.6;}
-    .news-date{font-size:.68rem;color:rgba(44,26,14,.28);margin-top:.35rem;}
+      /* NEWS */
+      .news-item {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid rgba(44, 26, 14, 0.08);
+        padding: 1.1rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        gap: 0.85rem;
+        cursor: pointer;
+        transition: box-shadow 0.2s;
+      }
+      .news-item:hover {
+        box-shadow: 0 6px 20px rgba(44, 26, 14, 0.08);
+      }
+      .news-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 0.4rem;
+      }
+      .news-dot.urgent {
+        background: var(--red);
+      }
+      .news-dot.event {
+        background: var(--amber);
+      }
+      .news-dot.info {
+        background: #4caf7d;
+      }
+      .news-dot.general {
+        background: var(--smoke);
+      }
+      .news-badge {
+        display: inline-block;
+        padding: 0.18rem 0.55rem;
+        border-radius: 20px;
+        font-size: 0.63rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 0.35rem;
+      }
+      .nb-urgent {
+        background: rgba(192, 57, 43, 0.1);
+        color: var(--red);
+      }
+      .nb-event {
+        background: rgba(232, 144, 74, 0.12);
+        color: #b8670d;
+      }
+      .nb-info {
+        background: rgba(76, 175, 125, 0.12);
+        color: #2d7a56;
+      }
+      .nb-general {
+        background: rgba(44, 26, 14, 0.07);
+        color: var(--smoke);
+      }
+      .news-title {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--bark);
+        margin-bottom: 0.25rem;
+      }
+      .news-body {
+        font-size: 0.79rem;
+        color: var(--smoke);
+        line-height: 1.6;
+      }
+      .news-date {
+        font-size: 0.68rem;
+        color: rgba(44, 26, 14, 0.28);
+        margin-top: 0.35rem;
+      }
 
-    /* PROFILE */
-    .prow{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(44,26,14,.06);font-size:.84rem;}
-    .prow:last-child{border-bottom:none;}
-    .prow .lbl{color:var(--smoke);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;}
-    .prow .val{color:var(--bark);font-weight:500;text-align:right;}
-    .prow .val.hi{color:var(--terra);}
+      /* PROFILE */
+      .prow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(44, 26, 14, 0.06);
+        font-size: 0.84rem;
+      }
+      .prow:last-child {
+        border-bottom: none;
+      }
+      .prow .lbl {
+        color: var(--smoke);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .prow .val {
+        color: var(--bark);
+        font-weight: 500;
+        text-align: right;
+      }
+      .prow .val.hi {
+        color: var(--terra);
+      }
 
-    /* PAY GRID */
-    .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1rem;}
-    .pay-cat{background:var(--cream);border:1.5px solid rgba(44,26,14,.10);border-radius:13px;padding:.9rem .65rem;text-align:center;cursor:pointer;transition:all .2s;}
-    .pay-cat:hover{border-color:var(--terra);background:rgba(193,100,60,.04);transform:translateY(-2px);}
-    .pay-cat.sel{border-color:var(--terra);background:rgba(193,100,60,.06);}
-    .pc-icon{font-size:1.5rem;margin-bottom:.35rem;}
-    .pc-name{font-size:.76rem;font-weight:500;color:var(--bark);}
-    .pc-desc{font-size:.66rem;color:var(--smoke);margin-top:.1rem;}
+      /* PAY GRID */
+      .pay-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+      }
+      .pay-cat {
+        background: var(--cream);
+        border: 1.5px solid rgba(44, 26, 14, 0.1);
+        border-radius: 13px;
+        padding: 0.9rem 0.65rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .pay-cat:hover {
+        border-color: var(--terra);
+        background: rgba(193, 100, 60, 0.04);
+        transform: translateY(-2px);
+      }
+      .pay-cat.sel {
+        border-color: var(--terra);
+        background: rgba(193, 100, 60, 0.06);
+      }
+      .pc-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+      }
+      .pc-name {
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--bark);
+      }
+      .pc-desc {
+        font-size: 0.66rem;
+        color: var(--smoke);
+        margin-top: 0.1rem;
+      }
 
-    /* PAY FORM */
-    .pay-form{background:var(--sand);border-radius:13px;padding:1.1rem;margin-top:.75rem;display:none;}
-    .pay-form.show{display:block;animation:fadeUp .3s ease;}
-    .pay-input{width:100%;background:#fff;border:1.5px solid rgba(44,26,14,.12);border-radius:9px;padding:9px 13px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--bark);outline:none;margin-bottom:.65rem;transition:border-color .2s;}
-    .pay-input:focus{border-color:var(--terra);}
-    .pill-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.65rem;}
-    .pill-opt{padding:.35rem .8rem;border:1.5px solid rgba(44,26,14,.12);border-radius:20px;font-size:.76rem;cursor:pointer;background:transparent;color:var(--smoke);font-family:'DM Sans',sans-serif;transition:all .2s;}
-    .pill-opt.active{background:var(--bark);color:#fff;border-color:var(--bark);}
-    .pay-submit{width:100%;padding:.75rem;background:var(--terra);color:#fff;border:none;border-radius:28px;font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:500;cursor:pointer;}
-    .pay-submit:hover{background:#a8522e;}
+      /* PAY FORM */
+      .pay-form {
+        background: var(--sand);
+        border-radius: 13px;
+        padding: 1.1rem;
+        margin-top: 0.75rem;
+        display: none;
+      }
+      .pay-form.show {
+        display: block;
+        animation: fadeUp 0.3s ease;
+      }
+      .pay-input {
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid rgba(44, 26, 14, 0.12);
+        border-radius: 9px;
+        padding: 9px 13px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.88rem;
+        color: var(--bark);
+        outline: none;
+        margin-bottom: 0.65rem;
+        transition: border-color 0.2s;
+      }
+      .pay-input:focus {
+        border-color: var(--terra);
+      }
+      .pill-row {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.65rem;
+      }
+      .pill-opt {
+        padding: 0.35rem 0.8rem;
+        border: 1.5px solid rgba(44, 26, 14, 0.12);
+        border-radius: 20px;
+        font-size: 0.76rem;
+        cursor: pointer;
+        background: transparent;
+        color: var(--smoke);
+        font-family: "DM Sans", sans-serif;
+        transition: all 0.2s;
+      }
+      .pill-opt.active {
+        background: var(--bark);
+        color: #fff;
+        border-color: var(--bark);
+      }
+      .pay-submit {
+        width: 100%;
+        padding: 0.75rem;
+        background: var(--terra);
+        color: #fff;
+        border: none;
+        border-radius: 28px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.87rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .pay-submit:hover {
+        background: #a8522e;
+      }
 
-    /* MAINTENANCE */
-    .req-card{background:var(--cream);border:1.5px solid rgba(44,26,14,.09);border-radius:13px;padding:.9rem;margin-bottom:.65rem;display:flex;align-items:center;gap:.85rem;}
-    .req-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
-    .req-info{flex:1;}
-    .req-info strong{display:block;font-size:.83rem;color:var(--bark);}
-    .req-info span{font-size:.72rem;color:var(--smoke);}
-    .req-status{padding:.22rem .65rem;border-radius:20px;font-size:.65rem;font-weight:600;text-transform:uppercase;}
-    .rs-pending{background:rgba(232,144,74,.15);color:#b8670d;}
-    .rs-done{background:rgba(76,175,125,.12);color:#2d7a56;}
+      /* MAINTENANCE */
+      .req-card {
+        background: var(--cream);
+        border: 1.5px solid rgba(44, 26, 14, 0.09);
+        border-radius: 13px;
+        padding: 0.9rem;
+        margin-bottom: 0.65rem;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .req-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+      }
+      .req-info {
+        flex: 1;
+      }
+      .req-info strong {
+        display: block;
+        font-size: 0.83rem;
+        color: var(--bark);
+      }
+      .req-info span {
+        font-size: 0.72rem;
+        color: var(--smoke);
+      }
+      .req-status {
+        padding: 0.22rem 0.65rem;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .rs-pending {
+        background: rgba(232, 144, 74, 0.15);
+        color: #b8670d;
+      }
+      .rs-done {
+        background: rgba(76, 175, 125, 0.12);
+        color: #2d7a56;
+      }
 
-    /* FIELD */
-    .mfield{margin-bottom:.85rem;}
-    .mfield label{display:block;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--smoke);margin-bottom:.38rem;font-weight:500;}
-    .mfield select,.mfield textarea{width:100%;background:#fff;border:1.5px solid rgba(44,26,14,.12);border-radius:9px;padding:9px 13px;font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--bark);outline:none;}
+      /* FIELD */
+      .mfield {
+        margin-bottom: 0.85rem;
+      }
+      .mfield label {
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--smoke);
+        margin-bottom: 0.38rem;
+        font-weight: 500;
+      }
+      .mfield select,
+      .mfield textarea {
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid rgba(44, 26, 14, 0.12);
+        border-radius: 9px;
+        padding: 9px 13px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.87rem;
+        color: var(--bark);
+        outline: none;
+      }
 
-    /* TOAST */
-    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--bark);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-size:.84rem;box-shadow:0 8px 28px rgba(44,26,14,.22);transform:translateY(100px);opacity:0;transition:all .35s;z-index:999;}
-    .toast.show{transform:translateY(0);opacity:1;}
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--bark);
+        color: #fff;
+        padding: 0.8rem 1.2rem;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        box-shadow: 0 8px 28px rgba(44, 26, 14, 0.22);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 999;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
 
-    /* MODAL */
-    .modal-bg{position:fixed;inset:0;background:rgba(44,26,14,.5);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
-    .modal-bg.open{display:flex;}
-    .modal-box{background:#fff;border-radius:22px;padding:2.5rem;max-width:400px;width:100%;text-align:center;animation:fadeUp .3s ease;}
-    .modal-icon{font-size:2.8rem;margin-bottom:.85rem;}
-    .modal-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--bark);margin-bottom:.45rem;}
-    .modal-title em{color:var(--terra);font-style:italic;}
-    .modal-body{font-size:.83rem;color:var(--smoke);line-height:1.7;margin-bottom:1.4rem;}
-    .modal-close{padding:.7rem 2rem;background:var(--terra);color:#fff;border:none;border-radius:28px;font-family:'DM Sans',sans-serif;font-size:.87rem;cursor:pointer;}
+      /* MODAL */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 26, 14, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 500;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-bg.open {
+        display: flex;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 22px;
+        padding: 2.5rem;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        animation: fadeUp 0.3s ease;
+      }
+      .modal-icon {
+        font-size: 2.8rem;
+        margin-bottom: 0.85rem;
+      }
+      .modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        color: var(--bark);
+        margin-bottom: 0.45rem;
+      }
+      .modal-title em {
+        color: var(--terra);
+        font-style: italic;
+      }
+      .modal-body {
+        font-size: 0.83rem;
+        color: var(--smoke);
+        line-height: 1.7;
+        margin-bottom: 1.4rem;
+      }
+      .modal-close {
+        padding: 0.7rem 2rem;
+        background: var(--terra);
+        color: #fff;
+        border: none;
+        border-radius: 28px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.87rem;
+        cursor: pointer;
+      }
 
-    footer{background:var(--bark);color:rgba(255,255,255,.6);font-size:.875rem;margin-top:auto;}
-    .footer-bottom{max-width:1280px;margin:0 auto;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
-    .footer-bottom span{color:rgba(255,255,255,.22);font-size:.78rem;}
-    .footer-links{display:flex;gap:1.5rem;}
-    .footer-links a{color:rgba(255,255,255,.28);text-decoration:none;font-size:.78rem;}
-    .footer-links a:hover{color:rgba(255,255,255,.7);}
+      footer {
+        background: var(--bark);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+        margin-top: auto;
+      }
+      .footer-bottom {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1.25rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .footer-bottom span {
+        color: rgba(255, 255, 255, 0.22);
+        font-size: 0.78rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.28);
+        text-decoration: none;
+        font-size: 0.78rem;
+      }
+      .footer-links a:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
 
-    @media(max-width:800px){.two-col{grid-template-columns:1fr;}.dash-stats{grid-template-columns:repeat(2,1fr);}.pay-grid{grid-template-columns:repeat(2,1fr);}.quick-grid{grid-template-columns:1fr;}}
-  </style>
-</head>
-<body>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-inner">
-    <a href="{% url 'home' %}" class="logo">
-      <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
-      <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
-    </a>
-    <ul class="nav-links">
-      <li><a href="{% url 'home' %}">Home</a></li>
-    </ul>
-    <div class="nav-actions">
-      <div class="nav-user">
-        <div class="nav-avatar">A</div>
-        <span class="nav-uname">Amara W.</span>
-        <span style="color:var(--smoke);font-size:.75rem;">▾</span>
-      </div>
-      <a href="{% url 'book_a_bed' %}" class="btn-cta">Book a Bed</a>
-    </div>
-    <button class="hamburger"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<!-- DASHBOARD HEADER -->
-<div class="dash-header">
-  <div class="dash-header-inner">
-    <div class="dash-top">
-      <div>
-        <div class="dash-greeting">☀hey there, welcome back</div>
-        <div class="dash-name">Amara <em>Wanjiru</em></div>
-        <div class="dash-meta">
-          <span class="dash-badge badge-res">🏠 Resident</span>
-          <span class="dash-badge badge-ok">✅ Active</span>
-          <span class="dash-badge badge-id">PLX-2024-00123</span>
-          <span class="dash-badge badge-id">Pod A-12 · Westlands</span>
+      @media (max-width: 800px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+        .dash-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .pay-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .quick-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-inner">
+        <a href="{% url 'home' %}" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path
+                d="M3 13 L13 4 L23 13"
+                stroke="#FDF6EE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="6"
+                y="13"
+                width="14"
+                height="10"
+                rx="2.5"
+                fill="none"
+                stroke="#FDF6EE"
+                stroke-width="1.6"
+              />
+              <rect
+                x="10"
+                y="17"
+                width="6"
+                height="6"
+                rx="1"
+                fill="#FDF6EE"
+                opacity="0.75"
+              />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">Pod<em>Lux</em></span
+            ><span class="logo-sub">Your pod. Your era.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="nav-user">
+            <div class="nav-avatar">A</div>
+            <span class="nav-uname">Amara W.</span>
+            <span style="color: var(--smoke); font-size: 0.75rem">▾</span>
+          </div>
+          <a href="{% url 'book_a_bed' %}" class="btn-cta">Book a Bed</a>
         </div>
+        <button class="hamburger">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div class="dash-right">
-        <div class="dash-right-info">
-          <div class="role">Signed in as</div>
-          <div class="email">amara@uon.ac.ke</div>
-          <button class="signout-btn">Sign Out</button>
-        </div>
-        <div class="dash-avatar">A</div>
-      </div>
-    </div>
-    <div class="dash-stats">
-      <div class="dash-stat"><span class="stat-val green">KES 4,250</span><span class="stat-lbl">Wallet Balance</span></div>
-      <div class="dash-stat"><span class="stat-val amber">KES 12,000</span><span class="stat-lbl">Fees Due</span></div>
-      <div class="dash-stat"><span class="stat-val white">14 Mar 2025</span><span class="stat-lbl">Check-in Date</span></div>
-      <div class="dash-stat"><span class="stat-val white">Pod A-12</span><span class="stat-lbl">Room / Pod</span></div>
-    </div>
-  </div>
-</div>
+    </nav>
 
-<!-- DASHBOARD BODY -->
-<div class="dash-body">
-  <div class="dash-body-inner">
-
-    <!-- TABS -->
-    <div class="dash-tabs">
-      <button class="dash-tab active" onclick="showPanel('overview',this)">📊 Overview</button>
-      <button class="dash-tab" onclick="showPanel('profile',this)">👤 My Profile</button>
-      <button class="dash-tab" onclick="showPanel('payments',this)">💳 Payments</button>
-      <button class="dash-tab" onclick="showPanel('news',this)">📢 Announcements</button>
-      <button class="dash-tab" onclick="showPanel('maintenance',this)">🔧 Maintenance</button>
-    </div>
-
-    <!-- ── OVERVIEW ── -->
-    <div class="tab-panel active" id="panel-overview">
-      <div class="two-col">
-        <div>
-          <!-- Wallet -->
-          <div class="balance-card">
-            <div class="balance-label">Wallet Balance</div>
-            <div class="balance-amount" id="balDisplay"><span>KES</span>4,250.00</div>
-            <div class="balance-meta">Last topped up: 1 Mar 2026</div>
-            <div class="balance-actions">
-              <button class="bal-btn bal-primary" onclick="showPanel('payments',document.querySelectorAll('.dash-tab')[2])">+ Top Up</button>
-              <button class="bal-btn bal-ghost" onclick="showPanel('payments',document.querySelectorAll('.dash-tab')[2])">Pay Fees</button>
+    <!-- DASHBOARD HEADER -->
+    <div class="dash-header">
+      <div class="dash-header-inner">
+        <div class="dash-top">
+          <div>
+            <div class="dash-greeting">☀hey there, welcome back</div>
+            <div class="dash-name">Amara <em>Wanjiru</em></div>
+            <div class="dash-meta">
+              <span class="dash-badge badge-res">🏠 Resident</span>
+              <span class="dash-badge badge-ok">✅ Active</span>
+              <span class="dash-badge badge-id">PLX-2024-00123</span>
+              <span class="dash-badge badge-id">Pod A-12 · Westlands</span>
             </div>
           </div>
-          <!-- Fee progress -->
+          <div class="dash-right">
+            <div class="dash-right-info">
+              <div class="role">Signed in as</div>
+              <div class="email">amara@uon.ac.ke</div>
+              <button class="signout-btn">Sign Out</button>
+            </div>
+            <div class="dash-avatar">A</div>
+          </div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <span class="stat-val green">KES 4,250</span
+            ><span class="stat-lbl">Wallet Balance</span>
+          </div>
+          <div class="dash-stat">
+            <span class="stat-val amber">KES 12,000</span
+            ><span class="stat-lbl">Fees Due</span>
+          </div>
+          <div class="dash-stat">
+            <span class="stat-val white">14 Mar 2025</span
+            ><span class="stat-lbl">Check-in Date</span>
+          </div>
+          <div class="dash-stat">
+            <span class="stat-val white">Pod A-12</span
+            ><span class="stat-lbl">Room / Pod</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD BODY -->
+    <div class="dash-body">
+      <div class="dash-body-inner">
+        <!-- TABS -->
+        <div class="dash-tabs">
+          <button class="dash-tab active" onclick="showPanel('overview', this)">
+            📊 Overview
+          </button>
+          <button class="dash-tab" onclick="showPanel('profile', this)">
+            👤 My Profile
+          </button>
+          <button class="dash-tab" onclick="showPanel('payments', this)">
+            💳 Payments
+          </button>
+          <button class="dash-tab" onclick="showPanel('news', this)">
+            📢 Announcements
+          </button>
+          <button class="dash-tab" onclick="showPanel('maintenance', this)">
+            🔧 Maintenance
+          </button>
+        </div>
+
+        <!-- ── OVERVIEW ── -->
+        <div class="tab-panel active" id="panel-overview">
+          <div class="two-col">
+            <div>
+              <!-- Wallet -->
+              <div class="balance-card">
+                <div class="balance-label">Wallet Balance</div>
+                <div class="balance-amount" id="balDisplay">
+                  <span>KES</span>{{ wallet.balance|default:0 }}
+                </div>
+                <div class="balance-meta">Last topped up: 1 Mar 2026</div>
+                <div class="balance-actions">
+                  <button
+                    class="bal-btn bal-primary"
+                    onclick="
+                      showPanel(
+                        'payments',
+                        document.querySelectorAll('.dash-tab')[2],
+                      )
+                    "
+                  >
+                    + Top Up
+                  </button>
+                  <button
+                    class="bal-btn bal-ghost"
+                    onclick="
+                      showPanel(
+                        'payments',
+                        document.querySelectorAll('.dash-tab')[2],
+                      )
+                    "
+                  >
+                    Pay Fees
+                  </button>
+                </div>
+              </div>
+              <!-- Fee progress -->
+              <div class="card">
+                <div class="card-title">Semester <em>Fees</em></div>
+                <div class="card-sub">2025 / 2026 · Semester 2</div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.79rem;
+                    margin-bottom: 0.3rem;
+                  "
+                >
+                  <span style="color: var(--smoke)">Paid so far</span
+                  ><span style="font-weight: 600; color: var(--bark)"
+                    >KES 24,000 / 36,000</span
+                  >
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-fill"></div>
+                </div>
+                <div
+                  style="
+                    font-size: 0.71rem;
+                    color: var(--smoke);
+                    margin-top: 0.4rem;
+                  "
+                >
+                  KES 12,000 remaining · Due
+                  <strong style="color: var(--terra)">28 Mar 2026</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Quick actions -->
+              <div class="card" style="margin-bottom: 1.25rem">
+                <div class="card-title">Quick <em>Actions</em></div>
+                <div class="card-sub">Shortcuts to common tasks</div>
+                <div class="quick-grid">
+                  <button
+                    class="quick-btn"
+                    onclick="
+                      showPanel(
+                        'payments',
+                        document.querySelectorAll('.dash-tab')[2],
+                      )
+                    "
+                  >
+                    <span class="quick-icon">🏠</span>
+                    <div>
+                      <span class="quick-label">Pay Rent</span
+                      ><span class="quick-sub">Monthly / semester</span>
+                    </div>
+                  </button>
+                  <button
+                    class="quick-btn"
+                    onclick="
+                      showPanel(
+                        'payments',
+                        document.querySelectorAll('.dash-tab')[2],
+                      )
+                    "
+                  >
+                    <span class="quick-icon">🍳</span>
+                    <div>
+                      <span class="quick-label">Meal Plan</span
+                      ><span class="quick-sub">Weekly canteen</span>
+                    </div>
+                  </button>
+                  <button
+                    class="quick-btn"
+                    onclick="
+                      showPanel(
+                        'payments',
+                        document.querySelectorAll('.dash-tab')[2],
+                      )
+                    "
+                  >
+                    <span class="quick-icon">💪</span>
+                    <div>
+                      <span class="quick-label">Gym & Pool</span
+                      ><span class="quick-sub">Monthly access</span>
+                    </div>
+                  </button>
+                  <button
+                    class="quick-btn"
+                    onclick="
+                      showPanel(
+                        'maintenance',
+                        document.querySelectorAll('.dash-tab')[4],
+                      )
+                    "
+                  >
+                    <span class="quick-icon">🔧</span>
+                    <div>
+                      <span class="quick-label">Report Issue</span
+                      ><span class="quick-sub">Room / facility</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Latest announcement -->
+              <div class="card">
+                <div class="card-title">Latest <em>Announcement</em></div>
+                <div class="card-sub">From PodLux management</div>
+                <div
+                  class="news-item"
+                  style="
+                    margin-bottom: 0;
+                    box-shadow: none;
+                    border: none;
+                    padding: 0;
+                  "
+                  onclick="
+                    showPanel('news', document.querySelectorAll('.dash-tab')[3])
+                  "
+                >
+                  <div class="news-dot event"></div>
+                  <div>
+                    <span class="news-badge nb-event">Event</span>
+                    <div class="news-title">
+                      🎉 End of Semester Rooftop Party — 15 Mar
+                    </div>
+                    <div class="news-body">
+                      Join us Saturday at 6 PM for live DJ, food & giveaways!
+                      Tickets KES 300.
+                    </div>
+                    <div class="news-date">
+                      5 Mar 2026 ·
+                      <span style="color: var(--terra)">View all →</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent transactions -->
           <div class="card">
-            <div class="card-title">Semester <em>Fees</em></div>
-            <div class="card-sub">2025 / 2026 · Semester 2</div>
-            <div style="display:flex;justify-content:space-between;font-size:.79rem;margin-bottom:.3rem;">
-              <span style="color:var(--smoke);">Paid so far</span><span style="font-weight:600;color:var(--bark);">KES 24,000 / 36,000</span>
+            <div class="card-title">Recent <em>Transactions</em></div>
+            <div class="card-sub">Your latest wallet activity</div>
+            <div class="txn">
+              <div class="txn-icon in">📥</div>
+              <div class="txn-info">
+                <strong>Wallet Top Up</strong
+                ><span>Via M-Pesa · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt in">+KES 5,000</span>
             </div>
-            <div class="progress-wrap"><div class="progress-fill"></div></div>
-            <div style="font-size:.71rem;color:var(--smoke);margin-top:.4rem;">KES 12,000 remaining · Due <strong style="color:var(--terra);">28 Mar 2026</strong></div>
+            <div class="txn">
+              <div class="txn-icon out">🏠</div>
+              <div class="txn-info">
+                <strong>Monthly Rent — March</strong
+                ><span>Auto-deducted · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 3,200</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">🍳</div>
+              <div class="txn-info">
+                <strong>Weekly Meal Plan</strong
+                ><span>Canteen · 25 Feb 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 1,800</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">💪</div>
+              <div class="txn-info">
+                <strong>Gym Access — March</strong
+                ><span>Recreation · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 500</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon in">📥</div>
+              <div class="txn-info">
+                <strong>Wallet Top Up</strong
+                ><span>Bank Transfer · 20 Feb 2026</span>
+              </div>
+              <span class="txn-amt in">+KES 10,000</span>
+            </div>
           </div>
         </div>
 
-        <div>
-          <!-- Quick actions -->
-          <div class="card" style="margin-bottom:1.25rem;">
-            <div class="card-title">Quick <em>Actions</em></div>
-            <div class="card-sub">Shortcuts to common tasks</div>
-            <div class="quick-grid">
-              <button class="quick-btn" onclick="showPanel('payments',document.querySelectorAll('.dash-tab')[2])">
-                <span class="quick-icon">🏠</span><div><span class="quick-label">Pay Rent</span><span class="quick-sub">Monthly / semester</span></div>
-              </button>
-              <button class="quick-btn" onclick="showPanel('payments',document.querySelectorAll('.dash-tab')[2])">
-                <span class="quick-icon">🍳</span><div><span class="quick-label">Meal Plan</span><span class="quick-sub">Weekly canteen</span></div>
-              </button>
-              <button class="quick-btn" onclick="showPanel('payments',document.querySelectorAll('.dash-tab')[2])">
-                <span class="quick-icon">💪</span><div><span class="quick-label">Gym & Pool</span><span class="quick-sub">Monthly access</span></div>
-              </button>
-              <button class="quick-btn" onclick="showPanel('maintenance',document.querySelectorAll('.dash-tab')[4])">
-                <span class="quick-icon">🔧</span><div><span class="quick-label">Report Issue</span><span class="quick-sub">Room / facility</span></div>
-              </button>
+        <!-- ── PROFILE ── -->
+        <div class="tab-panel" id="panel-profile">
+          <div class="two-col">
+            <div class="card">
+              <div class="divider-line"></div>
+              <h3 class="card-title">Personal <em>Details</em></h3>
+              <p class="card-sub">Your registered information</p>
+              <div class="prow">
+                <span class="lbl">Full Name</span
+                ><span class="val">Amara Wanjiru</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Email</span
+                ><span class="val">amara@uon.ac.ke</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Phone</span
+                ><span class="val">+254 712 345 678</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Nationality</span
+                ><span class="val">Kenyan</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Admission No.</span
+                ><span class="val hi">PLX-2024-00123</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="divider-line"></div>
+              <h3 class="card-title">Academic <em>Details</em></h3>
+              <p class="card-sub">Your institution information</p>
+              <div class="prow">
+                <span class="lbl">Institution</span
+                ><span class="val">University of Nairobi</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Course</span
+                ><span class="val">BSc. Computer Science</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Year of Study</span
+                ><span class="val">Year 3</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Student ID</span
+                ><span class="val">UON/2022/04521</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Enrollment</span
+                ><span class="val">Full-time Student</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="divider-line"></div>
+              <h3 class="card-title">Residency <em>Details</em></h3>
+              <p class="card-sub">Your accommodation arrangement</p>
+              <div class="prow">
+                <span class="lbl">Stay Type</span
+                ><span class="val hi">Resident (Long-term)</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Pod / Room</span
+                ><span class="val">Pod A-12 · Westlands</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Check-in</span
+                ><span class="val">14 March 2025</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Check-out</span
+                ><span class="val">Open-ended</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Branch</span
+                ><span class="val">Westlands, Nairobi</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="divider-line"></div>
+              <h3 class="card-title">Emergency <em>Contact</em></h3>
+              <p class="card-sub">Who we contact in an emergency</p>
+              <div class="prow">
+                <span class="lbl">Name</span
+                ><span class="val">Grace Wanjiru</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Relation</span><span class="val">Mother</span>
+              </div>
+              <div class="prow">
+                <span class="lbl">Phone</span
+                ><span class="val">+254 722 000 111</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PAYMENTS ── -->
+        <div class="tab-panel" id="panel-payments">
+          <div class="two-col">
+            <div>
+              <div class="balance-card">
+                <div class="balance-label">Current Wallet Balance</div>
+                <div class="balance-amount" id="payBalDisplay">
+                  <span>KES</span>{{ wallet.balance|default:0 }}
+                </div>
+                <div class="balance-meta">
+                  Use balance to pay for any service below
+                </div>
+                <div class="balance-actions">
+                  <button class="bal-btn bal-primary" onclick="toggleTopup()">
+                    + Top Up Wallet
+                  </button>
+                  <button class="bal-btn bal-ghost" onclick="toggleTopup()">
+                    M-Pesa / Bank
+                  </button>
+                </div>
+              </div>
+              <div class="card" id="topupCard" style="display: none">
+                <div class="card-title">Top Up <em>Wallet</em></div>
+                <div class="card-sub">Choose method and enter amount</div>
+                <div class="pill-row">
+                  <button
+                    class="pill-opt active"
+                    onclick="setPill(this, 'mpesa')"
+                  >
+                    📱 M-Pesa
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this, 'bank')">
+                    🏦 Bank
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this, 'card')">
+                    💳 Card
+                  </button>
+                </div>
+
+                <!-- M-Pesa Fields -->
+                <div id="fields-mpesa">
+                  <input
+                    class="pay-input"
+                    type="tel"
+                    id="topupPhone"
+                    placeholder="Phone Number (e.g. 0712345678)"
+                  />
+                  <input
+                    class="pay-input"
+                    type="number"
+                    id="topupAmt"
+                    placeholder="Amount (KES)"
+                  />
+                </div>
+
+                <!-- Bank Fields -->
+                <div id="fields-bank" style="display: none">
+                  <input
+                    class="pay-input"
+                    type="text"
+                    placeholder="Full Name"
+                  />
+                  <input
+                    class="pay-input"
+                    type="text"
+                    placeholder="Bank Name"
+                  />
+                  <input
+                    class="pay-input"
+                    type="text"
+                    placeholder="Account Number"
+                  />
+                  <input
+                    class="pay-input"
+                    type="number"
+                    placeholder="Amount (KES)"
+                  />
+                </div>
+
+                <!-- Card Fields -->
+                <div id="fields-card" style="display: none">
+                  <input
+                    class="pay-input"
+                    type="text"
+                    placeholder="Cardholder Name"
+                  />
+                  <input
+                    class="pay-input"
+                    type="text"
+                    placeholder="Card Number"
+                    maxlength="19"
+                  />
+                  <input
+                    class="pay-input"
+                    type="number"
+                    placeholder="Amount (KES)"
+                  />
+                </div>
+
+                <button class="pay-submit" onclick="doTopup()">
+                  Confirm Top Up
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Pay for <em>Services</em></div>
+              <div class="card-sub">Select a category to pay</div>
+              <div class="pay-grid">
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(
+                      this,
+                      'Rent / Accommodation',
+                      'Monthly or semester room rent',
+                    )
+                  "
+                >
+                  <div class="pc-icon">🏠</div>
+                  <div class="pc-name">Rent</div>
+                  <div class="pc-desc">Room fees</div>
+                </div>
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(this, 'Meal Plan', 'Weekly canteen meal plan')
+                  "
+                >
+                  <div class="pc-icon">🍳</div>
+                  <div class="pc-name">Meals</div>
+                  <div class="pc-desc">Canteen</div>
+                </div>
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(this, 'Gym & Pool', 'Monthly recreation access')
+                  "
+                >
+                  <div class="pc-icon">💪</div>
+                  <div class="pc-name">Gym & Pool</div>
+                  <div class="pc-desc">Recreation</div>
+                </div>
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(this, 'Laundry', 'Tokens or weekly plan')
+                  "
+                >
+                  <div class="pc-icon">🧺</div>
+                  <div class="pc-name">Laundry</div>
+                  <div class="pc-desc">Tokens</div>
+                </div>
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(this, 'Event Ticket', 'Pay for events & trips')
+                  "
+                >
+                  <div class="pc-icon">🎉</div>
+                  <div class="pc-name">Events</div>
+                  <div class="pc-desc">Tickets</div>
+                </div>
+                <div
+                  class="pay-cat"
+                  onclick="
+                    openPayForm(this, 'Other', 'Miscellaneous hostel charges')
+                  "
+                >
+                  <div class="pc-icon">📋</div>
+                  <div class="pc-name">Other</div>
+                  <div class="pc-desc">Misc.</div>
+                </div>
+              </div>
+              <div class="pay-form" id="payForm">
+                <div
+                  style="
+                    font-size: 0.77rem;
+                    font-weight: 600;
+                    color: var(--bark);
+                    margin-bottom: 0.2rem;
+                  "
+                  id="pfTitle"
+                >
+                  Paying for: Rent
+                </div>
+                <div
+                  style="
+                    font-size: 0.71rem;
+                    color: var(--smoke);
+                    margin-bottom: 0.65rem;
+                  "
+                  id="pfDesc"
+                ></div>
+                <input
+                  class="pay-input"
+                  type="number"
+                  placeholder="Amount (KES)"
+                  id="payAmt"
+                />
+                <div class="pill-row">
+                  <button class="pill-opt active" onclick="setPill(this)">
+                    💰 Wallet
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this)">
+                    📱 M-Pesa
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this)">
+                    💳 Card
+                  </button>
+                </div>
+                <input
+                  class="pay-input"
+                  type="text"
+                  placeholder="Note (optional)"
+                />
+                <button class="pay-submit" onclick="doPayment()">
+                  Pay Now
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Latest announcement -->
           <div class="card">
-            <div class="card-title">Latest <em>Announcement</em></div>
-            <div class="card-sub">From PodLux management</div>
-            <div class="news-item" style="margin-bottom:0;box-shadow:none;border:none;padding:0;" onclick="showPanel('news',document.querySelectorAll('.dash-tab')[3])">
+            <div class="card-title">Transaction <em>History</em></div>
+            <div class="card-sub">All payments and top-ups</div>
+            <div class="txn">
+              <div class="txn-icon in">📥</div>
+              <div class="txn-info">
+                <strong>Wallet Top Up</strong
+                ><span>Via M-Pesa · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt in">+KES 5,000</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">🏠</div>
+              <div class="txn-info">
+                <strong>Monthly Rent — March</strong
+                ><span>Auto-deducted · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 3,200</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">🍳</div>
+              <div class="txn-info">
+                <strong>Weekly Meal Plan</strong
+                ><span>Canteen · 25 Feb 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 1,800</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">💪</div>
+              <div class="txn-info">
+                <strong>Gym Access — March</strong
+                ><span>Recreation · 1 Mar 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 500</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon in">📥</div>
+              <div class="txn-info">
+                <strong>Wallet Top Up</strong
+                ><span>Bank Transfer · 20 Feb 2026</span>
+              </div>
+              <span class="txn-amt in">+KES 10,000</span>
+            </div>
+            <div class="txn">
+              <div class="txn-icon out">🎉</div>
+              <div class="txn-info">
+                <strong>Event — Valentine Social</strong
+                ><span>Recreation · 12 Feb 2026</span>
+              </div>
+              <span class="txn-amt out">−KES 300</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ANNOUNCEMENTS ── -->
+        <div class="tab-panel" id="panel-news">
+          <div
+            class="card"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 0.75rem;
+              margin-bottom: 1.25rem;
+            "
+          >
+            <div>
+              <div class="card-title">Announcements & <em>Events</em></div>
+              <div class="card-sub" style="margin: 0">
+                Stay up to date with PodLux
+              </div>
+            </div>
+            <div class="pill-row" style="margin: 0">
+              <button class="pill-opt active" onclick="filterNews(this, 'all')">
+                All
+              </button>
+              <button class="pill-opt" onclick="filterNews(this, 'urgent')">
+                🔴 Urgent
+              </button>
+              <button class="pill-opt" onclick="filterNews(this, 'event')">
+                🟡 Events
+              </button>
+              <button class="pill-opt" onclick="filterNews(this, 'info')">
+                🟢 Info
+              </button>
+              <button class="pill-opt" onclick="filterNews(this, 'general')">
+                ⚪ General
+              </button>
+            </div>
+          </div>
+          <div id="newsFeed">
+            <div class="news-item" data-cat="urgent">
+              <div class="news-dot urgent"></div>
+              <div>
+                <span class="news-badge nb-urgent">Urgent</span>
+                <div class="news-title">
+                  🚨 Water Shutdown — 9 Mar 2026 (6am–2pm)
+                </div>
+                <div class="news-body">
+                  Due to scheduled maintenance, water supply will be interrupted
+                  Monday 9 Mar from 6 AM – 2 PM. Please store water beforehand.
+                </div>
+                <div class="news-date">Posted: 7 Mar 2026 · Management</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="event">
               <div class="news-dot event"></div>
               <div>
                 <span class="news-badge nb-event">Event</span>
-                <div class="news-title">🎉 End of Semester Rooftop Party — 15 Mar</div>
-                <div class="news-body">Join us Saturday at 6 PM for live DJ, food & giveaways! Tickets KES 300.</div>
-                <div class="news-date">5 Mar 2026 · <span style="color:var(--terra);">View all →</span></div>
+                <div class="news-title">
+                  🎉 End of Semester Rooftop Party — 15 Mar 2026
+                </div>
+                <div class="news-body">
+                  Saturday at 6 PM on the rooftop! Live DJ, food, drinks and
+                  giveaways. Tickets KES 300 — pay via your wallet in Payments.
+                </div>
+                <div class="news-date">Posted: 5 Mar 2026 · Events Team</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="info">
+              <div class="news-dot info"></div>
+              <div>
+                <span class="news-badge nb-info">Info</span>
+                <div class="news-title">📶 Wi-Fi Speed Upgrade Complete</div>
+                <div class="news-body">
+                  Internet speeds upgraded across all pods from 50 Mbps to 200
+                  Mbps. Enjoy faster streaming and study sessions!
+                </div>
+                <div class="news-date">Posted: 2 Mar 2026 · IT Team</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="event">
+              <div class="news-dot event"></div>
+              <div>
+                <span class="news-badge nb-event">Event</span>
+                <div class="news-title">
+                  🏋️ March Gym Challenge — Win a Free Month!
+                </div>
+                <div class="news-body">
+                  Track your gym visits this March. Top 3 most consistent
+                  students win a free month of gym access. Sign up at reception.
+                </div>
+                <div class="news-date">Posted: 1 Mar 2026 · Wellness Team</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="info">
+              <div class="news-dot info"></div>
+              <div>
+                <span class="news-badge nb-info">Info</span>
+                <div class="news-title">
+                  📋 Semester 2 Fees Deadline — 28 Mar 2026
+                </div>
+                <div class="news-body">
+                  Settle all outstanding fees by 28 March 2026 to avoid late
+                  charges. Pay conveniently via the Payments tab.
+                </div>
+                <div class="news-date">Posted: 28 Feb 2026 · Accounts</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="general">
+              <div class="news-dot general"></div>
+              <div>
+                <span class="news-badge nb-general">General</span>
+                <div class="news-title">
+                  🍕 New Canteen Menu — March Edition
+                </div>
+                <div class="news-body">
+                  Fresh menu for March! Chapati Mondays, pilau Fridays, and a
+                  daily vegetarian option now available.
+                </div>
+                <div class="news-date">Posted: 28 Feb 2026 · Catering</div>
+              </div>
+            </div>
+            <div class="news-item" data-cat="general">
+              <div class="news-dot general"></div>
+              <div>
+                <span class="news-badge nb-general">General</span>
+                <div class="news-title">
+                  🌙 Quiet Hours Reminder — 10 PM to 6 AM
+                </div>
+                <div class="news-body">
+                  Please respect quiet hours between 10 PM and 6 AM. Repeat
+                  violations may result in a formal warning.
+                </div>
+                <div class="news-date">Posted: 25 Feb 2026 · Management</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MAINTENANCE ── -->
+        <div class="tab-panel" id="panel-maintenance">
+          <div class="two-col">
+            <div class="card">
+              <div class="divider-line"></div>
+              <h3 class="card-title">Report a <em>Maintenance Issue</em></h3>
+              <p class="card-sub">Let us know and we'll sort it out fast.</p>
+              <div class="mfield">
+                <label>Issue Category</label>
+                <select>
+                  <option value="">Select category</option>
+                  <option>🚿 Plumbing / Water</option>
+                  <option>💡 Electrical / Lighting</option>
+                  <option>🌡️ Air Conditioning / Fan</option>
+                  <option>🔒 Lock / Security</option>
+                  <option>🛏️ Furniture / Bed</option>
+                  <option>📶 Wi-Fi / Internet</option>
+                  <option>🧹 Cleaning / Hygiene</option>
+                  <option>🪟 Windows / Doors</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="mfield">
+                <label>Description</label>
+                <textarea
+                  rows="4"
+                  placeholder="Describe the issue so our team can come prepared..."
+                ></textarea>
+              </div>
+              <div class="mfield">
+                <label>Urgency</label>
+                <div class="pill-row">
+                  <button class="pill-opt active" onclick="setPill(this)">
+                    Low
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this)">
+                    Medium
+                  </button>
+                  <button class="pill-opt" onclick="setPill(this)">
+                    Urgent
+                  </button>
+                </div>
+              </div>
+              <button
+                class="pay-submit"
+                onclick="
+                  showToast(
+                    '✅ Request submitted! We\'ll respond within 24 hrs.',
+                  )
+                "
+              >
+                Submit Request
+              </button>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-title">Your <em>Requests</em></div>
+                <div class="card-sub">Track status of your submissions</div>
+                <div class="req-card">
+                  <div
+                    class="req-icon"
+                    style="background: rgba(232, 144, 74, 0.12)"
+                  >
+                    💡
+                  </div>
+                  <div class="req-info">
+                    <strong>Bedside lamp not working</strong
+                    ><span>Submitted: 28 Feb 2026</span>
+                  </div>
+                  <span class="req-status rs-pending">Pending</span>
+                </div>
+                <div class="req-card">
+                  <div
+                    class="req-icon"
+                    style="background: rgba(76, 175, 125, 0.12)"
+                  >
+                    🚿
+                  </div>
+                  <div class="req-info">
+                    <strong>Hot water not heating</strong
+                    ><span>Submitted: 10 Feb 2026</span>
+                  </div>
+                  <span class="req-status rs-done">Resolved</span>
+                </div>
+                <div class="req-card">
+                  <div
+                    class="req-icon"
+                    style="background: rgba(76, 175, 125, 0.12)"
+                  >
+                    🔒
+                  </div>
+                  <div class="req-info">
+                    <strong>Locker key replacement</strong
+                    ><span>Submitted: 2 Jan 2026</span>
+                  </div>
+                  <span class="req-status rs-done">Resolved</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">🕐 Response <em>Times</em></div>
+                <div class="card-sub">Our commitment to you</div>
+                <div class="prow">
+                  <span class="lbl">Urgent</span
+                  ><span class="val hi">Within 2 hours</span>
+                </div>
+                <div class="prow">
+                  <span class="lbl">Medium</span
+                  ><span class="val">Within 24 hours</span>
+                </div>
+                <div class="prow">
+                  <span class="lbl">Low</span
+                  ><span class="val">Within 3 days</span>
+                </div>
+                <div class="prow">
+                  <span class="lbl">Support Line</span
+                  ><span class="val hi">+254 700 000 000</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Recent transactions -->
-      <div class="card">
-        <div class="card-title">Recent <em>Transactions</em></div>
-        <div class="card-sub">Your latest wallet activity</div>
-        <div class="txn"><div class="txn-icon in">📥</div><div class="txn-info"><strong>Wallet Top Up</strong><span>Via M-Pesa · 1 Mar 2026</span></div><span class="txn-amt in">+KES 5,000</span></div>
-        <div class="txn"><div class="txn-icon out">🏠</div><div class="txn-info"><strong>Monthly Rent — March</strong><span>Auto-deducted · 1 Mar 2026</span></div><span class="txn-amt out">−KES 3,200</span></div>
-        <div class="txn"><div class="txn-icon out">🍳</div><div class="txn-info"><strong>Weekly Meal Plan</strong><span>Canteen · 25 Feb 2026</span></div><span class="txn-amt out">−KES 1,800</span></div>
-        <div class="txn"><div class="txn-icon out">💪</div><div class="txn-info"><strong>Gym Access — March</strong><span>Recreation · 1 Mar 2026</span></div><span class="txn-amt out">−KES 500</span></div>
-        <div class="txn"><div class="txn-icon in">📥</div><div class="txn-info"><strong>Wallet Top Up</strong><span>Bank Transfer · 20 Feb 2026</span></div><span class="txn-amt in">+KES 10,000</span></div>
+    <!-- MODAL -->
+    <div class="modal-bg" id="modal">
+      <div class="modal-box">
+        <div class="modal-icon">✅</div>
+        <h2 class="modal-title">Payment <em>Successful!</em></h2>
+        <div class="modal-body" id="modalBody">
+          Your payment has been processed and your wallet updated.
+        </div>
+        <button
+          class="modal-close"
+          onclick="document.getElementById('modal').classList.remove('open')"
+        >
+          Done
+        </button>
       </div>
     </div>
 
-    <!-- ── PROFILE ── -->
-    <div class="tab-panel" id="panel-profile">
-      <div class="two-col">
-        <div class="card"><div class="divider-line"></div><h3 class="card-title">Personal <em>Details</em></h3><p class="card-sub">Your registered information</p>
-          <div class="prow"><span class="lbl">Full Name</span><span class="val">Amara Wanjiru</span></div>
-          <div class="prow"><span class="lbl">Email</span><span class="val">amara@uon.ac.ke</span></div>
-          <div class="prow"><span class="lbl">Phone</span><span class="val">+254 712 345 678</span></div>
-          <div class="prow"><span class="lbl">Nationality</span><span class="val">Kenyan</span></div>
-          <div class="prow"><span class="lbl">Admission No.</span><span class="val hi">PLX-2024-00123</span></div>
-        </div>
-        <div class="card"><div class="divider-line"></div><h3 class="card-title">Academic <em>Details</em></h3><p class="card-sub">Your institution information</p>
-          <div class="prow"><span class="lbl">Institution</span><span class="val">University of Nairobi</span></div>
-          <div class="prow"><span class="lbl">Course</span><span class="val">BSc. Computer Science</span></div>
-          <div class="prow"><span class="lbl">Year of Study</span><span class="val">Year 3</span></div>
-          <div class="prow"><span class="lbl">Student ID</span><span class="val">UON/2022/04521</span></div>
-          <div class="prow"><span class="lbl">Enrollment</span><span class="val">Full-time Student</span></div>
-        </div>
-        <div class="card"><div class="divider-line"></div><h3 class="card-title">Residency <em>Details</em></h3><p class="card-sub">Your accommodation arrangement</p>
-          <div class="prow"><span class="lbl">Stay Type</span><span class="val hi">Resident (Long-term)</span></div>
-          <div class="prow"><span class="lbl">Pod / Room</span><span class="val">Pod A-12 · Westlands</span></div>
-          <div class="prow"><span class="lbl">Check-in</span><span class="val">14 March 2025</span></div>
-          <div class="prow"><span class="lbl">Check-out</span><span class="val">Open-ended</span></div>
-          <div class="prow"><span class="lbl">Branch</span><span class="val">Westlands, Nairobi</span></div>
-        </div>
-        <div class="card"><div class="divider-line"></div><h3 class="card-title">Emergency <em>Contact</em></h3><p class="card-sub">Who we contact in an emergency</p>
-          <div class="prow"><span class="lbl">Name</span><span class="val">Grace Wanjiru</span></div>
-          <div class="prow"><span class="lbl">Relation</span><span class="val">Mother</span></div>
-          <div class="prow"><span class="lbl">Phone</span><span class="val">+254 722 000 111</span></div>
+    <div class="toast" id="toast"></div>
+
+    <footer>
+      <div class="footer-bottom">
+        <span>© 2026 PodLux Student Hostel. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Help</a>
         </div>
       </div>
-    </div>
+    </footer>
 
-    <!-- ── PAYMENTS ── -->
-    <div class="tab-panel" id="panel-payments">
-      <div class="two-col">
-        <div>
-          <div class="balance-card">
-            <div class="balance-label">Current Wallet Balance</div>
-            <div class="balance-amount" id="payBalDisplay"><span>KES</span>4,250.00</div>
-            <div class="balance-meta">Use balance to pay for any service below</div>
-            <div class="balance-actions">
-              <button class="bal-btn bal-primary" onclick="toggleTopup()">+ Top Up Wallet</button>
-              <button class="bal-btn bal-ghost" onclick="toggleTopup()">M-Pesa / Bank</button>
-            </div>
-          </div>
-         <div class="card" id="topupCard" style="display:none;">
-  <div class="card-title">Top Up <em>Wallet</em></div>
-  <div class="card-sub">Choose method and enter amount</div>
-  <div class="pill-row">
-    <button class="pill-opt active" onclick="setPill(this, 'mpesa')">📱 M-Pesa</button>
-    <button class="pill-opt" onclick="setPill(this, 'bank')">🏦 Bank</button>
-    <button class="pill-opt" onclick="setPill(this, 'card')">💳 Card</button>
-  </div>
+    <script>
+      let balance = parseFloat("{{ wallet.balance|default:0 }}") || 0;
 
-  <!-- M-Pesa Fields -->
-  <div id="fields-mpesa">
-    <input class="pay-input" type="tel" placeholder="Phone Number (e.g. 0712345678)"/>
-    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
-  </div>
+      function getCookie(name) {
+        const cookieValue = `; ${document.cookie}`;
+        const parts = cookieValue.split(`; ${name}=`);
+        if (parts.length === 2) {
+          return parts.pop().split(";").shift();
+        }
+        return "";
+      }
 
-  <!-- Bank Fields -->
-  <div id="fields-bank" style="display:none;">
-    <input class="pay-input" type="text" placeholder="Full Name"/>
-    <input class="pay-input" type="text" placeholder="Bank Name"/>
-    <input class="pay-input" type="text" placeholder="Account Number"/>
-    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
-  </div>
+      function showPanel(name, tabEl) {
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("panel-" + name).classList.add("active");
+        document
+          .querySelectorAll(".dash-tab")
+          .forEach((t) => t.classList.remove("active"));
+        if (tabEl) tabEl.classList.add("active");
+      }
 
-  <!-- Card Fields -->
-  <div id="fields-card" style="display:none;">
-    <input class="pay-input" type="text" placeholder="Cardholder Name"/>
-    <input class="pay-input" type="text" placeholder="Card Number" maxlength="19"/>
-    <input class="pay-input" type="number" placeholder="Amount (KES)"/>
-  </div>
+      function toggleTopup() {
+        const c = document.getElementById("topupCard");
+        c.style.display = c.style.display === "none" ? "block" : "none";
+      }
 
-  <button class="pay-submit" onclick="doTopup()">Confirm Top Up</button>
-</div>
-        </div>
+      async function doTopup() {
+        const amt = parseFloat(document.getElementById("topupAmt").value);
+        const phone = document.getElementById("topupPhone").value.trim();
 
-        <div class="card">
-          <div class="card-title">Pay for <em>Services</em></div>
-          <div class="card-sub">Select a category to pay</div>
-          <div class="pay-grid">
-            <div class="pay-cat" onclick="openPayForm(this,'Rent / Accommodation','Monthly or semester room rent')"><div class="pc-icon">🏠</div><div class="pc-name">Rent</div><div class="pc-desc">Room fees</div></div>
-            <div class="pay-cat" onclick="openPayForm(this,'Meal Plan','Weekly canteen meal plan')"><div class="pc-icon">🍳</div><div class="pc-name">Meals</div><div class="pc-desc">Canteen</div></div>
-            <div class="pay-cat" onclick="openPayForm(this,'Gym & Pool','Monthly recreation access')"><div class="pc-icon">💪</div><div class="pc-name">Gym & Pool</div><div class="pc-desc">Recreation</div></div>
-            <div class="pay-cat" onclick="openPayForm(this,'Laundry','Tokens or weekly plan')"><div class="pc-icon">🧺</div><div class="pc-name">Laundry</div><div class="pc-desc">Tokens</div></div>
-            <div class="pay-cat" onclick="openPayForm(this,'Event Ticket','Pay for events & trips')"><div class="pc-icon">🎉</div><div class="pc-name">Events</div><div class="pc-desc">Tickets</div></div>
-            <div class="pay-cat" onclick="openPayForm(this,'Other','Miscellaneous hostel charges')"><div class="pc-icon">📋</div><div class="pc-name">Other</div><div class="pc-desc">Misc.</div></div>
-          </div>
-          <div class="pay-form" id="payForm">
-            <div style="font-size:.77rem;font-weight:600;color:var(--bark);margin-bottom:.2rem;" id="pfTitle">Paying for: Rent</div>
-            <div style="font-size:.71rem;color:var(--smoke);margin-bottom:.65rem;" id="pfDesc"></div>
-            <input class="pay-input" type="number" placeholder="Amount (KES)" id="payAmt"/>
-            <div class="pill-row">
-              <button class="pill-opt active" onclick="setPill(this)">💰 Wallet</button>
-              <button class="pill-opt" onclick="setPill(this)">📱 M-Pesa</button>
-              <button class="pill-opt" onclick="setPill(this)">💳 Card</button>
-            </div>
-            <input class="pay-input" type="text" placeholder="Note (optional)"/>
-            <button class="pay-submit" onclick="doPayment()">Pay Now</button>
-          </div>
-        </div>
-      </div>
+        if (!amt || amt <= 0) {
+          showToast("⚠️ Enter a valid amount (must be > 0)");
+          return;
+        }
+        if (!phone) {
+          showToast("⚠️ Enter M-Pesa phone number (e.g., 0712345678)");
+          return;
+        }
 
-      <div class="card">
-        <div class="card-title">Transaction <em>History</em></div>
-        <div class="card-sub">All payments and top-ups</div>
-        <div class="txn"><div class="txn-icon in">📥</div><div class="txn-info"><strong>Wallet Top Up</strong><span>Via M-Pesa · 1 Mar 2026</span></div><span class="txn-amt in">+KES 5,000</span></div>
-        <div class="txn"><div class="txn-icon out">🏠</div><div class="txn-info"><strong>Monthly Rent — March</strong><span>Auto-deducted · 1 Mar 2026</span></div><span class="txn-amt out">−KES 3,200</span></div>
-        <div class="txn"><div class="txn-icon out">🍳</div><div class="txn-info"><strong>Weekly Meal Plan</strong><span>Canteen · 25 Feb 2026</span></div><span class="txn-amt out">−KES 1,800</span></div>
-        <div class="txn"><div class="txn-icon out">💪</div><div class="txn-info"><strong>Gym Access — March</strong><span>Recreation · 1 Mar 2026</span></div><span class="txn-amt out">−KES 500</span></div>
-        <div class="txn"><div class="txn-icon in">📥</div><div class="txn-info"><strong>Wallet Top Up</strong><span>Bank Transfer · 20 Feb 2026</span></div><span class="txn-amt in">+KES 10,000</span></div>
-        <div class="txn"><div class="txn-icon out">🎉</div><div class="txn-info"><strong>Event — Valentine Social</strong><span>Recreation · 12 Feb 2026</span></div><span class="txn-amt out">−KES 300</span></div>
-      </div>
-    </div>
+        const body = new URLSearchParams();
+        body.append("phone_number", phone);
+        body.append("amount", Math.round(amt));
 
-    <!-- ── ANNOUNCEMENTS ── -->
-    <div class="tab-panel" id="panel-news">
-      <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem;">
-        <div><div class="card-title">Announcements & <em>Events</em></div><div class="card-sub" style="margin:0;">Stay up to date with PodLux</div></div>
-        <div class="pill-row" style="margin:0;">
-          <button class="pill-opt active" onclick="filterNews(this,'all')">All</button>
-          <button class="pill-opt" onclick="filterNews(this,'urgent')">🔴 Urgent</button>
-          <button class="pill-opt" onclick="filterNews(this,'event')">🟡 Events</button>
-          <button class="pill-opt" onclick="filterNews(this,'info')">🟢 Info</button>
-          <button class="pill-opt" onclick="filterNews(this,'general')">⚪ General</button>
-        </div>
-      </div>
-      <div id="newsFeed">
-        <div class="news-item" data-cat="urgent"><div class="news-dot urgent"></div><div><span class="news-badge nb-urgent">Urgent</span><div class="news-title">🚨 Water Shutdown — 9 Mar 2026 (6am–2pm)</div><div class="news-body">Due to scheduled maintenance, water supply will be interrupted Monday 9 Mar from 6 AM – 2 PM. Please store water beforehand.</div><div class="news-date">Posted: 7 Mar 2026 · Management</div></div></div>
-        <div class="news-item" data-cat="event"><div class="news-dot event"></div><div><span class="news-badge nb-event">Event</span><div class="news-title">🎉 End of Semester Rooftop Party — 15 Mar 2026</div><div class="news-body">Saturday at 6 PM on the rooftop! Live DJ, food, drinks and giveaways. Tickets KES 300 — pay via your wallet in Payments.</div><div class="news-date">Posted: 5 Mar 2026 · Events Team</div></div></div>
-        <div class="news-item" data-cat="info"><div class="news-dot info"></div><div><span class="news-badge nb-info">Info</span><div class="news-title">📶 Wi-Fi Speed Upgrade Complete</div><div class="news-body">Internet speeds upgraded across all pods from 50 Mbps to 200 Mbps. Enjoy faster streaming and study sessions!</div><div class="news-date">Posted: 2 Mar 2026 · IT Team</div></div></div>
-        <div class="news-item" data-cat="event"><div class="news-dot event"></div><div><span class="news-badge nb-event">Event</span><div class="news-title">🏋️ March Gym Challenge — Win a Free Month!</div><div class="news-body">Track your gym visits this March. Top 3 most consistent students win a free month of gym access. Sign up at reception.</div><div class="news-date">Posted: 1 Mar 2026 · Wellness Team</div></div></div>
-        <div class="news-item" data-cat="info"><div class="news-dot info"></div><div><span class="news-badge nb-info">Info</span><div class="news-title">📋 Semester 2 Fees Deadline — 28 Mar 2026</div><div class="news-body">Settle all outstanding fees by 28 March 2026 to avoid late charges. Pay conveniently via the Payments tab.</div><div class="news-date">Posted: 28 Feb 2026 · Accounts</div></div></div>
-        <div class="news-item" data-cat="general"><div class="news-dot general"></div><div><span class="news-badge nb-general">General</span><div class="news-title">🍕 New Canteen Menu — March Edition</div><div class="news-body">Fresh menu for March! Chapati Mondays, pilau Fridays, and a daily vegetarian option now available.</div><div class="news-date">Posted: 28 Feb 2026 · Catering</div></div></div>
-        <div class="news-item" data-cat="general"><div class="news-dot general"></div><div><span class="news-badge nb-general">General</span><div class="news-title">🌙 Quiet Hours Reminder — 10 PM to 6 AM</div><div class="news-body">Please respect quiet hours between 10 PM and 6 AM. Repeat violations may result in a formal warning.</div><div class="news-date">Posted: 25 Feb 2026 · Management</div></div></div>
-      </div>
-    </div>
+        try {
+          const response = await fetch("{% url 'mpesa_stk_push' %}", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "X-CSRFToken": getCookie("csrftoken"),
+            },
+            body,
+          });
 
-    <!-- ── MAINTENANCE ── -->
-    <div class="tab-panel" id="panel-maintenance">
-      <div class="two-col">
-        <div class="card">
-          <div class="divider-line"></div>
-          <h3 class="card-title">Report a <em>Maintenance Issue</em></h3>
-          <p class="card-sub">Let us know and we'll sort it out fast.</p>
-          <div class="mfield"><label>Issue Category</label>
-            <select>
-              <option value="">Select category</option>
-              <option>🚿 Plumbing / Water</option><option>💡 Electrical / Lighting</option>
-              <option>🌡️ Air Conditioning / Fan</option><option>🔒 Lock / Security</option>
-              <option>🛏️ Furniture / Bed</option><option>📶 Wi-Fi / Internet</option>
-              <option>🧹 Cleaning / Hygiene</option><option>🪟 Windows / Doors</option><option>Other</option>
-            </select>
-          </div>
-          <div class="mfield"><label>Description</label>
-            <textarea rows="4" placeholder="Describe the issue so our team can come prepared..."></textarea>
-          </div>
-          <div class="mfield"><label>Urgency</label>
-            <div class="pill-row">
-              <button class="pill-opt active" onclick="setPill(this)">Low</button>
-              <button class="pill-opt" onclick="setPill(this)">Medium</button>
-              <button class="pill-opt" onclick="setPill(this)">Urgent</button>
-            </div>
-          </div>
-          <button class="pay-submit" onclick="showToast('✅ Request submitted! We\'ll respond within 24 hrs.')">Submit Request</button>
-        </div>
-        <div>
-          <div class="card">
-            <div class="card-title">Your <em>Requests</em></div>
-            <div class="card-sub">Track status of your submissions</div>
-            <div class="req-card"><div class="req-icon" style="background:rgba(232,144,74,.12);">💡</div><div class="req-info"><strong>Bedside lamp not working</strong><span>Submitted: 28 Feb 2026</span></div><span class="req-status rs-pending">Pending</span></div>
-            <div class="req-card"><div class="req-icon" style="background:rgba(76,175,125,.12);">🚿</div><div class="req-info"><strong>Hot water not heating</strong><span>Submitted: 10 Feb 2026</span></div><span class="req-status rs-done">Resolved</span></div>
-            <div class="req-card"><div class="req-icon" style="background:rgba(76,175,125,.12);">🔒</div><div class="req-info"><strong>Locker key replacement</strong><span>Submitted: 2 Jan 2026</span></div><span class="req-status rs-done">Resolved</span></div>
-          </div>
-          <div class="card">
-            <div class="card-title">🕐 Response <em>Times</em></div>
-            <div class="card-sub">Our commitment to you</div>
-            <div class="prow"><span class="lbl">Urgent</span><span class="val hi">Within 2 hours</span></div>
-            <div class="prow"><span class="lbl">Medium</span><span class="val">Within 24 hours</span></div>
-            <div class="prow"><span class="lbl">Low</span><span class="val">Within 3 days</span></div>
-            <div class="prow"><span class="lbl">Support Line</span><span class="val hi">+254 700 000 000</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+          const data = await response.json();
+          console.log("STK Response:", response.status, data);
 
-  </div>
-</div>
+          if (!response.ok || !data.ok) {
+            const errorMsg =
+              data.message || "Failed to initiate M-Pesa payment.";
+            showToast(`❌ ${errorMsg}`);
+            return;
+          }
 
-<!-- MODAL -->
-<div class="modal-bg" id="modal">
-  <div class="modal-box">
-    <div class="modal-icon">✅</div>
-    <h2 class="modal-title">Payment <em>Successful!</em></h2>
-    <div class="modal-body" id="modalBody">Your payment has been processed and your wallet updated.</div>
-    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">Done</button>
-  </div>
-</div>
+          document.getElementById("topupCard").style.display = "none";
+          document.getElementById("topupAmt").value = "";
+          document.getElementById("topupPhone").value = "";
+          showModal(
+            "STK push sent. Complete payment on your phone. We are checking status automatically...",
+          );
+          pollMpesaStatus(data.checkout_request_id, Math.round(amt));
+        } catch (error) {
+          console.error("Error:", error);
+          showToast("❌ Unable to reach payment service. Try again.");
+        }
+      }
 
-<div class="toast" id="toast"></div>
+      function pollMpesaStatus(checkoutRequestId, amount) {
+        let attempts = 0;
+        const maxAttempts = 24;
 
-<footer>
-  <div class="footer-bottom">
-    <span>© 2026 PodLux Student Hostel. All rights reserved.</span>
-    <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Help</a></div>
-  </div>
-</footer>
+        const timer = setInterval(async () => {
+          attempts += 1;
+          try {
+            const response = await fetch(
+              `{% url 'mpesa_payment_status' %}?checkout_request_id=${encodeURIComponent(checkoutRequestId)}`,
+            );
+            const data = await response.json();
+            if (!response.ok || !data.ok) {
+              if (attempts >= maxAttempts) {
+                clearInterval(timer);
+                showToast(
+                  "⚠️ Payment status check timed out. Please refresh later.",
+                );
+              }
+              return;
+            }
 
-<script>
-  let balance = 4250;
+            if (data.status === "success") {
+              clearInterval(timer);
+              balance += amount;
+              updateBal();
+              const receipt = data.receipt ? ` Receipt: ${data.receipt}.` : "";
+              showModal(
+                `Payment successful. KES ${amount.toLocaleString()} credited to your wallet.${receipt}`,
+              );
+              return;
+            }
 
-  function showPanel(name, tabEl) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
-    document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
-    if (tabEl) tabEl.classList.add('active');
-  }
+            if (data.status === "failed") {
+              clearInterval(timer);
+              showToast(
+                `❌ Payment failed: ${data.result_desc || "Cancelled or declined."}`,
+              );
+              return;
+            }
 
-  function toggleTopup() {
-    const c = document.getElementById('topupCard');
-    c.style.display = c.style.display === 'none' ? 'block' : 'none';
-  }
+            if (attempts >= maxAttempts) {
+              clearInterval(timer);
+              showToast(
+                "⚠️ Payment still pending. Please refresh to check latest status.",
+              );
+            }
+          } catch (error) {
+            if (attempts >= maxAttempts) {
+              clearInterval(timer);
+              showToast(
+                "⚠️ Could not verify payment status. Refresh and check again.",
+              );
+            }
+          }
+        }, 5000);
+      }
 
-  function doTopup() {
-    const amt = parseFloat(document.getElementById('topupAmt').value);
-    if (!amt || amt <= 0) { showToast('⚠️ Enter a valid amount'); return; }
-    balance += amt;
-    updateBal();
-    document.getElementById('topupCard').style.display = 'none';
-    document.getElementById('topupAmt').value = '';
-    showModal(`KES ${amt.toLocaleString()} added to your wallet. New balance: KES ${balance.toLocaleString()}.`);
-  }
+      function openPayForm(el, title, desc) {
+        document
+          .querySelectorAll(".pay-cat")
+          .forEach((c) => c.classList.remove("sel"));
+        el.classList.add("sel");
+        document.getElementById("pfTitle").textContent = "Paying for: " + title;
+        document.getElementById("pfDesc").textContent = desc;
+        document.getElementById("payForm").classList.add("show");
+      }
 
-  function openPayForm(el, title, desc) {
-    document.querySelectorAll('.pay-cat').forEach(c => c.classList.remove('sel'));
-    el.classList.add('sel');
-    document.getElementById('pfTitle').textContent = 'Paying for: ' + title;
-    document.getElementById('pfDesc').textContent = desc;
-    document.getElementById('payForm').classList.add('show');
-  }
+      function doPayment() {
+        const amt = parseFloat(document.getElementById("payAmt").value);
+        const title = document
+          .getElementById("pfTitle")
+          .textContent.replace("Paying for: ", "");
+        if (!amt || amt <= 0) {
+          showToast("⚠️ Enter a valid amount");
+          return;
+        }
+        if (balance < amt) {
+          showToast("❌ Insufficient balance. Please top up first.");
+          return;
+        }
+        balance -= amt;
+        updateBal();
+        document.getElementById("payAmt").value = "";
+        document.getElementById("payForm").classList.remove("show");
+        document
+          .querySelectorAll(".pay-cat")
+          .forEach((c) => c.classList.remove("sel"));
+        showModal(
+          `Payment of KES ${amt.toLocaleString()} for "${title}" was successful. Remaining balance: KES ${balance.toLocaleString()}.`,
+        );
+      }
 
-  function doPayment() {
-    const amt = parseFloat(document.getElementById('payAmt').value);
-    const title = document.getElementById('pfTitle').textContent.replace('Paying for: ','');
-    if (!amt || amt <= 0) { showToast('⚠️ Enter a valid amount'); return; }
-    if (balance < amt) { showToast('❌ Insufficient balance. Please top up first.'); return; }
-    balance -= amt;
-    updateBal();
-    document.getElementById('payAmt').value = '';
-    document.getElementById('payForm').classList.remove('show');
-    document.querySelectorAll('.pay-cat').forEach(c => c.classList.remove('sel'));
-    showModal(`Payment of KES ${amt.toLocaleString()} for "${title}" was successful. Remaining balance: KES ${balance.toLocaleString()}.`);
-  }
+      function updateBal() {
+        document.getElementById("balDisplay").innerHTML =
+          `<span>KES</span>${balance.toLocaleString()}.00`;
+        document.getElementById("payBalDisplay").innerHTML =
+          `<span>KES</span>${balance.toLocaleString()}.00`;
+      }
 
-  function updateBal() {
-    document.getElementById('balDisplay').innerHTML = `<span>KES</span>${balance.toLocaleString()}.00`;
-    document.getElementById('payBalDisplay').innerHTML = `<span>KES</span>${balance.toLocaleString()}.00`;
-  }
+      function setPill(el) {
+        el.closest(".pill-row")
+          .querySelectorAll(".pill-opt")
+          .forEach((p) => p.classList.remove("active"));
+        el.classList.add("active");
+      }
 
-  function setPill(el) {
-    el.closest('.pill-row').querySelectorAll('.pill-opt').forEach(p => p.classList.remove('active'));
-    el.classList.add('active');
-  }
+      function filterNews(btn, cat) {
+        document.querySelectorAll("#newsFeed .news-item").forEach((n) => {
+          n.style.display =
+            cat === "all" || n.dataset.cat === cat ? "flex" : "none";
+        });
+        btn
+          .closest(".pill-row")
+          .querySelectorAll(".pill-opt")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+      }
 
-  function filterNews(btn, cat) {
-    document.querySelectorAll('#newsFeed .news-item').forEach(n => {
-      n.style.display = (cat === 'all' || n.dataset.cat === cat) ? 'flex' : 'none';
-    });
-    btn.closest('.pill-row').querySelectorAll('.pill-opt').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-  }
+      function showModal(msg) {
+        document.getElementById("modalBody").textContent = msg;
+        document.getElementById("modal").classList.add("open");
+      }
 
-  function showModal(msg) {
-    document.getElementById('modalBody').textContent = msg;
-    document.getElementById('modal').classList.add('open');
-  }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  window.addEventListener('scroll', () => {
-    document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 4px 32px rgba(44,26,14,.12)' : '';
-  });
-</script>
-</body>
+      window.addEventListener("scroll", () => {
+        document.querySelector("nav").style.boxShadow =
+          window.scrollY > 10 ? "0 4px 32px rgba(44,26,14,.12)" : "";
+      });
+    </script>
+  </body>
 </html>
