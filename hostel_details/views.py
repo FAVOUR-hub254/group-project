@@ -1,16 +1,26 @@
+import json
+from decimal import Decimal
+
+from django.db import transaction as db_transaction
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
+from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
+from django_daraja.mpesa.core import MpesaClient
 
 from .models import (
     Branch, Room, Space, Student, Booking,
-    WalletBalance, Transaction, Announcement, ContactEnquiry,
+    WalletBalance, Transaction, Announcement, ContactEnquiry, MpesaPayment,
 )
 from .forms import (
     StudentRegistrationForm, StudentLoginForm,
-    BookingForm, ContactForm,
+    BookingForm, ContactForm, MpesaSTKPushForm,
 )
 
 
@@ -194,9 +204,10 @@ def sign_in(request):
         elif action == 'register':
             reg_form = StudentRegistrationForm(request.POST)
             if reg_form.is_valid():
-                reg_form.save()
-                messages.success(request, "Account created successfully!")
-                return redirect('after_reg')
+                user = reg_form.save()
+                login(request, user)
+                messages.success(request, "Account created and signed in successfully!")
+                return redirect('account')
             active_tab = 'register'
 
     return render(request, 'sign_in.html', {
@@ -327,3 +338,180 @@ def check_availability(request):
         for r in rooms_qs
     ]
     return JsonResponse({'available': data})
+
+
+@require_POST
+def mpesa_stk_push(request):
+    """Initiate M-Pesa STK push for wallet top-up or booking payment."""
+    if not request.user.is_authenticated or not isinstance(request.user, Student):
+        return JsonResponse({'ok': False, 'message': 'Authentication required.'}, status=401)
+
+    student = _get_student(request)
+    form = MpesaSTKPushForm(request.POST)
+
+    if not form.is_valid():
+        # Flatten form errors into a readable message
+        error_messages = []
+        for field, errors in form.errors.items():
+            for error in errors:
+                error_messages.append(error)
+        message = ' | '.join(error_messages) if error_messages else 'Invalid form data.'
+        return JsonResponse({'ok': False, 'message': message}, status=400)
+
+    booking = None
+    booking_id = form.cleaned_data.get('booking_id')
+    if booking_id:
+        booking = Booking.objects.filter(pk=booking_id, student=student).first()
+
+    amount = int(form.cleaned_data['amount'])
+    phone_number = form.cleaned_data['phone_number']
+    account_reference = (f"PLX{student.id}{booking_id or ''}")[:12]
+    transaction_desc = 'Wallet Topup' if not booking else 'Booking Pay'
+    callback_base_url = getattr(settings, 'MPESA_CALLBACK_BASE_URL', '').strip()
+    if callback_base_url:
+        callback_url = f"{callback_base_url.rstrip('/')}{reverse('mpesa_callback')}"
+    else:
+        callback_url = request.build_absolute_uri(reverse('mpesa_callback'))
+
+    print(f"[DEBUG] MPESA_CALLBACK_BASE_URL setting: {callback_base_url}")
+    print(f"[DEBUG] Final callback_url: {callback_url}")
+
+    try:
+        cl = MpesaClient()
+        response = cl.stk_push(
+            phone_number,
+            amount,
+            account_reference,
+            transaction_desc,
+            callback_url,
+        )
+
+        response_json = response.json()
+        response_code = response_json.get('ResponseCode')
+        if str(response_code) != '0':
+            return JsonResponse({
+                'ok': False,
+                'message': response_json.get('errorMessage') or response_json.get('ResponseDescription') or 'Unable to initiate STK push.',
+                'response': response_json,
+            }, status=400)
+
+        MpesaPayment.objects.create(
+            student=student,
+            booking=booking,
+            phone_number=phone_number,
+            amount=Decimal(amount),
+            reference_type='booking_payment' if booking else 'wallet_topup',
+            merchant_request_id=response.merchant_request_id,
+            checkout_request_id=response.checkout_request_id,
+            raw_response=response_json,
+        )
+
+        return JsonResponse({
+            'ok': True,
+            'message': 'STK push sent. Enter your M-Pesa PIN on your phone to complete payment.',
+            'checkout_request_id': response.checkout_request_id,
+        })
+    except Exception as exc:
+        return JsonResponse({'ok': False, 'message': str(exc)}, status=500)
+
+
+def mpesa_payment_status(request):
+    """Return the status of a previously initiated STK push."""
+    if not request.user.is_authenticated or not isinstance(request.user, Student):
+        return JsonResponse({'ok': False, 'message': 'Authentication required.'}, status=401)
+
+    student = _get_student(request)
+    checkout_request_id = request.GET.get('checkout_request_id', '').strip()
+    if not checkout_request_id:
+        return JsonResponse({'ok': False, 'message': 'checkout_request_id is required'}, status=400)
+
+    payment = MpesaPayment.objects.filter(
+        checkout_request_id=checkout_request_id,
+        student=student,
+    ).first()
+    if not payment:
+        return JsonResponse({'ok': False, 'message': 'Payment not found'}, status=404)
+
+    return JsonResponse({
+        'ok': True,
+        'status': payment.status,
+        'result_code': payment.result_code,
+        'result_desc': payment.result_desc,
+        'receipt': payment.mpesa_receipt_number,
+        'amount': str(payment.amount),
+        'reference_type': payment.reference_type,
+        'booking_id': payment.booking_id,
+    })
+
+
+@csrf_exempt
+@require_POST
+def mpesa_callback(request):
+    """Receive and process Daraja STK callback notifications."""
+    try:
+        payload = json.loads(request.body.decode('utf-8') or '{}')
+    except json.JSONDecodeError:
+        return JsonResponse({'ResultCode': 1, 'ResultDesc': 'Invalid JSON payload'}, status=400)
+
+    try:
+        callback_data = MpesaClient().parse_stk_result(json.dumps(payload))
+    except Exception:
+        return JsonResponse({'ResultCode': 1, 'ResultDesc': 'Malformed callback payload'}, status=400)
+    checkout_request_id = callback_data.get('CheckoutRequestID')
+
+    if not checkout_request_id:
+        return JsonResponse({'ResultCode': 1, 'ResultDesc': 'CheckoutRequestID missing'}, status=400)
+
+    payment = MpesaPayment.objects.select_related('student', 'booking').filter(
+        checkout_request_id=checkout_request_id
+    ).first()
+    if not payment:
+        return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
+
+    result_code = int(callback_data.get('ResultCode', 1))
+    payment.result_code = result_code
+    payment.result_desc = callback_data.get('ResultDesc', '')
+    payment.mpesa_receipt_number = callback_data.get('MpesaReceiptNumber', '')
+    payment.raw_callback = payload
+
+    if result_code == 0 and payment.status != 'success':
+        with db_transaction.atomic():
+            payment.status = 'success'
+            payment.save(update_fields=[
+                'status', 'result_code', 'result_desc', 'mpesa_receipt_number', 'raw_callback', 'updated_at'
+            ])
+
+            reference = payment.mpesa_receipt_number or payment.checkout_request_id
+            if payment.reference_type == 'wallet_topup':
+                wallet, _ = WalletBalance.objects.select_for_update().get_or_create(student=payment.student)
+                wallet.balance = Decimal(wallet.balance) + Decimal(payment.amount)
+                wallet.save(update_fields=['balance', 'updated_at'])
+
+                if not Transaction.objects.filter(reference=reference, transaction_type='credit').exists():
+                    Transaction.objects.create(
+                        student=payment.student,
+                        transaction_type='credit',
+                        amount=payment.amount,
+                        description='M-Pesa wallet top up',
+                        reference=reference,
+                    )
+            elif payment.reference_type == 'booking_payment' and payment.booking:
+                if payment.booking.status == 'pending':
+                    payment.booking.status = 'confirmed'
+                    payment.booking.save(update_fields=['status', 'updated_at'])
+
+                if not Transaction.objects.filter(reference=reference, transaction_type='debit').exists():
+                    Transaction.objects.create(
+                        student=payment.student,
+                        transaction_type='debit',
+                        amount=payment.amount,
+                        description=f'Booking payment #{payment.booking_id}',
+                        reference=reference,
+                    )
+    else:
+        payment.status = 'failed'
+        payment.save(update_fields=[
+            'status', 'result_code', 'result_desc', 'mpesa_receipt_number', 'raw_callback', 'updated_at'
+        ])
+
+    return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})

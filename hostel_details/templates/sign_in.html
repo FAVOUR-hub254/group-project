@@ -1,568 +1,318 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>PodLux – My Account</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    :root{--terra:#C1643C;--bark:#2C1A0E;--smoke:#9A7060;--cream:#FDF6EE;--sand:#F5EAD8;--amber:#E8904A;--green:#4CAF7D;--red:#c0392b;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;display:flex;flex-direction:column;}
-
-    /* ── NAVBAR ── */
-    nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(44,26,14,.10);transition:box-shadow .3s;}
-    nav.scrolled{background:rgba(253,246,238,.95);backdrop-filter:blur(14px);box-shadow:0 4px 32px rgba(44,26,14,.10);}
-    .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
-    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-    .logo-icon{width:42px;height:42px;background:var(--terra);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(193,100,60,.30);}
-    .logo-icon svg{width:24px;height:24px;}
-    .logo-text{display:flex;flex-direction:column;line-height:1;}
-    .logo-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--bark);letter-spacing:-.02em;}
-    .logo-name em{font-style:italic;color:var(--terra);}
-    .logo-sub{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);margin-top:2px;}
-    .nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;}
-    .nav-links a{position:relative;display:block;padding:.45rem .85rem;font-size:.875rem;color:var(--smoke);text-decoration:none;border-radius:8px;transition:color .2s,background .2s;}
-    .nav-links a:hover{color:var(--bark);background:rgba(193,100,60,.07);}
-    .nav-links a.active{color:var(--bark);font-weight:500;}
-    .nav-actions{display:flex;align-items:center;gap:.75rem;}
-    .btn-ghost-nav{padding:.45rem 1.1rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--bark);background:transparent;border:1.5px solid rgba(44,26,14,.18);border-radius:40px;cursor:pointer;transition:border-color .2s,background .2s;}
-    .btn-ghost-nav:hover{border-color:var(--terra);}
-    .btn-cta{padding:.5rem 1.3rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 2px 14px rgba(193,100,60,.30);transition:background .2s,transform .15s;text-decoration:none;}
-    .btn-cta:hover{background:#a8522e;transform:translateY(-1px);}
-    .hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;cursor:pointer;border:none;background:none;border-radius:8px;}
-    .hamburger span{display:block;width:22px;height:2px;background:var(--bark);border-radius:2px;transition:transform .3s,opacity .3s;}
-    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-    .hamburger.open span:nth-child(2){opacity:0;}
-    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-    .mobile-menu{display:none;flex-direction:column;background:var(--cream);border-top:1px solid rgba(44,26,14,.08);padding:.75rem 1.5rem 1.25rem;}
-    .mobile-menu.open{display:flex;}
-    .mobile-menu a{padding:.75rem .5rem;font-size:1rem;color:var(--smoke);text-decoration:none;border-bottom:1px solid rgba(44,26,14,.06);}
-    .mobile-menu .mob-cta{margin-top:.75rem;text-align:center;padding:.75rem;border-radius:12px;background:var(--terra);color:#fff;font-weight:500;}
-    @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}}
-
-    /* ── SIGN IN SCREEN ── */
-    .signin-screen{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;background:linear-gradient(160deg,#FDF6EE 0%,#F5EAD8 50%,#FAEEE0 100%);position:relative;overflow:hidden;}
-    .signin-screen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(193,100,60,.10) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(232,144,74,.06) 0%,transparent 50%);}
-    .signin-card{position:relative;z-index:1;background:#fff;border-radius:24px;border:1px solid rgba(44,26,14,.09);box-shadow:0 12px 48px rgba(44,26,14,.10);width:100%;max-width:440px;padding:2.5rem;}
-    .signin-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:1.75rem;}
-    .signin-logo .logo-icon{width:52px;height:52px;border-radius:14px;margin-bottom:.75rem;}
-    .signin-logo .logo-icon svg{width:28px;height:28px;}
-    .signin-title{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--bark);text-align:center;margin-bottom:.3rem;}
-    .signin-title em{font-style:italic;color:var(--terra);}
-    .signin-sub{font-size:.82rem;color:var(--smoke);text-align:center;line-height:1.6;margin-bottom:1.75rem;}
-    .tab-row{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:10px;padding:4px;margin-bottom:1.5rem;}
-    .tab-btn{padding:.6rem;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:500;border:none;border-radius:8px;cursor:pointer;background:transparent;color:var(--smoke);transition:all .2s;}
-    .tab-btn.active{background:#fff;color:var(--bark);box-shadow:0 2px 8px rgba(44,26,14,.08);}
-    .auth-form{display:none;}
-    .auth-form.active{display:block;animation:fadeUp .3s ease;}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-    .field{margin-bottom:1rem;}
-    .field label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--smoke);margin-bottom:.4rem;font-weight:500;}
-    .field input{width:100%;background:var(--cream);border:1.5px solid rgba(44,26,14,.12);border-radius:10px;color:var(--bark);font-family:'DM Sans',sans-serif;font-size:.92rem;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s;}
-    .field input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(193,100,60,.08);}
-    .field input.invalid{border-color:var(--red)!important;}
-    .field-error{font-size:.72rem;color:var(--red);margin-top:.3rem;display:block;min-height:.9rem;}
-    .field-hint{font-size:.72rem;color:var(--smoke);margin-top:.3rem;line-height:1.4;}
-    .pw-wrap{position:relative;}
-    .pw-wrap input{padding-right:42px;}
-    .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--smoke);}
-    .auth-btn{width:100%;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;color:#fff;background:var(--terra);border:none;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(193,100,60,.28);transition:background .2s,transform .15s;margin-top:.5rem;}
-    .auth-btn:hover{background:#a8522e;transform:translateY(-1px);}
-    .auth-error{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.2);border-radius:10px;padding:.7rem .9rem;font-size:.81rem;color:var(--red);margin-bottom:1rem;display:none;}
-    .auth-error.show{display:block;}
-    .divider-or{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0;color:var(--smoke);font-size:.75rem;}
-    .divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:rgba(44,26,14,.10);}
-
-    /* ── DASHBOARD ── */
-    .dashboard{display:none;flex:1;flex-direction:column;}
-    .dashboard.active{display:flex;}
-
-    /* Dashboard header */
-    .dash-header{background:var(--bark);padding:2rem 2rem 0;position:relative;overflow:hidden;}
-    .dash-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(232,144,74,.15) 0%,transparent 60%);}
-    .dash-header-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
-    .dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-    .dash-greeting{color:rgba(255,255,255,.5);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;}
-    .dash-name{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:.3rem;}
-    .dash-name em{font-style:italic;color:var(--amber);}
-    .dash-meta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem;}
-    .dash-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:20px;font-size:.72rem;font-weight:500;}
-    .badge-residency{background:rgba(201,168,76,.15);color:var(--amber);border:1px solid rgba(201,168,76,.25);}
-    .badge-status{background:rgba(76,175,125,.15);color:#6fcf97;border:1px solid rgba(76,175,125,.25);}
-    .dash-avatar{width:64px;height:64px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:700;border:3px solid rgba(255,255,255,.15);flex-shrink:0;}
-
-    /* Stats strip */
-    .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.08);margin-top:.5rem;}
-    .dash-stat{padding:1.1rem .5rem;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
-    .dash-stat:last-child{border-right:none;}
-    .dash-stat-val{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;display:block;margin-bottom:.15rem;}
-    .dash-stat-val.green{color:#6fcf97;}
-    .dash-stat-val.amber{color:var(--amber);}
-    .dash-stat-val.red{color:#ff7875;}
-    .dash-stat-lbl{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;}
-
-    /* Dashboard body */
-    .dash-body{flex:1;background:var(--cream);}
-    .dash-body-inner{max-width:1200px;margin:0 auto;padding:2rem;}
-
-    /* Tabs */
-    .dash-tabs{display:flex;gap:.5rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:.25rem;}
-    .dash-tab{padding:.55rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;border:1.5px solid rgba(44,26,14,.12);border-radius:40px;cursor:pointer;background:transparent;color:var(--smoke);white-space:nowrap;transition:all .2s;}
-    .dash-tab:hover{border-color:var(--terra);color:var(--bark);}
-    .dash-tab.active{background:var(--bark);color:#fff;border-color:var(--bark);}
-
-    /* Tab panels */
-    .tab-panel{display:none;animation:fadeUp .3s ease;}
-    .tab-panel.active{display:block;}
-
-    /* Cards */
-    .card{background:#fff;border-radius:18px;border:1px solid rgba(44,26,14,.08);padding:1.5rem;box-shadow:0 2px 16px rgba(44,26,14,.05);margin-bottom:1.25rem;}
-    .card-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--bark);margin-bottom:.25rem;}
-    .card-title em{font-style:italic;color:var(--terra);}
-    .card-sub{font-size:.78rem;color:var(--smoke);margin-bottom:1.1rem;}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
-    .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
-
-    /* Profile fields */
-    .profile-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(44,26,14,.06);font-size:.85rem;}
-    .profile-row:last-child{border-bottom:none;}
-    .profile-row .lbl{color:var(--smoke);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;}
-    .profile-row .val{color:var(--bark);font-weight:500;text-align:right;}
-    .profile-row .val.highlight{color:var(--terra);}
-
-    /* Balance card */
-    .balance-card{background:linear-gradient(135deg,var(--bark) 0%,#3d2512 100%);border-radius:18px;padding:1.75rem;color:#fff;position:relative;overflow:hidden;margin-bottom:1.25rem;}
-    .balance-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(232,144,74,.1);}
-    .balance-card::after{content:'';position:absolute;bottom:-30px;left:20px;width:120px;height:120px;border-radius:50%;background:rgba(193,100,60,.08);}
-    .balance-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.4rem;}
-    .balance-amount{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;margin-bottom:.25rem;position:relative;z-index:1;}
-    .balance-amount span{font-size:1rem;color:rgba(255,255,255,.5);margin-right:.3rem;}
-    .balance-meta{font-size:.75rem;color:rgba(255,255,255,.4);position:relative;z-index:1;}
-    .balance-actions{display:flex;gap:.75rem;margin-top:1.25rem;position:relative;z-index:1;}
-    .bal-btn{flex:1;padding:.65rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;border-radius:30px;cursor:pointer;transition:all .2s;border:none;}
-    .bal-btn-primary{background:var(--terra);color:#fff;}
-    .bal-btn-primary:hover{background:#a8522e;}
-    .bal-btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15);}
-    .bal-btn-ghost:hover{background:rgba(255,255,255,.18);}
-
-    /* Transactions */
-    .txn-row{display:flex;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(44,26,14,.06);}
-    .txn-row:last-child{border-bottom:none;}
-    .txn-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-    .txn-icon.in{background:rgba(76,175,125,.12);}
-    .txn-icon.out{background:rgba(193,100,60,.10);}
-    .txn-info{flex:1;}
-    .txn-info strong{display:block;font-size:.85rem;color:var(--bark);}
-    .txn-info span{font-size:.74rem;color:var(--smoke);}
-    .txn-amount{font-weight:600;font-size:.9rem;}
-    .txn-amount.in{color:var(--green);}
-    .txn-amount.out{color:var(--terra);}
-
-    /* Pay categories */
-    .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem;}
-    .pay-cat{background:var(--cream);border:1.5px solid rgba(44,26,14,.10);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:all .2s;}
-    .pay-cat:hover{border-color:var(--terra);background:rgba(193,100,60,.04);transform:translateY(-2px);}
-    .pay-cat.selected{border-color:var(--terra);background:rgba(193,100,60,.06);}
-    .pay-cat-icon{font-size:1.6rem;margin-bottom:.4rem;}
-    .pay-cat-name{font-size:.78rem;font-weight:500;color:var(--bark);}
-    .pay-cat-desc{font-size:.68rem;color:var(--smoke);margin-top:.15rem;}
-
-    /* Payment form */
-    .pay-form{display:none;background:var(--sand);border-radius:14px;padding:1.25rem;margin-top:.75rem;}
-    .pay-form.show{display:block;animation:fadeUp .3s ease;}
-    .pay-method-row{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;}
-    .pay-method-pill{padding:.4rem .9rem;border:1.5px solid rgba(44,26,14,.12);border-radius:20px;font-size:.78rem;cursor:pointer;background:transparent;color:var(--smoke);transition:all .2s;font-family:'DM Sans',sans-serif;}
-    .pay-method-pill.active{background:var(--bark);color:#fff;border-color:var(--bark);}
-    .pay-input{width:100%;background:#fff;border:1.5px solid rgba(44,26,14,.12);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--bark);outline:none;transition:border-color .2s;margin-bottom:.75rem;}
-    .pay-input:focus{border-color:var(--terra);}
-    .pay-submit{width:100%;padding:.8rem;background:var(--terra);color:#fff;border:none;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:background .2s;}
-    .pay-submit:hover{background:#a8522e;}
-
-    /* News / Announcements */
-    .news-card{background:#fff;border-radius:16px;border:1px solid rgba(44,26,14,.08);padding:1.25rem;margin-bottom:.85rem;display:flex;gap:1rem;transition:box-shadow .2s;cursor:pointer;}
-    .news-card:hover{box-shadow:0 6px 24px rgba(44,26,14,.09);}
-    .news-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:.35rem;}
-    .news-dot.urgent{background:var(--red);}
-    .news-dot.event{background:var(--amber);}
-    .news-dot.info{background:var(--green);}
-    .news-dot.general{background:var(--smoke);}
-    .news-badge{display:inline-block;padding:.2rem .6rem;border-radius:20px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
-    .news-badge.urgent{background:rgba(192,57,43,.1);color:var(--red);}
-    .news-badge.event{background:rgba(232,144,74,.12);color:#b8670d;}
-    .news-badge.info{background:rgba(76,175,125,.12);color:#2d7a56;}
-    .news-badge.general{background:rgba(44,26,14,.07);color:var(--smoke);}
-    .news-title{font-size:.9rem;font-weight:500;color:var(--bark);margin-bottom:.3rem;}
-    .news-body{font-size:.8rem;color:var(--smoke);line-height:1.6;}
-    .news-date{font-size:.7rem;color:rgba(44,26,14,.3);margin-top:.4rem;}
-
-    /* Maintenance */
-    .req-card{background:var(--cream);border:1.5px solid rgba(44,26,14,.10);border-radius:14px;padding:1rem;margin-bottom:.75rem;display:flex;align-items:center;gap:1rem;}
-    .req-status{padding:.25rem .7rem;border-radius:20px;font-size:.68rem;font-weight:600;text-transform:uppercase;}
-    .req-status.pending{background:rgba(232,144,74,.15);color:#b8670d;}
-    .req-status.done{background:rgba(76,175,125,.12);color:#2d7a56;}
-    .req-info{flex:1;}
-    .req-info strong{display:block;font-size:.85rem;color:var(--bark);}
-    .req-info span{font-size:.74rem;color:var(--smoke);}
-
-    /* Quick actions */
-    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.25rem;}
-    .quick-btn{background:var(--cream);border:1.5px solid rgba(44,26,14,.10);border-radius:14px;padding:1rem;cursor:pointer;display:flex;align-items:center;gap:.75rem;transition:all .2s;text-align:left;}
-    .quick-btn:hover{border-color:var(--terra);background:rgba(193,100,60,.04);}
-    .quick-btn-icon{font-size:1.4rem;flex-shrink:0;}
-    .quick-btn-label{font-size:.82rem;font-weight:500;color:var(--bark);}
-    .quick-btn-sub{font-size:.7rem;color:var(--smoke);}
-
-    /* Toast */
-    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--bark);color:#fff;padding:.85rem 1.25rem;border-radius:12px;font-size:.85rem;box-shadow:0 8px 28px rgba(44,26,14,.25);transform:translateY(100px);opacity:0;transition:all .35s;z-index:999;display:flex;align-items:center;gap:.6rem;}
-    .toast.show{transform:translateY(0);opacity:1;}
-
-    /* Modal for payment success */
-    .modal-bg{position:fixed;inset:0;background:rgba(44,26,14,.5);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
-    .modal-bg.show{display:flex;}
-    .modal-box{background:#fff;border-radius:24px;padding:2.5rem;max-width:420px;width:100%;text-align:center;animation:fadeUp .3s ease;}
-    .modal-icon{font-size:3rem;margin-bottom:1rem;}
-    .modal-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--bark);margin-bottom:.5rem;}
-    .modal-title em{color:var(--terra);font-style:italic;}
-    .modal-body{font-size:.85rem;color:var(--smoke);line-height:1.7;margin-bottom:1.5rem;}
-    .modal-close{padding:.75rem 2rem;background:var(--terra);color:#fff;border:none;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;}
-
-    /* Section heading */
-    .sec-heading{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--bark);margin-bottom:.2rem;}
-    .sec-heading em{color:var(--terra);font-style:italic;}
-    .sec-sub{font-size:.78rem;color:var(--smoke);margin-bottom:1.1rem;}
-    .divider-line{width:36px;height:2.5px;background:var(--terra);border-radius:2px;margin-bottom:1rem;}
-
-    /* Progress bar */
-    .progress-wrap{background:rgba(44,26,14,.08);border-radius:4px;height:6px;margin-top:.5rem;overflow:hidden;}
-    .progress-fill{height:100%;border-radius:4px;background:var(--terra);transition:width .6s ease;}
-
-    /* Footer */
-    footer{background:var(--bark);color:rgba(255,255,255,.6);font-size:.875rem;}
-    .footer-bottom{max-width:1280px;margin:0 auto;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
-    .footer-bottom span{color:rgba(255,255,255,.25);font-size:.8rem;}
-    .footer-links{display:flex;gap:1.5rem;}
-    .footer-links a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.8rem;}
-    .footer-links a:hover{color:rgba(255,255,255,.7);}
-
-    @media(max-width:768px){
-      .two-col,.three-col{grid-template-columns:1fr;}
-      .pay-grid{grid-template-columns:repeat(2,1fr);}
-      .dash-stats{grid-template-columns:repeat(2,1fr);}
-      .dash-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.08);}
-      .quick-grid{grid-template-columns:1fr;}
-    }
-    @media(max-width:480px){
-      .pay-grid{grid-template-columns:1fr 1fr;}
-      .dash-tabs{gap:.35rem;}
-      .dash-tab{font-size:.75rem;padding:.45rem .8rem;}
-    }
-  </style>
-</head>
-<body>
-
-<!-- NAVBAR -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="{% url 'home' %}" class="logo">
-      <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
-      <div class="logo-text"><span class="logo-name">Pod<em>Lux</em></span><span class="logo-sub">Your pod. Your era.</span></div>
-    </a>
-    <ul class="nav-links">
-      <li><a href="{% url 'home' %}">Home</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="{% url 'home' %}">Home</a>
-  </div>
-</nav>
-
-<!-- ══════════════════════════════════════════
-     SIGN IN SCREEN
-══════════════════════════════════════════ -->
-<div class="signin-screen" id="signinScreen">
-  <div class="signin-card">
-    <div class="signin-logo">
-      <div class="logo-icon"><svg viewBox="0 0 26 26" fill="none"><path d="M3 13 L13 4 L23 13" stroke="#FDF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="13" width="14" height="10" rx="2.5" fill="none" stroke="#FDF6EE" stroke-width="1.6"/><rect x="10" y="17" width="6" height="6" rx="1" fill="#FDF6EE" opacity="0.75"/></svg></div>
-      <h1 class="signin-title">Welcome to <em>PodLux</em></h1>
-      <p class="signin-sub">Your student account gives you access to payments, announcements, your room details, and more.</p>
-    </div>
-
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="switchTab('signin')">Sign In</button>
-    </div>
-
-    <!-- SIGN IN FORM -->
-    <form action="" method="POST"></form>
-    <div class="auth-form active" id="signinForm">
-      <div class="auth-error" id="signinError">❌ Invalid credentials. Please check your details.</div>
-
-          <p>ENTER YOUR DETAILS</p>
-      <div class="field">
-        <label>Email Address</label>
-        <input type="email" id="si-email" placeholder="email123@gmail.com"/>
-        <span class="field-error" id="si-email-err"></span>
-      </div>
-
-      <div class="field">
-        <label>Hostel Admission Number
-          <span style="font-size:.68rem;text-transform:none;letter-spacing:0;">(your username)</span></label>
-        <input type="text" name="username"
-               id="si-admission" placeholder="e.g. PLX-2024-00123"/>
-        <span class="field-hint">This is your unique PodLux admission number assigned when you checked in.</span>
-        <span class="field-error" id="si-admission-err"></span>
-      </div>
-
-      <div class="field">
-        <label>Password</label>
-        <div class="pw-wrap">
-          <input type="password" id="si-password" placeholder="Your password"/>
-          <button class="pw-toggle" onclick="togglePw('si-password',this)" type="button">👁</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PodLux - Account Access</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7efe5;
+        --card: #fffaf4;
+        --ink: #2c1a0e;
+        --muted: #7d6456;
+        --accent: #c1643c;
+        --accent-dark: #a45131;
+        --line: #e8d9cb;
+        --error: #b42318;
+        --ok: #027a48;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(193, 100, 60, 0.08),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(76, 175, 125, 0.08),
+            transparent 35%
+          ),
+          var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+      }
+      .auth-shell {
+        width: min(920px, 100%);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: 0 10px 40px rgba(44, 26, 14, 0.12);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel {
+        padding: 2rem;
+      }
+      .panel.left {
+        background: linear-gradient(160deg, #2c1a0e 0%, #3b2414 100%);
+        color: #fff;
+      }
+      .brand {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        margin: 0 0 0.6rem;
+      }
+      .lead {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+      .jump-links {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .jump-links a {
+        text-decoration: none;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.8rem;
+      }
+      h2 {
+        margin: 0 0 0.25rem;
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+      }
+      .hint {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+      }
+      .field {
+        margin-bottom: 0.8rem;
+      }
+      .field label {
+        display: block;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+        font-weight: 700;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.62rem 0.72rem;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+      }
+      .field input:focus,
+      .field select:focus {
+        outline: 2px solid rgba(193, 100, 60, 0.2);
+        border-color: var(--accent);
+      }
+      .errors,
+      .errorlist {
+        margin: 0.45rem 0 0;
+        list-style: none;
+        padding: 0.45rem 0.65rem;
+        border-radius: 8px;
+        border: 1px solid rgba(180, 35, 24, 0.22);
+        background: rgba(180, 35, 24, 0.06);
+        color: var(--error);
+        font-size: 0.8rem;
+      }
+      .errors {
+        margin: 0 0 0.8rem;
+      }
+      .messages {
+        margin: 0 0 0.8rem;
+        list-style: none;
+        padding: 0;
+      }
+      .messages li {
+        padding: 0.6rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid rgba(2, 122, 72, 0.2);
+        background: rgba(2, 122, 72, 0.07);
+        color: var(--ok);
+        font-size: 0.83rem;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        width: 100%;
+        padding: 0.7rem 1rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--accent-dark);
+      }
+      .inline {
+        margin-top: 0.65rem;
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      .inline a {
+        color: var(--accent-dark);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .auth-shell {
+          grid-template-columns: 1fr;
+        }
+        .panel.left {
+          order: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="panel left">
+        <h1 class="brand">PodLux</h1>
+        <p class="lead">
+          Sign in to manage bookings and payments, or create an account as a new
+          student.
+        </p>
+        <div class="jump-links">
+          <a href="{% url 'home' %}">Back Home</a>
+          <a href="#signin">Sign In</a>
+          <a href="#signup">Sign Up</a>
         </div>
-        <span class="field-error" id="si-pw-err"></span>
-      </div>
-      <div style="text-align:right;margin-bottom:.75rem;"><a href="#" style="font-size:.78rem;color:var(--terra);text-decoration:none;">Forgot password?</a></div>
-      <a href="{% url 'account_preview' %}" class="auth-btn">Sign In to My Account</a>
-      <a href="{% url 'register' %}" class="auth-btn">Register here</a>
-    </div>
+      </section>
 
+      <section class="panel">
+        {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+          <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-bottom">
-    <span>© 2026 PodLux Student Hostel. All rights reserved.</span>
-    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Help</a></div>
-  </div>
-</footer>
+        <article class="card" id="signin">
+          <h2>Sign In</h2>
+          <p class="hint">Use your admission number and password.</p>
 
-<script>
-  /* ── Navbar scroll ── */
-  const nb = document.getElementById('navbar');
-  window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 20));
-  const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
-  hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+          {% if login_form.non_field_errors %}
+          <ul class="errors">
+            {% for err in login_form.non_field_errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
 
-  /* ── Mock student database ── */
-  const STUDENTS = {
-    'PLX-2024-00123': {
-      name: 'Amara Wanjiru', email: 'amara@uon.ac.ke', password: 'student123',
-      school: 'University of Nairobi', course: 'BSc. Computer Science',
-      residency: 'Resident', room: 'Pod A-12', checkin: '14 Mar 2025',
-      balance: 4250, feesDue: 12000, admission: 'PLX-2024-00123'
-    },
-    'PLX-2024-00456': {
-      name: 'Brian Otieno', email: 'brian@strathmore.edu', password: 'student456',
-      school: 'Strathmore University', course: 'BCom. Finance',
-      residency: 'Student on the Move', room: 'Pod B-03', checkin: '1 Feb 2026',
-      balance: 1800, feesDue: 0, admission: 'PLX-2024-00456'
-    }
-  };
+          <form method="post" action="">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="signin" />
 
-  let currentUser = null;
-  let walletBalance = 0;
+            <div class="field">
+              <label for="id_admission_number">Admission Number</label>
+              {{ login_form.admission_number }} {{
+              login_form.admission_number.errors }}
+            </div>
 
-  /* ── Auth tab switch ── */
-  function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'signin' ? i === 0 : i === 1)));
-    document.getElementById('signinForm').classList.toggle('active', tab === 'signin');
-    document.getElementById('registerForm').classList.toggle('active', tab === 'register');
-    document.getElementById('signinError').classList.remove('show');
-    document.getElementById('regError').classList.remove('show');
-  }
+            <div class="field">
+              <label for="id_password">Password</label>
+              {{ login_form.password }} {{ login_form.password.errors }}
+            </div>
 
-  /* ── Password toggle ── */
-  function togglePw(id, btn) {
-    const inp = document.getElementById(id);
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-    btn.textContent = inp.type === 'password' ? '👁' : '🙈';
-  }
+            <button type="submit">Sign In</button>
+          </form>
 
-  /* ── Sign In ── */
-  function doSignIn() {
-    const email = document.getElementById('si-email').value.trim();
-    const admission = document.getElementById('si-admission').value.trim().toUpperCase();
-    const password = document.getElementById('si-password').value;
+          <p class="inline">
+            <a href="{% url 'password_reset' %}">Forgot password?</a>
+          </p>
+          <p class="inline">
+            No account yet? <a href="#signup">Create one below</a>.
+          </p>
+        </article>
 
-    let valid = true;
-    if (!email) { document.getElementById('si-email-err').textContent = 'Email is required.'; valid = false; } else document.getElementById('si-email-err').textContent = '';
-    if (!admission) { document.getElementById('si-admission-err').textContent = 'Admission number is required.'; valid = false; } else document.getElementById('si-admission-err').textContent = '';
-    if (!password) { document.getElementById('si-pw-err').textContent = 'Password is required.'; valid = false; } else document.getElementById('si-pw-err').textContent = '';
-    if (!valid) return;
+        <article class="card" id="signup">
+          <h2>Sign Up</h2>
+          <p class="hint">Create your student account.</p>
 
-    const student = STUDENTS[admission];
-    if (!student || student.email !== email || student.password !== password) {
-      document.getElementById('signinError').classList.add('show');
-      return;
-    }
-    document.getElementById('signinError').classList.remove('show');
-    currentUser = student;
-    walletBalance = student.balance;
-    loadDashboard(student);
-  }
+          {% if reg_form.non_field_errors %}
+          <ul class="errors">
+            {% for err in reg_form.non_field_errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
 
-  /* ── Register ── */
-  function doRegister() {
-    const name = document.getElementById('reg-name').value.trim();
-    const email = document.getElementById('reg-email').value.trim();
-    const school = document.getElementById('reg-school').value.trim();
-    const admission = document.getElementById('reg-admission').value.trim().toUpperCase();
-    const pw = document.getElementById('reg-password').value;
+          <form method="post" action="">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="register" />
 
-    if (!name || !email || !school || !admission || !pw) {
-      document.getElementById('regError').classList.add('show');
-      return;
-    }
-    if (pw.length < 8) {
-      document.getElementById('regError').textContent = '❌ Password must be at least 8 characters.';
-      document.getElementById('regError').classList.add('show');
-      return;
-    }
-    document.getElementById('regError').classList.remove('show');
+            <div class="field">
+              <label for="id_first_name">First Name</label>
+              {{ reg_form.first_name }} {{ reg_form.first_name.errors }}
+            </div>
 
-    // Add to mock DB
-    STUDENTS[admission] = { name, email, school, password: pw, course: '—', residency: 'Resident', room: 'TBA', checkin: 'Pending', balance: 0, feesDue: 0, admission };
-    currentUser = STUDENTS[admission];
-    walletBalance = 0;
-    loadDashboard(STUDENTS[admission]);
-    showToast('🎉 Account created! Welcome to PodLux.');
-  }
+            <div class="field">
+              <label for="id_last_name">Last Name</label>
+              {{ reg_form.last_name }} {{ reg_form.last_name.errors }}
+            </div>
 
-  /* ── Load Dashboard ── */
-  function loadDashboard(s) {
-    // Header
-    const nameParts = s.name.split(' ');
-    const first = nameParts[0], last = nameParts.slice(1).join(' ');
-    document.getElementById('dName').innerHTML = `${first} <em>${last}</em>`;
-    document.getElementById('dResidency').textContent = `🏠 ${s.residency}`;
-    document.getElementById('dAdmission').textContent = s.admission;
-    document.getElementById('dEmail').textContent = s.email;
-    document.getElementById('dAvatar').textContent = s.name.charAt(0);
-    document.getElementById('dBalance').textContent = `KES ${walletBalance.toLocaleString()}`;
-    document.getElementById('dFeesDue').textContent = `KES ${s.feesDue.toLocaleString()}`;
-    document.getElementById('dFeesDue').className = 'dash-stat-val ' + (s.feesDue > 0 ? 'amber' : 'green');
-    document.getElementById('dCheckIn').textContent = s.checkin;
-    document.getElementById('dRoom').textContent = s.room;
-    // Profile
-    document.getElementById('pName').textContent = s.name;
-    document.getElementById('pEmail').textContent = s.email;
-    document.getElementById('pSchool').textContent = s.school;
-    document.getElementById('pAdmission').textContent = s.admission;
-    document.getElementById('pResidency').textContent = s.residency + (s.residency === 'Resident' ? ' (Long-term)' : ' (Short-term)');
-    // Balance panels
-    document.getElementById('ovBalance').innerHTML = `<span>KES</span>${walletBalance.toLocaleString()}.00`;
-    document.getElementById('payBalance').innerHTML = `<span>KES</span>${walletBalance.toLocaleString()}.00`;
+            <div class="field">
+              <label for="id_admission_number">Admission Number</label>
+              {{ reg_form.admission_number }} {{
+              reg_form.admission_number.errors }}
+            </div>
 
-    document.getElementById('signinScreen').style.display = 'none';
-    document.getElementById('dashboard').classList.add('active');
-  }
+            <div class="field">
+              <label for="id_email">Email</label>
+              {{ reg_form.email }} {{ reg_form.email.errors }}
+            </div>
 
-  /* ── Update balance display everywhere ── */
-  function updateBalanceDisplay() {
-    document.getElementById('dBalance').textContent = `KES ${walletBalance.toLocaleString()}`;
-    document.getElementById('ovBalance').innerHTML = `<span>KES</span>${walletBalance.toLocaleString()}.00`;
-    document.getElementById('payBalance').innerHTML = `<span>KES</span>${walletBalance.toLocaleString()}.00`;
-  }
+            <div class="field">
+              <label for="id_phone">Phone</label>
+              {{ reg_form.phone }} {{ reg_form.phone.errors }}
+            </div>
 
-  /* ── Sign Out ── */
-  function doSignOut() {
-    currentUser = null;
-    document.getElementById('dashboard').classList.remove('active');
-    document.getElementById('signinScreen').style.display = '';
-    document.getElementById('si-email').value = '';
-    document.getElementById('si-admission').value = '';
-    document.getElementById('si-password').value = '';
-    showToast('👋 Signed out successfully.');
-  }
+            <div class="field">
+              <label for="id_branch">Branch</label>
+              {{ reg_form.branch }} {{ reg_form.branch.errors }}
+            </div>
 
-  /* ── Dashboard tabs ── */
-  function showPanel(name) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
-    document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
-    const panels = ['overview','profile','payments','news','maintenance'];
-    const idx = panels.indexOf(name);
-    if (idx >= 0) document.querySelectorAll('.dash-tab')[idx].classList.add('active');
-  }
+            <div class="field">
+              <label for="id_password1">Password</label>
+              {{ reg_form.password1 }} {{ reg_form.password1.errors }}
+            </div>
 
-  /* ── Payment categories ── */
-  function selectPay(el, title, desc) {
-    document.querySelectorAll('.pay-cat').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('payFormTitle').textContent = 'Paying for: ' + title;
-    document.getElementById('payFormDesc').textContent = desc;
-    document.getElementById('payForm').classList.add('show');
-  }
+            <div class="field">
+              <label for="id_password2">Confirm Password</label>
+              {{ reg_form.password2 }} {{ reg_form.password2.errors }}
+            </div>
 
-  /* ── Top up toggle ── */
-  function openTopUp() {
-    const c = document.getElementById('topupCard');
-    c.style.display = c.style.display === 'none' ? 'block' : 'none';
-  }
-
-  /* ── Process top up ── */
-  function processTopUp() {
-    const amt = parseFloat(document.getElementById('topupAmount').value);
-    if (!amt || amt <= 0) { showToast('⚠️ Please enter a valid amount.'); return; }
-    walletBalance += amt;
-    updateBalanceDisplay();
-    document.getElementById('topupCard').style.display = 'none';
-    document.getElementById('topupAmount').value = '';
-    document.getElementById('topupRef').value = '';
-    showPayModal(`KES ${amt.toLocaleString()} has been added to your wallet. New balance: KES ${walletBalance.toLocaleString()}.`);
-  }
-
-  /* ── Process payment ── */
-  function processPayment() {
-    const amt = parseFloat(document.getElementById('payAmount').value);
-    const title = document.getElementById('payFormTitle').textContent.replace('Paying for: ', '');
-    if (!amt || amt <= 0) { showToast('⚠️ Please enter a valid amount.'); return; }
-    if (walletBalance < amt) { showToast('❌ Insufficient wallet balance. Please top up first.'); return; }
-    walletBalance -= amt;
-    updateBalanceDisplay();
-    document.getElementById('payAmount').value = '';
-    document.getElementById('payNote').value = '';
-    document.getElementById('payForm').classList.remove('show');
-    document.querySelectorAll('.pay-cat').forEach(c => c.classList.remove('selected'));
-    showPayModal(`Payment of KES ${amt.toLocaleString()} for "${title}" was successful. Remaining balance: KES ${walletBalance.toLocaleString()}.`);
-  }
-
-  /* ── Maintenance submit ── */
-  function submitMaintenance() {
-    showToast('✅ Maintenance request submitted! We\'ll respond within 24 hours.');
-  }
-
-  /* ── Modal ── */
-  function showPayModal(msg) {
-    document.getElementById('payModalBody').textContent = msg;
-    document.getElementById('payModal').classList.add('show');
-  }
-  function closeModal() { document.getElementById('payModal').classList.remove('show'); }
-
-  /* ── Toast ── */
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3200);
-  }
-
-  /* ── Pill selector (shared helper) ── */
-  function setPill(el) {
-    const siblings = el.parentElement.querySelectorAll('.pay-method-pill');
-    siblings.forEach(s => s.classList.remove('active'));
-    el.classList.add('active');
-  }
-
-  /* ── News filter ── */
-  function filterNews(btn, type) {
-    document.querySelectorAll('#newsContainer .news-card').forEach(c => {
-      c.style.display = (type === 'all' || c.dataset.type === type) ? 'flex' : 'none';
-    });
-    btn.closest('.card').querySelectorAll('.pay-method-pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-  }
-</script>
-</body>
+            <button type="submit">Create Account</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </body>
 </html>

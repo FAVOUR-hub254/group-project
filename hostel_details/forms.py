@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.core.validators import RegexValidator
 from .models import Student, Booking, ContactEnquiry
 
 
@@ -55,3 +56,43 @@ class ContactForm(forms.ModelForm):
         widgets = {
             'message': forms.Textarea(attrs={'rows': 5}),
         }
+
+
+class MpesaSTKPushForm(forms.Form):
+    phone_number = forms.CharField(
+        max_length=20,
+        help_text='Format: 0712345678 or +254712345678',
+    )
+    amount = forms.IntegerField(min_value=1)
+    booking_id = forms.IntegerField(required=False)
+
+    def clean_phone_number(self):
+        """
+        Extract only digits and +, then validate format.
+        Accepts: 0712345678, +254712345678, 254712345678, 712345678
+        """
+        value = self.cleaned_data['phone_number'].strip()
+        # Remove spaces, dashes, commas
+        value = value.replace(' ', '').replace('-', '').replace(',', '')
+        
+        # Extract digits and + only
+        cleaned = ''.join(c for c in value if c.isdigit() or c == '+')
+        
+        # Must have at least 9 digits (shortest: 712345678)
+        digit_count = len(cleaned.replace('+', ''))
+        if digit_count < 9 or digit_count > 15:
+            raise forms.ValidationError(
+                f'Phone number must have 9-15 digits (got {digit_count}). '
+                'Try: 0712345678 or +254712345678'
+            )
+        
+        return cleaned
+    
+    def clean_amount(self):
+        """Validate amount is positive."""
+        value = self.cleaned_data['amount']
+        if value <= 0:
+            raise forms.ValidationError('Amount must be greater than 0.')
+        if value > 999999:
+            raise forms.ValidationError('Amount is too large (max 999,999 KES).')
+        return value

@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+from django.contrib.auth import views as auth_views
 from django.urls import path
 from . import views
 
@@ -33,8 +34,29 @@ urlpatterns = [
 
     # ── Auth ──────────────────────────────────────────────
     path('sign-in/',    views.sign_in,  name='sign_in'),
+    path('sign-up/',    views.sign_in,  name='sign_up'),
     path('sign-out/',   views.sign_out, name='sign_out'),
     path('registered/', views.after_reg, name='after_reg'),
+    path(
+        'password-reset/',
+        auth_views.PasswordResetView.as_view(template_name='registration/password_reset_form.html'),
+        name='password_reset',
+    ),
+    path(
+        'password-reset/done/',
+        auth_views.PasswordResetDoneView.as_view(template_name='registration/password_reset_done.html'),
+        name='password_reset_done',
+    ),
+    path(
+        'reset/<uidb64>/<token>/',
+        auth_views.PasswordResetConfirmView.as_view(template_name='registration/password_reset_confirm.html'),
+        name='password_reset_confirm',
+    ),
+    path(
+        'reset/done/',
+        auth_views.PasswordResetCompleteView.as_view(template_name='registration/password_reset_complete.html'),
+        name='password_reset_complete',
+    ),
 
     # ── Student Dashboard ─────────────────────────────────
     path('account/',              views.account,              name='account'),
@@ -43,4 +65,7 @@ urlpatterns = [
 
     # ── AJAX ──────────────────────────────────────────────
     path('api/availability/', views.check_availability, name='check_availability'),
+    path('api/payments/mpesa/stk-push/', views.mpesa_stk_push, name='mpesa_stk_push'),
+    path('api/payments/mpesa/status/', views.mpesa_payment_status, name='mpesa_payment_status'),
+    path('api/payments/mpesa/callback/', views.mpesa_callback, name='mpesa_callback'),
 ]

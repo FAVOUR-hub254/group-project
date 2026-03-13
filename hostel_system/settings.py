@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -125,12 +126,29 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-MPESA_ENVIRONMENT = 'sandbox'
-MPESA_CONSUMER_KEY = 'WUOb3cywM6akHloVWfEYTBYg7QaxDj4g4okAH8qjGejKSqA8'
-MPESA_CONSUMER_SECRET = 'p4vPivkJ8IBGcJsaLxvG0iG0xUegKuONjfKMpbrErJG3VxEbslAw9jQGiepCidf3'
-MPESA_SHORTCODE = '174379'
-MPESA_EXPRESS_SHORTCODE = '174379'
-MPESA_SHORTCODE_TYPE = 'paybill'
-MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
-MPESA_INITIATOR_USERNAME = 'testapi'
-MPESA_INITIATOR_USERNAME_SECURITY_CREDENTIALS = 'Safaricom123'
+AUTH_USER_MODEL = 'hostel_details.Student'
+
+# Email (SMTP) configuration for password reset and transactional mail.
+# Set these in your environment (or a local .env loaded by your shell).
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default=EMAIL_HOST_USER or 'no-reply@podlux.co.ke')
+SERVER_EMAIL = config('SERVER_EMAIL', default=DEFAULT_FROM_EMAIL)
+
+MPESA_ENVIRONMENT = config('MPESA_ENVIRONMENT', default='sandbox')
+MPESA_CONSUMER_KEY = config('MPESA_CONSUMER_KEY', default='WUOb3cywM6akHloVWfEYTBYg7QaxDj4g4okAH8qjGejKSqA8')
+MPESA_CONSUMER_SECRET = config('MPESA_CONSUMER_SECRET', default='p4vPivkJ8IBGcJsaLxvG0iG0xUegKuONjfKMpbrErJG3VxEbslAw9jQGiepCidf3')
+MPESA_SHORTCODE = config('MPESA_SHORTCODE', default='174379')
+MPESA_EXPRESS_SHORTCODE = config('MPESA_EXPRESS_SHORTCODE', default='174379')
+MPESA_SHORTCODE_TYPE = config('MPESA_SHORTCODE_TYPE', default='paybill')
+MPESA_PASSKEY = config('MPESA_PASSKEY', default='bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919')
+MPESA_INITIATOR_USERNAME = config('MPESA_INITIATOR_USERNAME', default='testapi')
+MPESA_INITIATOR_USERNAME_SECURITY_CREDENTIALS = config('MPESA_INITIATOR_USERNAME_SECURITY_CREDENTIALS', default='Safaricom123')
+
+# Optional: set to your public HTTPS base URL (e.g. ngrok/domain) for callbacks.
+MPESA_CALLBACK_BASE_URL = config('MPESA_CALLBACK_BASE_URL', default='')

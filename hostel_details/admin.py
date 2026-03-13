@@ -3,7 +3,7 @@ from django.contrib.auth.admin import UserAdmin
 from django.utils.html import format_html
 from .models import (
     Branch, Room, Space, Student, Booking,
-    WalletBalance, Transaction, Announcement, ContactEnquiry,
+    WalletBalance, Transaction, Announcement, ContactEnquiry, MpesaPayment,
 )
 
 
@@ -226,3 +226,14 @@ class ContactEnquiryAdmin(admin.ModelAdmin):
     @admin.display(description='Subject')
     def subject_short(self, obj):
         return (obj.subject[:50] + '…') if len(obj.subject) > 50 else obj.subject or '—'
+
+
+@admin.register(MpesaPayment)
+class MpesaPaymentAdmin(admin.ModelAdmin):
+    list_display = (
+        'checkout_request_id', 'student', 'amount', 'phone_number',
+        'status', 'result_code', 'mpesa_receipt_number', 'created_at'
+    )
+    list_filter = ('status', 'reference_type', 'created_at')
+    search_fields = ('checkout_request_id', 'merchant_request_id', 'mpesa_receipt_number', 'student__admission_number')
+    readonly_fields = ('raw_response', 'raw_callback', 'created_at', 'updated_at')
